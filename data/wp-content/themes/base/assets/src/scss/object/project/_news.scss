@@ -1,0 +1,26 @@
+@use 'global' as g;
+
+// =============================================
+// News Section
+// =============================================
+.p-news {
+  position: relative;
+  background: url('/images/home/texture_w.jpg') no-repeat center / cover;
+
+  .c-sectionHeader {
+    margin-bottom: 31px;
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 50px;
+    justify-content: flex-start;
+    @include g.mq(md){
+      margin-bottom: 30px;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+  }
+}

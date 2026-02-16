@@ -21,3 +21,66 @@ mixin ogp(ogpData)
 	//- できればfb:app_idを利用
 	meta(property="fb:admins", content=`${ogpData.fbid}`)
 	meta(property="fb:app_id", content=`${ogpData.fbid}`)
+
+//- セクションヘッダー (vinyl / subtitle のラベル付きライン)
+mixin sectionTitle(main, subtitle)
+	.c-sectionHeader
+		.c-sectionHeader__labels
+			span.c-sectionHeader__label vinyl
+			.c-sectionHeader__titleWrap
+				.c-sectionHeader__title= main
+			span.c-sectionHeader__label.--right= subtitle
+		.c-sectionHeader__line
+
+//- ニュースカード
+mixin newsCard(item)
+	- const thumbImage = item.image || `./images/common/news_thumb-${item.category}.webp`
+	a.c-newsCard(href=item.url || '#')
+		.c-newsCard__thumb
+			img(src=thumbImage alt=item.title)
+		.c-newsCard__body
+			.c-newsCard__meta
+				span.c-newsCard__date= item.date
+				span.c-newsCard__category= item.category
+			p.c-newsCard__title= item.title
+
+//- シリーズカード
+mixin seriesCard(item)
+	.c-seriesCard
+		.c-seriesCard__wrap
+			a(href=item.url || '#').c-seriesCard__thumb
+				img(src=item.image || '/images/home/series_thumb.png' alt=item.title)
+				if item.isNew
+					span.c-seriesCard__badge NEW
+				.c-seriesCard__icon
+					img.c-seriesCard__icon-circle.--default(src='/images/common/border.svg' alt='')
+					img.c-seriesCard__icon-circle.--hover(src='/images/common/border_hover.svg' alt='')
+					img.c-seriesCard__icon-arrow.--default(src='/images/common/arrow.svg' alt='')
+					img.c-seriesCard__icon-arrow.--hover(src='/images/common/arrow_hover.svg' alt='')
+			.c-seriesCard__body
+				.c-seriesCard__date= item.date
+				.c-seriesCard__dateLine
+				.c-seriesCard__title= item.title
+				.c-seriesCard__episodeLine
+				.c-seriesCard__episode= item.episode
+		a.c-seriesCard__btn(href=item.url || '#')
+			span 無料試し読み
+			.c-seriesCard__btn-icon
+				img.c-seriesCard__btn-arrow.--default(src='/images/common/arrow.svg' alt='')
+				img.c-seriesCard__btn-arrow.--hover(src='/images/common/arrow.svg' alt='')
+
+//- コミックスカード
+mixin comicsCard(item)
+	a.c-comicsCard(href=item.url || '#')
+		.c-comicsCard__thumb
+			img(src=item.image || '/images/home/thumb_comics.png' alt=item.title)
+			if item.isNew
+				span.c-comicsCard__badge NEW
+		.c-comicsCard__body
+			p.c-comicsCard__title= item.title
+			p.c-comicsCard__author= item.author
+
+//- セクションボタン (一覧へ遷移するボタン)
+mixin sectionBtn(label, url)
+	a.c-sectionBtn(href=url)
+		span= label

@@ -1,0 +1,44 @@
+include ../_inc_mixins
+
+-
+  const seriesItems = [
+    {
+      date: '2026.01.14',
+      title: '作品タイトル作品タイトル',
+      episode: '12話【タイトルタイトルタイトル】',
+      isNew: true,
+      url: '#'
+    },
+    {
+      date: '2026.01.14',
+      title: '作品タイトル作品タイトル',
+      episode: '12話【タイトルタイトルタイトル】',
+      isNew: true,
+      url: '#'
+    },
+    {
+      date: '2026.01.10',
+      title: '作品タイトル作品タイトル',
+      episode: '12話【タイトルタイトルタイトル】',
+      isNew: false,
+      url: '#'
+    },
+    {
+      date: '2026.01.09',
+      title: '作品タイトル作品タイトル',
+      episode: '12話【タイトルタイトルタイトル】',
+      isNew: false,
+      url: '#'
+    }
+  ]
+
+section.p-series.l-section
+  .l-content
+    +sectionTitle('SERIES','new upload')
+
+    .l-content_inner
+      .p-series__list
+        each item in seriesItems
+          +seriesCard(item)
+
+      +sectionBtn('連載作品一覧', '/series/')

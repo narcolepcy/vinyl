@@ -14,9 +14,11 @@ head
 			script(type='module' src='./js/main.tsx')
 body#top(class=slug)
 	#wrap
-		block header			
+		block header
 			include _inc_header
+		block spnav
+			include _inc_spnav
 		block contents
-		block footer			
+		block footer
 			include _inc_footer
 </html>

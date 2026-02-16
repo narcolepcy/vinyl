@@ -1,0 +1,46 @@
+@use 'global' as g;
+
+// =============================================
+// Content Width (コンテンツ幅)
+// =============================================
+.l-content {
+  max-width: 1200px;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  
+  &_inner{    
+    max-width: 895px;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+
+    @include g.mq(md){
+      padding: 0 25px;
+    }
+  }
+}
+
+// =============================================
+// Section (セクション共通)
+// =============================================
+.l-section {
+  padding-top: 30px;
+  padding-bottom: 30px;
+  &.mod-mt70{
+    padding-top: 70px;
+  }
+  &:last-child{
+    padding-bottom: 100px;
+  }
+  @include g.mq(md){
+    padding-top: 15px;
+    padding-bottom: 15px;
+    &.mod-mt70{
+      padding-top: 35px;
+    }
+    &:last-child{
+      padding-bottom: 50px;
+    }
+  }
+}

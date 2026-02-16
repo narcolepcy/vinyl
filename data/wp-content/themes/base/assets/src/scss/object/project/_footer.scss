@@ -6,6 +6,10 @@
   padding: 126px 0 40px;
   overflow: hidden;
 
+  @include g.mq(md){
+    padding: 40px 0 0;
+  }
+
   &__bg {
     position: absolute;
     top: 0;
@@ -25,11 +29,18 @@
   &__logo {
     margin-bottom: 40px;
 
+    @include g.mq(md){
+      padding: 0 30px;
+      margin-bottom: 30px;
+    }
     img {
       width: 705px;
       height: 343px;
       max-width: 100%;      
       margin: 0 auto;
+      @include g.mq(md){
+        height: auto;
+      }
     }
   }
 
@@ -39,6 +50,10 @@
     color: #f1faf1;
     letter-spacing: 1.6px;
     margin-bottom: 10px;
+
+    @include g.mq(md){
+      display: none;
+    }
   }
 
   &__copyright {
@@ -48,6 +63,12 @@
     color: #f1faf1;
     line-height: 20px;
     margin-bottom: 130px;
+
+    @include g.mq(md){    
+      margin-bottom: 0px;
+      padding-bottom: 45px;
+      border-bottom: 1px solid #fff;
+    }
   }
 
   &__mid{
@@ -55,6 +76,10 @@
     align-items: center;
     justify-content: space-between;
     margin-bottom: 30px;
+
+    @include g.mq(md){
+      flex-direction: column-reverse;
+    }
   }
 
   &__partners {
@@ -62,6 +87,10 @@
     align-items: center;
     justify-content: center;
     gap: 27px;    
+
+    @include g.mq(md){
+      flex-direction: column;      
+    }    
   }
 
   &__partner {
@@ -72,8 +101,21 @@
 
     &--x {
       img {
-        width: 50px;
-        height: 50px;
+        width: 40px;        
+        height: auto;
+        @include g.mq(md){
+          width: 30px;
+        } 
+      }
+    }
+    &--kobunsha {
+      img {
+        height: 40px;
+        width: 198px;        
+        @include g.mq(md){
+          width: 148px;
+          height: auto;
+        } 
       }
     }
   }
@@ -89,6 +131,23 @@
     align-items: center;
     gap: 30px;
     justify-content: flex-start;    
+
+    @include g.mq(md){
+      flex-direction: column;
+      text-align: left;
+      align-items: flex-start;
+      gap: 10px;
+    }
+  }
+
+  &__spWrap{
+    @include g.mq(md){
+      width: 100%;
+      padding: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;;
+    }
   }
 
   &__nav-item {
@@ -113,6 +172,11 @@
     justify-content: space-between;
     align-items: flex-end;
     padding: 27px 0px 0;
+
+    @include g.mq(md){
+      padding:  20px;
+      justify-content: center;
+    }
   }
 
   &__abj {
@@ -124,6 +188,14 @@
       width: 99px;
       height: auto;
       flex-shrink: 0;
+    }
+
+    @include g.mq(md){
+      width: 100%;
+      justify-content: center;
+      border-top: 1px solid #F1FAF1;
+      margin-top: 30px;
+      padding-top: 30px;
     }
   }
 
@@ -143,5 +215,15 @@
     color: #f1faf1;
     letter-spacing: 1.6px;
     text-align: right;
+
+    @include g.mq(md){
+      text-align: center;      
+    } 
+  }
+
+
+  @include g.mq(md){
+    &__nav{
+    }
   }
 }

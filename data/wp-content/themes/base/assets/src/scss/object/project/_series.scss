@@ -1,0 +1,27 @@
+@use 'global' as g;
+
+// =============================================
+// Series Section
+// =============================================
+.p-series {
+  position: relative;
+  background: url('/images/home/texture_w.jpg') no-repeat center / cover;
+
+  .c-sectionHeader {
+    margin-bottom: 31px;
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(4, 200px);
+    gap: 32px;
+    margin-bottom: 60px;
+    justify-content: center;
+
+    @include g.mq(md) {
+      margin-bottom: 30px;
+      grid-template-columns: repeat(1, 1fr);
+      gap: 20px;
+    }
+  }
+}

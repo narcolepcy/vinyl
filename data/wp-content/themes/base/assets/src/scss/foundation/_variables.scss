@@ -1,6 +1,6 @@
 // # text
 $base_font_size: 16px!default;
-$line_height: 1.5!default;
+$line_height: 1.4!default;
 $font_color: #363636!default;
 $-webkit-tap-highlight: false!default;
 
@@ -30,7 +30,7 @@ $breakpoint-xl: 1280px !default;
 
 $breakpoints: (
   'sm': 'screen and (max-width: 640px)',
-  'md': 'screen and (max-width: 768px)',
+  'md': 'screen and (max-width: 1024px)',
   'lg': 'screen and (max-width: 1024px)',
   'xl': 'screen and (max-width: 1280px)',
 ) !default;

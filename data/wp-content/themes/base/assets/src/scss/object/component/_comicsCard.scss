@@ -1,0 +1,96 @@
+@use 'global' as g;
+
+// =============================================
+// Comics Card
+// =============================================
+.c-comicsCard {
+  display: block;
+  width: 230px;
+  text-decoration: none;
+  transition: opacity 0.3s;
+
+  @include g.mq(md) {
+    width: 100%;
+  }
+
+  &:hover {
+    opacity: 0.8;
+  }
+
+  &__thumb {
+    position: relative;
+    width: 230px;
+    aspect-ratio: 230 / 327;    
+    margin-bottom: 8px;
+
+    @include g.mq(md) {
+      width: 100%;
+    }
+
+    img {
+      width: 100%;
+      border: 1px solid black;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__badge {
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 101px;
+    height: 101px;
+    border-radius: 50%;
+    background: #000;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 500;
+    @include g.fz(24);
+    color: #fff;
+    letter-spacing: 0.72px;
+    line-height: 1.4;
+
+    @include g.mq(md) {
+      width: 40px;
+      height:40px;
+      top: -17px;
+      left: 0px;
+      @include g.fz(12);
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__title {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 700;
+    @include g.fz(20);
+    color: #000;
+    letter-spacing: 0.6px;
+    line-height: 1.4;
+
+    @include g.mq(md) {
+      @include g.fz(20);
+    }
+  }
+
+  &__author {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 700;
+    @include g.fz(16);
+    color: #000;
+    letter-spacing: 0.48px;
+    line-height: 1.4;
+
+    @include g.mq(md) {
+      @include g.fz(16);
+    }
+  }
+}

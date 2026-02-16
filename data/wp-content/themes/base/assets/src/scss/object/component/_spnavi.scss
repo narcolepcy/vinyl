@@ -14,46 +14,46 @@
 }
 
 .btn_sp_navi_wrap {
-  display : none;
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  width: 60px;
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  z-index: 101;
 
   .line {
-    background-color : #333;
-    display : block;
-    height : 2px;
-    margin-left : auto;
-    margin-right : auto;
-    margin-top : 5px;
-    transition : all .3s;
-    width : 20px;
+    background-color: #fff;
+    display: block;
+    height: 2px;
+    width: 100%;
+    transition: all 0.3s;
   }
 
   @at-root .sp-nav-active & {
-
     .line {
-      background-color : #fff;
-      color : #fff;
+      background-color: #fff;
 
-      &:nth-of-type( 1 ) {
-        transform : translateY(10px) rotate(-45deg);
+      &:nth-of-type(1) {
+        transform: translateY(8px) rotate(-15deg);
       }
 
-      &:nth-of-type( 2 ) {
-        opacity : 0;
+      &:nth-of-type(2) {
+        opacity: 0;
       }
 
-      &:nth-of-type( 3 ) {
-        transform : translateY(-4px) rotate(45deg);
+      &:nth-of-type(3) {
+        transform: translateY(-8px) rotate(15deg);
       }
     }
   }
-}
 
-@include g.mq(md) {
-  .btn_sp_navi_wrap {
-    display : block;
-    position : absolute;
-    right : 20px;
-    top : 20px;
-    z-index : 5;
+  @include g.mq(md) {
+    display: flex;
   }
 }
