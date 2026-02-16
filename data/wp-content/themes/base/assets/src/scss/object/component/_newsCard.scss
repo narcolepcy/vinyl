@@ -8,11 +8,11 @@
   flex-direction: column;
   gap: 25px;
   max-width: 285px;
-  text-decoration: none;
-  transition: opacity 0.3s;
   width: 100%;
+  text-decoration: none;
+  transition: opacity g.$transition-duration;
 
-  @include g.mq(md){
+  @include g.mq(md) {
     max-width: 100%;
     flex-direction: row;
   }
@@ -26,7 +26,7 @@
     height: 285px;
     overflow: hidden;
 
-    @include g.mq(md){
+    @include g.mq(md) {
       max-width: 80px;
       max-height: 80px;
       width: 100%;
@@ -43,8 +43,10 @@
     display: flex;
     flex-direction: column;
     gap: 14px;
-    @include g.mq(md){
+
+    @include g.mq(md) {
       gap: 5px;
+      width: 100%;
     }
   }
 
@@ -55,15 +57,15 @@
   }
 
   &__date {
-    font-family: 'Bricolage Grotesque', sans-serif;
-    font-weight: 400;
+    font-weight: g.$fw-regular;
     @include g.fz(16);
-    color: #000;
+    color: g.$black;
     letter-spacing: 0.48px;
-    line-height: 1.4;
-    @include g.mq(md){
+    line-height: g.$line_height;
+
+    @include g.mq(md) {
       @include g.fz(14);
-    }    
+    }
   }
 
   &__category {
@@ -71,34 +73,33 @@
     align-items: center;
     justify-content: center;
     padding: 0 8px;
-    border: 1px solid #000;
+    border: 1px solid g.$black;
     border-radius: 10px;
-    background: #fff;
-    font-family: 'Bricolage Grotesque', sans-serif;
-    font-weight: 400;
+    background: g.$white;
+    font-weight: g.$fw-regular;
     @include g.fz(14);
-    color: #000;
+    color: g.$black;
     letter-spacing: 0.42px;
-    line-height: 1.4;
+    line-height: g.$line_height;
 
-    @include g.mq(md){
+    @include g.mq(md) {
       @include g.fz(10);
     }
   }
 
   &__title {
-    font-family: 'Noto Sans JP', sans-serif;
-    font-weight: 700;
+    font-weight: g.$fw-bold;
     @include g.fz(20);
-    color: #000;
+    color: g.$black;
     letter-spacing: 0.6px;
-    line-height: 1.4;    
+    line-height: g.$line_height;
     overflow: hidden;
     display: -webkit-box;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
-    @include g.mq(md){
+
+    @include g.mq(md) {
       @include g.fz(14);
-    }    
+    }
   }
 }

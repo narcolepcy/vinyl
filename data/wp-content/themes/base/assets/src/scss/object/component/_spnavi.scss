@@ -1,13 +1,17 @@
-@use "global" as g;
+@use 'global' as g;
 
+// =============================================
+// SP Navigation (Hamburger button)
+// =============================================
 #spnavi {
   position: fixed;
   top: 0;
   left: 0;
   overflow: hidden;
-  background-color : rgba(0, 0, 0, .6);
-  height : 100%;
-  width : 100%;
+  background-color: rgba(g.$black, 0.6);
+  height: 100%;
+  width: 100%;
+
   #scroller {
     padding-bottom: 50px;
   }
@@ -28,16 +32,16 @@
   z-index: 101;
 
   .line {
-    background-color: #fff;
+    background-color: g.$white;
     display: block;
     height: 2px;
     width: 100%;
-    transition: all 0.3s;
+    transition: all g.$transition-duration;
   }
 
   @at-root .sp-nav-active & {
     .line {
-      background-color: #fff;
+      background-color: g.$white;
 
       &:nth-of-type(1) {
         transform: translateY(8px) rotate(-15deg);

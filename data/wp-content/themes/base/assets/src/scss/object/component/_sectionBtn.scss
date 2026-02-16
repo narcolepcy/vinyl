@@ -10,14 +10,14 @@
   justify-content: center;
   width: 600px;
   height: 100px;
-  background: #000;
+  background: g.$black;
   mix-blend-mode: hard-light;
   margin: 0 auto;
   text-decoration: none;
   overflow: hidden;
 
-  @include g.mq(md){
-    width: 100%;    
+  @include g.mq(md) {
+    width: 100%;
     margin-top: 20px;
   }
 
@@ -31,23 +31,20 @@
     background: url('/images/home/bg2.gif') no-repeat center / cover;
     transform: translate(-50%, -50%) rotate(-90deg);
     opacity: 0;
-    transition: opacity 0.3s;
+    transition: opacity g.$transition-duration;
   }
 
   &::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: rgba(0, 0, 0, 0.5);
+    background: rgba(g.$black, 0.5);
     opacity: 0;
-    transition: opacity 0.3s;
+    transition: opacity g.$transition-duration;
     z-index: 1;
   }
 
   &:hover {
-    span{
-      // color: black;
-    }
     &::before,
     &::after {
       opacity: 1;
@@ -57,11 +54,10 @@
   span {
     position: relative;
     z-index: 2;
-    font-family: 'Noto Sans JP', sans-serif;
-    font-weight: 500;
+    font-weight: g.$fw-medium;
     @include g.fz(18);
-    color: #fff;
+    color: g.$white;
     letter-spacing: 0.54px;
-    line-height: 1.4;
+    line-height: g.$line_height;
   }
 }

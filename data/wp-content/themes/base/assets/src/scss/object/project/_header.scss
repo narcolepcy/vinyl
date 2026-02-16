@@ -1,5 +1,8 @@
 @use 'global' as g;
 
+// =============================================
+// Header
+// =============================================
 .p-header {
   position: fixed;
   top: 0;
@@ -9,7 +12,7 @@
   mix-blend-mode: exclusion;
   padding: 20px 25px 0;
 
-  @include g.mq(md){
+  @include g.mq(md) {
     padding: 20px;
   }
 
@@ -17,7 +20,6 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    // max-width: 1280px;
     margin: 0 auto;
   }
 
@@ -39,17 +41,16 @@
 
   &__nav-item {
     a {
-      font-family: 'Bricolage Grotesque', sans-serif;
-      font-weight: 400;
-      font-size: 15px;
+      font-weight: g.$fw-regular;
+      @include g.fz(15);
       line-height: 1.7;
-      color: #fff;
+      color: g.$white;
       text-decoration: none;
-      transition: opacity 0.3s;
+      transition: opacity g.$transition-duration;
 
       &:hover {
         opacity: 0.7;
-        color: #fff;
+        color: g.$white;
       }
     }
 
@@ -66,9 +67,9 @@
     }
   }
 
-  &__nav{
-    @include g.mq(md){
+  &__nav {
+    @include g.mq(md) {
       display: none;
-    };
+    }
   }
 }

@@ -7,7 +7,7 @@
   display: block;
   width: 230px;
   text-decoration: none;
-  transition: opacity 0.3s;
+  transition: opacity g.$transition-duration;
 
   @include g.mq(md) {
     width: 100%;
@@ -20,7 +20,7 @@
   &__thumb {
     position: relative;
     width: 230px;
-    aspect-ratio: 230 / 327;    
+    aspect-ratio: 230 / 327;
     margin-bottom: 8px;
 
     @include g.mq(md) {
@@ -29,8 +29,8 @@
 
     img {
       width: 100%;
-      border: 1px solid black;
       height: 100%;
+      border: 1px solid g.$black;
       object-fit: cover;
     }
   }
@@ -45,19 +45,18 @@
     width: 101px;
     height: 101px;
     border-radius: 50%;
-    background: #000;
-    font-family: 'Bricolage Grotesque', sans-serif;
-    font-weight: 500;
+    background: g.$black;
+    font-weight: g.$fw-medium;
     @include g.fz(24);
-    color: #fff;
+    color: g.$white;
     letter-spacing: 0.72px;
-    line-height: 1.4;
+    line-height: g.$line_height;
 
     @include g.mq(md) {
       width: 40px;
-      height:40px;
+      height: 40px;
       top: -17px;
-      left: 0px;
+      left: 0;
       @include g.fz(12);
     }
   }
@@ -69,28 +68,18 @@
   }
 
   &__title {
-    font-family: 'Noto Sans JP', sans-serif;
-    font-weight: 700;
+    font-weight: g.$fw-bold;
     @include g.fz(20);
-    color: #000;
+    color: g.$black;
     letter-spacing: 0.6px;
-    line-height: 1.4;
-
-    @include g.mq(md) {
-      @include g.fz(20);
-    }
+    line-height: g.$line_height;
   }
 
   &__author {
-    font-family: 'Noto Sans JP', sans-serif;
-    font-weight: 700;
+    font-weight: g.$fw-bold;
     @include g.fz(16);
-    color: #000;
+    color: g.$black;
     letter-spacing: 0.48px;
-    line-height: 1.4;
-
-    @include g.mq(md) {
-      @include g.fz(16);
-    }
+    line-height: g.$line_height;
   }
 }

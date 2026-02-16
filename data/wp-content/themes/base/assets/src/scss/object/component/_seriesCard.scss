@@ -6,17 +6,19 @@
 // =============================================
 .c-seriesCard {
   width: 200px;
-  @include g.mq(md){
+
+  @include g.mq(md) {
     width: 100%;
   }
 
-  &__wrap{
-    @include g.mq(md){
-      display: flex;    
+  &__wrap {
+    @include g.mq(md) {
+      display: flex;
       gap: 10px;
-      justify-content: space-between;     
+      justify-content: space-between;
     }
   }
+
   &__thumb {
     position: relative;
     width: 200px;
@@ -24,10 +26,11 @@
     display: block;
     overflow: hidden;
     margin-bottom: 10px;
-    background: #d4d4d4;
+    background: g.$gray-light;
     cursor: pointer;
-    @include g.mq(md){
-      max-width: percentage(math.div(165,327));
+
+    @include g.mq(md) {
+      max-width: percentage(math.div(165, 327));
       width: 100%;
       height: auto;
     }
@@ -36,7 +39,8 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      @include g.mq(md){
+
+      @include g.mq(md) {
         aspect-ratio: 165/120;
         object-position: center;
       }
@@ -47,9 +51,9 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: #969696;
+      background: g.$gray;
       mix-blend-mode: multiply;
-      transition: opacity 0.3s;
+      transition: opacity g.$transition-duration;
     }
 
     &:hover {
@@ -58,13 +62,14 @@
       }
 
       .c-seriesCard__badge {
-        color: #000;
+        color: g.$black;
       }
 
       .c-seriesCard__icon-circle {
         &.--default {
           opacity: 0;
         }
+
         &.--hover {
           opacity: 1;
         }
@@ -75,6 +80,7 @@
           transform: translate(50%, -150%);
           opacity: 0;
         }
+
         &.--hover {
           transform: translate(-50%, -50%);
           opacity: 1;
@@ -88,18 +94,18 @@
     top: 11px;
     left: 13px;
     z-index: 1;
-    font-family: 'Bricolage Grotesque', sans-serif;
-    font-weight: 700;
+    font-weight: g.$fw-bold;
     @include g.fz(20);
-    color: #fff;
+    color: g.$white;
     letter-spacing: 0.6px;
-    line-height: 1.4;
-    transition: color 0.3s;
-    @include g.mq(md){
-     @include g.fz(16);
-     top: 6px;
-     left: 10px;
-    } 
+    line-height: g.$line_height;
+    transition: color g.$transition-duration;
+
+    @include g.mq(md) {
+      @include g.fz(16);
+      top: 6px;
+      left: 10px;
+    }
   }
 
   &__icon {
@@ -110,7 +116,8 @@
     height: 80px;
     z-index: 1;
     overflow: hidden;
-    @include g.mq(md){
+
+    @include g.mq(md) {
       display: none;
     }
   }
@@ -121,7 +128,7 @@
     width: 100%;
     height: 100%;
     object-fit: contain;
-    transition: opacity 0.3s;
+    transition: opacity g.$transition-duration;
 
     &.--default {
       opacity: 1;
@@ -139,7 +146,7 @@
     width: 18px;
     height: 18px;
     transform: translate(-50%, -50%);
-    transition: transform 0.3s, opacity 0.3s;
+    transition: transform g.$transition-duration, opacity g.$transition-duration;
 
     &.--default {
       transform: translate(-50%, -50%);
@@ -154,28 +161,33 @@
 
   &__body {
     width: 200px;
+    @include g.mq(md){
+      width: 100%;
+      max-width: percentage(math.div(149,327));     
+    }
   }
 
   &__date {
-    font-family: 'Bricolage Grotesque', sans-serif;
-    font-weight: 400;
+    font-weight: g.$fw-regular;
     @include g.fz(16);
-    color: #000;
+    color: g.$black;
     letter-spacing: 0.48px;
-    line-height: 1.4;
-    @include g.mq(md){
-     @include g.fz(14);
-    }     
+    line-height: g.$line_height;
+
+    @include g.mq(md) {
+      @include g.fz(14);
+    }
   }
 
   &__dateLine {
     width: 100%;
     height: 1px;
-    background: #000;
+    background: g.$black;
     position: relative;
     margin: 4px 0;
-    @include g.mq(md){
-      margin-top: 0px;
+
+    @include g.mq(md) {
+      margin-top: 0;
     }
 
     &::after {
@@ -185,44 +197,45 @@
       left: 0;
       width: 78px;
       height: 3px;
-      background: #000;
+      background: g.$black;
     }
   }
 
   &__title {
-    font-family: 'Noto Sans JP', sans-serif;
-    font-weight: 700;
+    font-weight: g.$fw-bold;
     @include g.fz(20);
-    color: #000;
+    color: g.$black;
     letter-spacing: 0.6px;
-    line-height: 1.4;
+    line-height: g.$line_height;
     margin-top: 8px;
     min-height: 56px;
-    @include g.mq(md){
+
+    @include g.mq(md) {
       min-height: unset;
       @include g.fz(14);
     }
   }
 
   &__episode {
-    font-family: 'Noto Sans JP', sans-serif;
-    font-weight: 500;
+    font-weight: g.$fw-medium;
     @include g.fz(16);
-    color: #000;
+    color: g.$black;
     letter-spacing: 0.48px;
-    line-height: 1.4;
+    line-height: g.$line_height;
     margin-top: 8px;
-    @include g.mq(md){
+
+    @include g.mq(md) {
       @include g.fz(12);
-    }    
+    }
   }
 
   &__episodeLine {
     width: 100%;
     height: 1px;
-    background: #000;
+    background: g.$black;
     margin: 4px 0;
-    @include g.mq(md){
+
+    @include g.mq(md) {
       margin-top: 5px;
     }
   }
@@ -235,12 +248,12 @@
     gap: 10px;
     width: 200px;
     height: 60px;
-    background: #000;
+    background: g.$black;
     text-decoration: none;
     margin-top: 16px;
     overflow: hidden;
 
-    @include g.mq(md){
+    @include g.mq(md) {
       width: 100%;
       margin-top: 0;
       height: 40px;
@@ -256,16 +269,16 @@
       background: url('/images/home/bg2.gif') no-repeat center / cover;
       transform: translate(-50%, -50%) rotate(-90deg);
       opacity: 0;
-      transition: opacity 0.3s;
+      transition: opacity g.$transition-duration;
     }
 
     &::after {
       content: '';
       position: absolute;
       inset: 0;
-      background: rgba(0, 0, 0, 0.5);
+      background: rgba(g.$black, 0.5);
       opacity: 0;
-      transition: opacity 0.3s;
+      transition: opacity g.$transition-duration;
       z-index: 1;
     }
 
@@ -280,6 +293,7 @@
           transform: translate(50%, -150%);
           opacity: 0;
         }
+
         &.--hover {
           transform: translate(-50%, -50%);
           opacity: 1;
@@ -290,12 +304,11 @@
     span {
       position: relative;
       z-index: 2;
-      font-family: 'Noto Sans JP', sans-serif;
-      font-weight: 500;
+      font-weight: g.$fw-medium;
       @include g.fz(16);
-      color: #fff;
+      color: g.$white;
       letter-spacing: 0.48px;
-      line-height: 1.4;
+      line-height: g.$line_height;
     }
   }
 
@@ -314,7 +327,7 @@
     width: 16px;
     height: 16px;
     transform: translate(-50%, -50%);
-    transition: transform 0.3s, opacity 0.3s;
+    transition: transform g.$transition-duration, opacity g.$transition-duration;
 
     &.--default {
       transform: translate(-50%, -50%);
