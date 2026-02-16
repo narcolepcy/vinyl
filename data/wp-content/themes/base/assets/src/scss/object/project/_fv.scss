@@ -1,12 +1,19 @@
 @use 'global' as g;
+@use 'sass:math';
 
 // =============================================
-// FV Section
+// FV Section - Liquid Layout (base: 1280px)
 // =============================================
+
+// px to vw変換関数 (1280px基準)
+@function vw($px) {
+  @return math.div($px, 1280) * 100vw;
+}
+
 .p-fv {
   position: relative;
   width: 100%;
-  height: 730px;
+  height: vw(730); // 730px → 57.03vw
   overflow: hidden;
 
   &__bg {
@@ -19,13 +26,6 @@
     position: absolute;
     inset: 0;
     background-color: #f7c8c9;
-  }
-
-  &__bg-vector {
-    position: absolute;
-    inset: 0;
-    background: url('/images/home/fv_vector.svg') no-repeat center / cover;
-    opacity: 0.6;
   }
 
   &__bg-texture {
@@ -42,74 +42,69 @@
     mix-blend-mode: lighten;
   }
 
-  &__bg-image {
-    position: absolute;
-    inset: 0;
-    background: url('/images/home/fv_image.gif') no-repeat center / cover;
-  }
-
   &__content {
     position: relative;
     z-index: 1;
-    max-width: 1280px;
+    max-width: 100%;
     margin: 0 auto;
     height: 100%;
   }
 
-  &__visual {
-    position: absolute;
-    top: 24px;
+  // Swiperスライダーコンテナ
+  &__slider {
+    position: absolute !important;
+    top: 50%;
     left: 50%;
-    transform: translateX(calc(-50% - 4px));
-    width: 556px;
-    height: 635px;
+    transform: translate(-50%, -50%) rotate(10deg);
+    width: vw(400); // 400px → 31.25vw
+    height: vw(513); // 513px → 40.08vw
+    overflow: visible;
   }
 
-  &__visual-frame {
-    position: absolute;
-    top: 36px;
-    left: 50%;
-    transform: translateX(-50%) rotate(17.71deg);
-    width: 400px;
-    height: 513px;
-    background: #fff;
-  }
-
-  &__visual-img {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
+  // 各スライド
+  &__slide {
+    width: vw(400);
+    height: vw(513);
+    border-radius: 0;
+    background: g.$white;
+    box-shadow: 0 vw(4) vw(20) rgba(g.$black, 0.15);
+    overflow: hidden;
 
     img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transform: rotate(15deg);
-      transform-origin: center;
+    }
+
+    // 1枚目（カレント）と2枚目だけ表示
+    &.swiper-slide-active,
+    &.swiper-slide-next {
+      opacity: 1;
+      visibility: visible;
     }
   }
 
   &__info {
     position: absolute;
-    top: 353px;
-    left: 102px;
+    top: vw(353); // 353px → 27.58vw
+    left: vw(72); // 102px → 7.97vw
     mix-blend-mode: difference;
   }
 
   &__info-author {
-    font-family: 'Noto Sans JP', sans-serif;
     font-weight: 500;
-    @include g.fz(16);
+    font-size: clamp(12px, vw(16), 18px); // 16px → 1.25vw (min: 12px, max: 18px)
     color: #fff;
-    line-height: 18px;
+    line-height: 1.4;
   }
 
   &__star {
     position: absolute;
-    top: 76px;
-    left: calc(50% + 99px);
-    width: 150px;
-    height: 150px;
+    top: vw(76); // 76px → 5.94vw
+    left: calc(50% + #{vw(99)}); // 99px → 7.73vw
+    width: vw(150); // 150px → 11.72vw
+    height: vw(150);
+    z-index: 1;
 
     img {
       width: 100%;
@@ -119,10 +114,11 @@
 
   &__logo {
     position: absolute;
-    bottom: 81px;
+    bottom: vw(81); // 81px → 6.33vw
+    z-index: 12;
     left: 50%;
     transform: translateX(-50%);
-    width: 650px;
+    width: vw(650); // 650px → 50.78vw
     overflow: hidden;
 
     img {
@@ -132,30 +128,31 @@
   }
 
   &__copyright {
+    z-index: 1;
     position: absolute;
-    top: 207px;
-    right: -8px;
+    top: vw(207); // 207px → 16.17vw
+    right: vw(70); // -8px → -0.63vw
     writing-mode: vertical-rl;
     mix-blend-mode: difference;
 
     p {
-      font-family: 'Bricolage Grotesque', sans-serif;
       font-weight: 500;
-      @include g.fz(12);
+      font-size: clamp(10px, vw(12), 14px); // 12px → 0.94vw
       color: #fff;
-      line-height: 20px;
+      line-height: 1.6;
     }
   }
 
   &__scroll {
+    z-index: 1;
     position: absolute;
-    top: 248px;
-    right: calc(50% - 296px);
+    top: vw(248); // 248px → 19.38vw
+    right: calc(50% - #{vw(296)}); // 296px → 23.13vw
   }
 
   &__scroll-bar {
-    width: 6px;
-    height: 200px;
+    width: vw(6); // 6px → 0.47vw
+    height: vw(200); // 200px → 15.63vw
     background: #fff;
     position: relative;
   }
@@ -164,29 +161,33 @@
     position: absolute;
     top: 0;
     left: 0;
-    width: 6px;
-    height: 40px;
+    width: vw(6);
+    height: vw(40); // 40px → 3.13vw
     background: #84abff;
   }
 
+  // インジケーター上部に固定
   &__scroll-current {
-    font-family: 'Bricolage Grotesque', sans-serif;
+    position: absolute;
+    top: vw(10); // バーの上に配置
+    left: vw(15);
     font-weight: 400;
-    @include g.fz(15);
+    font-size: clamp(12px, vw(15), 16px);
     color: #84abff;
-    line-height: 1.7;
-    margin-top: 7px;
-    margin-left: 20px;
+    line-height: 1;
+    white-space: nowrap;
   }
 
+  // インジケーター下部に固定
   &__scroll-total {
-    font-family: 'Bricolage Grotesque', sans-serif;
+    position: absolute;
+    bottom: vw(20); // バーの下に配置
+    left: vw(15);
     font-weight: 400;
-    @include g.fz(15);
+    font-size: clamp(12px, vw(15), 16px);
     color: #9f9f9f;
-    line-height: 1.7;
-    margin-top: 120px;
-    margin-left: 20px;
+    line-height: 1;
+    white-space: nowrap;
     mix-blend-mode: exclusion;
   }
 }

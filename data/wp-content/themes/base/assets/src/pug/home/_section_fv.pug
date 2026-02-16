@@ -1,19 +1,45 @@
+-
+  const fvSlides = [
+    {
+      image: '/images/home/fv_main_img.png',
+      title: 'ヒズ・リトル・アンバー／ナツメカズキ'
+    },
+    {
+      image: '/images/home/fv_main_img.png',
+      title: '作品タイトル2／作者名2'
+    },
+    {
+      image: '/images/home/fv_main_img.png',
+      title: '作品タイトル3／作者名3'
+    },
+    {
+      image: '/images/home/fv_main_img.png',
+      title: '作品タイトル4／作者名4'
+    },
+    {
+      image: '/images/home/fv_main_img.png',
+      title: '作品タイトル5／作者名5'
+    }
+  ]
+
 section.p-fv
   .p-fv__bg
     .p-fv__bg-color
-    .p-fv__bg-vector
+    //- .p-fv__bg-vector
     .p-fv__bg-texture
     .p-fv__bg-overlay
-    .p-fv__bg-image
+    //- .p-fv__bg-image
 
   .p-fv__content
-    .p-fv__visual
-      .p-fv__visual-frame
-      .p-fv__visual-img
-        img(src="/images/home/fv_main_img.png" alt="")
+    //- Swiperスライダー
+    .p-fv__slider.swiper#fvSlider
+      .swiper-wrapper
+        each slide, index in fvSlides
+          .swiper-slide.p-fv__slide(data-title=slide.title)
+            img(src=slide.image alt=slide.title)
 
     .p-fv__info
-      p.p-fv__info-author ヒズ・リトル・アンバー／ナツメカズキ
+      p.p-fv__info-author#fvAuthor= fvSlides[0].title
 
     .p-fv__star
       img(src="/images/home/star.gif" alt="")
@@ -25,7 +51,7 @@ section.p-fv
       p Copyright © 2021 Kobunsha Co,Ltd. All Rights Reserved.
 
     .p-fv__scroll
+      .p-fv__scroll-current#fvCurrent 01
       .p-fv__scroll-bar
-        .p-fv__scroll-indicator
-      .p-fv__scroll-current 01
-      .p-fv__scroll-total 05
+        .p-fv__scroll-indicator#fvIndicator
+      .p-fv__scroll-total 0#{fvSlides.length}

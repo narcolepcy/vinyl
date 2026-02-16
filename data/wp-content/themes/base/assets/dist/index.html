@@ -21,6 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Noto+Sans+JP:wght@100..900&display=swap" rel="stylesheet">	
     
+    <script type="module" crossorigin src="./js/vendor.js"></script>
     <script type="module" crossorigin src="./js/main.js"></script>
     <link rel="stylesheet" href="./css/style.css">
   </head>
@@ -46,7 +47,7 @@
   <script type="module" src="./js/main.tsx"></script>
 </head>
 <body class="home" id="top">
-  <div id="wrap">
+  <div class="l-wrap" id="wrap">
     <header class="p-header">
       <div class="p-header__inner"><a class="p-header__logo" href="/"><img src="/images/common/logo_header.svg" alt="VINYL"/></a>
         <nav class="p-header__nav">
@@ -80,18 +81,21 @@
       <section class="p-fv">
         <div class="p-fv__bg">
           <div class="p-fv__bg-color"></div>
-          <div class="p-fv__bg-vector"></div>
           <div class="p-fv__bg-texture"></div>
           <div class="p-fv__bg-overlay"></div>
-          <div class="p-fv__bg-image"></div>
         </div>
         <div class="p-fv__content">
-          <div class="p-fv__visual">
-            <div class="p-fv__visual-frame"></div>
-            <div class="p-fv__visual-img"><img src="/images/home/fv_main_img.png" alt=""/></div>
+          <div class="p-fv__slider swiper" id="fvSlider">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide p-fv__slide" data-title="ヒズ・リトル・アンバー／ナツメカズキ"><img src="/images/home/fv_main_img.png" alt="ヒズ・リトル・アンバー／ナツメカズキ"/></div>
+              <div class="swiper-slide p-fv__slide" data-title="作品タイトル2／作者名2"><img src="/images/home/fv_main_img.png" alt="作品タイトル2／作者名2"/></div>
+              <div class="swiper-slide p-fv__slide" data-title="作品タイトル3／作者名3"><img src="/images/home/fv_main_img.png" alt="作品タイトル3／作者名3"/></div>
+              <div class="swiper-slide p-fv__slide" data-title="作品タイトル4／作者名4"><img src="/images/home/fv_main_img.png" alt="作品タイトル4／作者名4"/></div>
+              <div class="swiper-slide p-fv__slide" data-title="作品タイトル5／作者名5"><img src="/images/home/fv_main_img.png" alt="作品タイトル5／作者名5"/></div>
+            </div>
           </div>
           <div class="p-fv__info">
-            <p class="p-fv__info-author">ヒズ・リトル・アンバー／ナツメカズキ</p>
+            <p class="p-fv__info-author" id="fvAuthor">ヒズ・リトル・アンバー／ナツメカズキ</p>
           </div>
           <div class="p-fv__star"><img src="/images/home/star.gif" alt=""/></div>
           <div class="p-fv__logo"><img src="/images/home/logo_fv.gif" alt="VINYL"/></div>
@@ -100,184 +104,10 @@
           </div>
           <div class="p-fv__scroll">
             <div class="p-fv__scroll-bar">
-              <div class="p-fv__scroll-indicator"></div>
+              <div class="p-fv__scroll-indicator" id="fvIndicator"></div>
             </div>
-            <div class="p-fv__scroll-current">01</div>
+            <div class="p-fv__scroll-current" id="fvCurrent">01</div>
             <div class="p-fv__scroll-total">05</div>
-          </div>
-        </div>
-      </section>
-      <section class="p-collection">
-        <div class="p-collection__title"><svg width="705" height="344" viewBox="0 0 705 344" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g style="mix-blend-mode:saturation" clip-path="url(#clip0_293_1013)">
-<path d="M90.86 0H155.22L135.93 343.16H19.29L0 0H64.5L74.81 281.5H80.37L90.86 0Z" fill="#589E50"/>
-<path d="M158.51 0.0100098H220.2V343.19H158.51V0.0100098Z" fill="#589E50"/>
-<path d="M332.08 343.2L291.76 202.43H286.29V343.2H224.59V0H286.29L326.61 140.73H332.08V0H393.78V343.2H332.08Z" fill="#589E50"/>
-<path d="M510.549 259.55V343.21H448.849V259.55L395.109 0H456.809L477.699 140.29H481.699L502.589 0H564.289L510.549 259.55Z" fill="#589E50"/>
-<path d="M565.869 343.19V0.0100098H627.559V281.49H704.679V343.19H565.869Z" fill="#589E50"/>
-</g>
-<defs>
-<clipPath id="clip0_293_1013">
-<rect width="704.68" height="343.2" fill="white"/>
-</clipPath>
-</defs>
-</svg>
-        </div>
-        <div class="p-collection__bg">
-          <div class="p-collection__bg-texture"></div>
-          <div class="p-collection__bg-heatmap"></div>
-          <div class="p-collection__bg-overlay"></div>
-        </div>
-        <div class="p-collection__content l-content_inner"><a class="p-collection__btn" href="/lineup/"><span>連載作品</span></a><a class="p-collection__btn" href="/lineup/"><span>単行本</span></a></div>
-      </section>
-      <section class="p-news l-section mod-mt70">
-        <div class="l-content">
-                <div class="c-sectionHeader">
-                  <div class="c-sectionHeader__labels"><span class="c-sectionHeader__label">vinyl</span>
-                    <div class="c-sectionHeader__titleWrap">
-                      <div class="c-sectionHeader__title">NEWS</div>
-                    </div><span class="c-sectionHeader__label --right">news</span>
-                  </div>
-                  <div class="c-sectionHeader__line"></div>
-                </div>
-          <div class="l-content_inner">
-            <div class="p-news__list"><a class="c-newsCard" href="#">
-                      <div class="c-newsCard__thumb"><img src="./images/common/news_thumb-NEWS.webp" alt="ダミーテキストダミーテキスト〇〇周年記念フェア開催決定！"/></div>
-                      <div class="c-newsCard__body">
-                        <div class="c-newsCard__meta"><span class="c-newsCard__date">2026.01.14</span><span class="c-newsCard__category">NEWS</span></div>
-                        <p class="c-newsCard__title">ダミーテキストダミーテキスト〇〇周年記念フェア開催決定！</p>
-                      </div></a><a class="c-newsCard" href="#">
-                      <div class="c-newsCard__thumb"><img src="./images/common/news_thumb-MEDIA.webp" alt="「ダミーテキスト」アニメ化決定！"/></div>
-                      <div class="c-newsCard__body">
-                        <div class="c-newsCard__meta"><span class="c-newsCard__date">2026.01.12</span><span class="c-newsCard__category">MEDIA</span></div>
-                        <p class="c-newsCard__title">「ダミーテキスト」アニメ化決定！</p>
-                      </div></a><a class="c-newsCard" href="#">
-                      <div class="c-newsCard__thumb"><img src="./images/common/news_thumb-EVENT.webp" alt="ダミーテキスト単行本発売記念サイン会のお知らせ"/></div>
-                      <div class="c-newsCard__body">
-                        <div class="c-newsCard__meta"><span class="c-newsCard__date">2026.01.10</span><span class="c-newsCard__category">EVENT</span></div>
-                        <p class="c-newsCard__title">ダミーテキスト単行本発売記念サイン会のお知らせ</p>
-                      </div></a>
-            </div><a class="c-sectionBtn" href="/news/"><span>ニュース一覧</span></a>
-          </div>
-        </div>
-      </section>
-      <section class="p-series l-section">
-        <div class="l-content">
-                <div class="c-sectionHeader">
-                  <div class="c-sectionHeader__labels"><span class="c-sectionHeader__label">vinyl</span>
-                    <div class="c-sectionHeader__titleWrap">
-                      <div class="c-sectionHeader__title">SERIES</div>
-                    </div><span class="c-sectionHeader__label --right">new upload</span>
-                  </div>
-                  <div class="c-sectionHeader__line"></div>
-                </div>
-          <div class="l-content_inner">
-            <div class="p-series__list">
-                    <div class="c-seriesCard">
-                      <div class="c-seriesCard__wrap"><a class="c-seriesCard__thumb" href="#"><img src="/images/home/series_thumb.png" alt="作品タイトル作品タイトル"/><span class="c-seriesCard__badge">NEW</span>
-                          <div class="c-seriesCard__icon"><img class="c-seriesCard__icon-circle --default" src="/images/common/border.svg" alt=""/><img class="c-seriesCard__icon-circle --hover" src="/images/common/border_hover.svg" alt=""/><img class="c-seriesCard__icon-arrow --default" src="/images/common/arrow.svg" alt=""/><img class="c-seriesCard__icon-arrow --hover" src="/images/common/arrow_hover.svg" alt=""/></div></a>
-                        <div class="c-seriesCard__body">
-                          <div class="c-seriesCard__date">2026.01.14</div>
-                          <div class="c-seriesCard__dateLine"></div>
-                          <div class="c-seriesCard__title">作品タイトル作品タイトル</div>
-                          <div class="c-seriesCard__episodeLine"></div>
-                          <div class="c-seriesCard__episode">12話【タイトルタイトルタイトル】</div>
-                        </div>
-                      </div><a class="c-seriesCard__btn" href="#"><span>無料試し読み</span>
-                        <div class="c-seriesCard__btn-icon"><img class="c-seriesCard__btn-arrow --default" src="/images/common/arrow.svg" alt=""/><img class="c-seriesCard__btn-arrow --hover" src="/images/common/arrow.svg" alt=""/></div></a>
-                    </div>
-                    <div class="c-seriesCard">
-                      <div class="c-seriesCard__wrap"><a class="c-seriesCard__thumb" href="#"><img src="/images/home/series_thumb.png" alt="作品タイトル作品タイトル"/><span class="c-seriesCard__badge">NEW</span>
-                          <div class="c-seriesCard__icon"><img class="c-seriesCard__icon-circle --default" src="/images/common/border.svg" alt=""/><img class="c-seriesCard__icon-circle --hover" src="/images/common/border_hover.svg" alt=""/><img class="c-seriesCard__icon-arrow --default" src="/images/common/arrow.svg" alt=""/><img class="c-seriesCard__icon-arrow --hover" src="/images/common/arrow_hover.svg" alt=""/></div></a>
-                        <div class="c-seriesCard__body">
-                          <div class="c-seriesCard__date">2026.01.14</div>
-                          <div class="c-seriesCard__dateLine"></div>
-                          <div class="c-seriesCard__title">作品タイトル作品タイトル</div>
-                          <div class="c-seriesCard__episodeLine"></div>
-                          <div class="c-seriesCard__episode">12話【タイトルタイトルタイトル】</div>
-                        </div>
-                      </div><a class="c-seriesCard__btn" href="#"><span>無料試し読み</span>
-                        <div class="c-seriesCard__btn-icon"><img class="c-seriesCard__btn-arrow --default" src="/images/common/arrow.svg" alt=""/><img class="c-seriesCard__btn-arrow --hover" src="/images/common/arrow.svg" alt=""/></div></a>
-                    </div>
-                    <div class="c-seriesCard">
-                      <div class="c-seriesCard__wrap"><a class="c-seriesCard__thumb" href="#"><img src="/images/home/series_thumb.png" alt="作品タイトル作品タイトル"/>
-                          <div class="c-seriesCard__icon"><img class="c-seriesCard__icon-circle --default" src="/images/common/border.svg" alt=""/><img class="c-seriesCard__icon-circle --hover" src="/images/common/border_hover.svg" alt=""/><img class="c-seriesCard__icon-arrow --default" src="/images/common/arrow.svg" alt=""/><img class="c-seriesCard__icon-arrow --hover" src="/images/common/arrow_hover.svg" alt=""/></div></a>
-                        <div class="c-seriesCard__body">
-                          <div class="c-seriesCard__date">2026.01.10</div>
-                          <div class="c-seriesCard__dateLine"></div>
-                          <div class="c-seriesCard__title">作品タイトル作品タイトル</div>
-                          <div class="c-seriesCard__episodeLine"></div>
-                          <div class="c-seriesCard__episode">12話【タイトルタイトルタイトル】</div>
-                        </div>
-                      </div><a class="c-seriesCard__btn" href="#"><span>無料試し読み</span>
-                        <div class="c-seriesCard__btn-icon"><img class="c-seriesCard__btn-arrow --default" src="/images/common/arrow.svg" alt=""/><img class="c-seriesCard__btn-arrow --hover" src="/images/common/arrow.svg" alt=""/></div></a>
-                    </div>
-                    <div class="c-seriesCard">
-                      <div class="c-seriesCard__wrap"><a class="c-seriesCard__thumb" href="#"><img src="/images/home/series_thumb.png" alt="作品タイトル作品タイトル"/>
-                          <div class="c-seriesCard__icon"><img class="c-seriesCard__icon-circle --default" src="/images/common/border.svg" alt=""/><img class="c-seriesCard__icon-circle --hover" src="/images/common/border_hover.svg" alt=""/><img class="c-seriesCard__icon-arrow --default" src="/images/common/arrow.svg" alt=""/><img class="c-seriesCard__icon-arrow --hover" src="/images/common/arrow_hover.svg" alt=""/></div></a>
-                        <div class="c-seriesCard__body">
-                          <div class="c-seriesCard__date">2026.01.09</div>
-                          <div class="c-seriesCard__dateLine"></div>
-                          <div class="c-seriesCard__title">作品タイトル作品タイトル</div>
-                          <div class="c-seriesCard__episodeLine"></div>
-                          <div class="c-seriesCard__episode">12話【タイトルタイトルタイトル】</div>
-                        </div>
-                      </div><a class="c-seriesCard__btn" href="#"><span>無料試し読み</span>
-                        <div class="c-seriesCard__btn-icon"><img class="c-seriesCard__btn-arrow --default" src="/images/common/arrow.svg" alt=""/><img class="c-seriesCard__btn-arrow --hover" src="/images/common/arrow.svg" alt=""/></div></a>
-                    </div>
-            </div><a class="c-sectionBtn" href="/series/"><span>連載作品一覧</span></a>
-          </div>
-        </div>
-      </section>
-      <section class="p-comics l-section">
-        <div class="l-content">
-                <div class="c-sectionHeader">
-                  <div class="c-sectionHeader__labels"><span class="c-sectionHeader__label">vinyl</span>
-                    <div class="c-sectionHeader__titleWrap">
-                      <div class="c-sectionHeader__title">COMICS</div>
-                    </div><span class="c-sectionHeader__label --right">new collection</span>
-                  </div>
-                  <div class="c-sectionHeader__line"></div>
-                </div>
-          <div class="l-content_inner">
-            <div class="p-comics__list"><a class="c-comicsCard" href="#">
-                      <div class="c-comicsCard__thumb"><img src="/images/home/thumb_comics.png" alt="能見先輩の弁明"/><span class="c-comicsCard__badge">NEW</span>
-                      </div>
-                      <div class="c-comicsCard__body">
-                        <p class="c-comicsCard__title">能見先輩の弁明</p>
-                        <p class="c-comicsCard__author">大麦こあら</p>
-                      </div></a><a class="c-comicsCard" href="#">
-                      <div class="c-comicsCard__thumb"><img src="/images/home/thumb_comics.png" alt="ラブ・チェイン・ラブ・ジーン"/><span class="c-comicsCard__badge">NEW</span>
-                      </div>
-                      <div class="c-comicsCard__body">
-                        <p class="c-comicsCard__title">ラブ・チェイン・ラブ・ジーン</p>
-                        <p class="c-comicsCard__author">ヱビノびすく</p>
-                      </div></a><a class="c-comicsCard" href="#">
-                      <div class="c-comicsCard__thumb"><img src="/images/home/thumb_comics.png" alt="新装版 うしみつどきどき古書店譚"/>
-                      </div>
-                      <div class="c-comicsCard__body">
-                        <p class="c-comicsCard__title">新装版 うしみつどきどき古書店譚</p>
-                        <p class="c-comicsCard__author">tacocasi</p>
-                      </div></a><a class="c-comicsCard" href="#">
-                      <div class="c-comicsCard__thumb"><img src="/images/home/thumb_comics.png" alt="新装版 二代目！地獄ブラザーズ"/>
-                      </div>
-                      <div class="c-comicsCard__body">
-                        <p class="c-comicsCard__title">新装版 二代目！地獄ブラザーズ</p>
-                        <p class="c-comicsCard__author">tacocasi</p>
-                      </div></a><a class="c-comicsCard" href="#">
-                      <div class="c-comicsCard__thumb"><img src="/images/home/thumb_comics.png" alt="キューピッドに落雷"/>
-                      </div>
-                      <div class="c-comicsCard__body">
-                        <p class="c-comicsCard__title">キューピッドに落雷</p>
-                        <p class="c-comicsCard__author">鈴丸みんた</p>
-                      </div></a><a class="c-comicsCard" href="#">
-                      <div class="c-comicsCard__thumb"><img src="/images/home/thumb_comics.png" alt="ヒズ・リトル・アンバー"/>
-                      </div>
-                      <div class="c-comicsCard__body">
-                        <p class="c-comicsCard__title">ヒズ・リトル・アンバー</p>
-                        <p class="c-comicsCard__author">ナツメカズキ</p>
-                      </div></a>
-            </div><a class="c-sectionBtn" href="/comics/"><span>単行本一覧</span></a>
           </div>
         </div>
       </section>
