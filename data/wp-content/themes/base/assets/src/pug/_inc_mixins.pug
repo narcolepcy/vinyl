@@ -34,7 +34,7 @@ mixin sectionTitle(main, subtitle)
 
 //- ニュースカード
 mixin newsCard(item)
-	- const thumbImage = item.image || `./images/common/news_thumb-${item.category}.webp`
+	- const thumbImage = item.image || `/images/common/news_thumb-${item.category}.webp`
 	a.c-newsCard(href=item.url || '#')
 		.c-newsCard__thumb
 			img(src=thumbImage alt=item.title)
@@ -84,3 +84,49 @@ mixin comicsCard(item)
 mixin sectionBtn(label, url)
 	a.c-sectionBtn(href=url)
 		span= label
+
+//- パンくずリスト
+mixin breadcrumb(items)
+	nav.c-breadcrumb
+		each item, index in items
+			span.c-breadcrumb__item
+				if index < items.length - 1
+					a.c-breadcrumb__link(href=item.url)= item.label
+				else
+					span.c-breadcrumb__current= item.label
+
+//- フィルタータグ
+mixin filterTag(label, url, isActive)
+	a.c-filterTag(href=url class=isActive ? '--active' : '')= label
+
+//- ページネーション
+mixin pagination(current, total, baseUrl)
+	nav.c-pagination
+		if current > 1
+			a.c-pagination__arrow.--prev(href=`${baseUrl}?page=${current - 1}`)
+				img(src='/images/common/bread_arrow.svg' alt='前へ')
+		else
+			span.c-pagination__arrow.--prev.--disabled
+				img(src='/images/common/bread_arrow.svg' alt='')
+		.c-pagination__numbers
+			- const start = Math.max(1, current - 2)
+			- const end = Math.min(total, current + 2)
+			if start > 1
+				a.c-pagination__number(href=`${baseUrl}?page=1`) 1
+				if start > 2
+					span.c-pagination__ellipsis ...
+			- for (let i = start; i <= end; i++)
+				if i === current
+					span.c-pagination__number.--active= i
+				else
+					a.c-pagination__number(href=`${baseUrl}?page=${i}`)= i
+			if end < total
+				if end < total - 1
+					span.c-pagination__ellipsis ...
+				a.c-pagination__number(href=`${baseUrl}?page=${total}`)= total
+		if current < total
+			a.c-pagination__arrow.--next(href=`${baseUrl}?page=${current + 1}`)
+				img(src='/images/common/bread_arrow.svg' alt='次へ')
+		else
+			span.c-pagination__arrow.--next.--disabled
+				img(src='/images/common/bread_arrow.svg' alt='')

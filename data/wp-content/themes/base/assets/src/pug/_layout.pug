@@ -10,10 +10,9 @@ head
 		meta#viewport(content='width=device-width', name='viewport')
 		+meta(meta)
 		+ogp(ogp)
-		if slug == 'home'
-			script(type='module' src='./js/main.tsx')
+		script(type='module' src='./js/main.tsx')
 body#top(class=slug)
-	#wrap
+	#wrap.l-wrap
 		block header
 			include _inc_header
 		block spnav

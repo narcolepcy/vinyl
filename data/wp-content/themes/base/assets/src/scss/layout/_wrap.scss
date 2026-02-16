@@ -1,0 +1,14 @@
+@use 'global' as g;
+@use 'sass:math';
+
+.l-wrap{
+	position: relative;
+	background: url('/images/home/texture_w.jpg') no-repeat center / cover;
+	padding-top: 70px;
+	@include g.mq(md){
+		padding-top: 80px;
+	}
+}
+.home .l-wrap{
+	padding-top: 0;
+}

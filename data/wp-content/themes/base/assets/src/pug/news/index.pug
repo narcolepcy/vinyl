@@ -1,0 +1,148 @@
+extends ../_layout.pug
+block vars
+	-
+		ogp = {
+			'title':'NEWS | VINYL - 漫画紹介サイト',
+			'description':'VINYLのニュース一覧ページです。',
+			'url':'test',
+			'image':'test',
+			'siteName':'VINYL',
+			'lang':'ja_JP',
+			'fbid':'test',
+		}
+	- slug = 'news'
+
+	//- パンくずリストデータ
+	-
+		const breadcrumbItems = [
+			{ label: 'top', url: '/' },
+			{ label: 'news', url: '/news/' }
+		]
+
+	//- カテゴリフィルターデータ
+	-
+		const categories = [
+			{ label: 'ALL', url: '/news/', isActive: true },
+			{ label: 'NEWS', url: '/news/?category=news', isActive: false },
+			{ label: 'MEDIA', url: '/news/?category=media', isActive: false },
+			{ label: 'EVENT', url: '/news/?category=event', isActive: false },
+			{ label: 'GOODS', url: '/news/?category=goods', isActive: false }
+		]
+
+	//- 作品検索データ
+	-
+		const works = [
+			{ label: '作品A', url: '/news/?work=a', isActive: false },
+			{ label: '作品B', url: '/news/?work=b', isActive: false },
+			{ label: '作品C', url: '/news/?work=c', isActive: false },
+			{ label: '作品D', url: '/news/?work=d', isActive: false },
+			{ label: '作品E', url: '/news/?work=e', isActive: false }
+		]
+
+	//- ニュースデータ (ダミー)
+	-
+		const newsItems = [
+			{
+				date: '2026.01.14',
+				category: 'NEWS',
+				title: 'ダミーテキストダミーテキスト〇〇周年記念フェア開催決定！',
+				url: '/news/1/'
+			},
+			{
+				date: '2026.01.12',
+				category: 'MEDIA',
+				title: '「ダミーテキスト」アニメ化決定！',
+				url: '/news/2/'
+			},
+			{
+				date: '2026.01.10',
+				category: 'EVENT',
+				title: 'ダミーテキスト単行本発売記念サイン会のお知らせ',
+				url: '/news/3/'
+			},
+			{
+				date: '2026.01.08',
+				category: 'GOODS',
+				title: '新作グッズ発売のお知らせ',
+				url: '/news/4/'
+			},
+			{
+				date: '2026.01.06',
+				category: 'NEWS',
+				title: 'ダミーテキストダミーテキスト連載開始のお知らせ',
+				url: '/news/5/'
+			},
+			{
+				date: '2026.01.04',
+				category: 'MEDIA',
+				title: 'ダミーテキスト映画化決定！公開日も発表',
+				url: '/news/6/'
+			},
+			{
+				date: '2026.01.02',
+				category: 'EVENT',
+				title: '年始イベント開催のお知らせ',
+				url: '/news/7/'
+			},
+			{
+				date: '2025.12.28',
+				category: 'NEWS',
+				title: '年末年始の営業について',
+				url: '/news/8/'
+			},
+			{
+				date: '2025.12.24',
+				category: 'GOODS',
+				title: 'クリスマス限定グッズ販売開始！',
+				url: '/news/9/'
+			}
+		]
+
+	//- ページネーションデータ
+	- const currentPage = 1
+	- const totalPages = 5
+
+block contents
+	main.p-newsList
+		.l-content
+			//- パンくずリスト
+			.p-newsList__breadcrumb
+				+breadcrumb(breadcrumbItems)
+
+			//- セクションヘッダー
+			.p-newsList__header
+				+sectionTitle('NEWS', 'news')
+			
+			.l-content_inner
+				//- フィルター
+				.p-newsList__filters
+					//- カテゴリフィルター
+					.p-newsList__filterSection
+						.p-newsList__filterSection-title カテゴリ
+						.c-filterTagGroup
+							each cat in categories
+								+filterTag(cat.label, cat.url, cat.isActive)
+
+					//- 作品検索 (アコーディオン)
+					.p-newsList__filterSection
+						.p-newsList__accordion#workAccordion
+							.p-newsList__accordionHeader(onclick="this.parentElement.classList.toggle('--open')")
+								span.p-newsList__accordionTitle
+									<svg width="50" height="28" viewBox="0 0 50 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+										<path d="M25 0.5C31.8343 0.5 37.9972 2.05271 42.4336 4.53711C46.886 7.03052 49.5 10.3961 49.5 14C49.5 17.6039 46.886 20.9695 42.4336 23.4629C37.9972 25.9473 31.8343 27.5 25 27.5C18.1657 27.5 12.0028 25.9473 7.56641 23.4629C3.11405 20.9695 0.5 17.6039 0.5 14C0.5 10.3961 3.11405 7.03052 7.56641 4.53711C12.0028 2.05271 18.1657 0.5 25 0.5Z" fill="white" stroke="black"/>
+										<path class="p-newsList__accordionArrow" d="M25 21L33.6603 10.5H16.3397L25 21Z" fill="black"/>
+									</svg>
+									| 作品で探す								
+							.p-newsList__accordionBody
+								.c-filterTagGroup
+									each work in works
+										+filterTag(work.label, work.url, work.isActive)
+
+				//- ニュースグリッド			
+				.p-newsList__grid
+					each item in newsItems
+						+newsCard(item)
+
+				//- ページネーション
+				.p-newsList__pagination
+					+pagination(currentPage, totalPages, '/news/')

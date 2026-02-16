@@ -1,18 +1,16 @@
 {
-  "index.html": {
-    "file": "js/home.js",
-    "src": "index.html",
-    "isEntry": true,
+  "_main.js": {
+    "file": "js/main.js",
     "css": [
       "css/style.css"
     ],
     "assets": [
+      "images/bg2.gif",
+      "images/fv_overlay.gif",
       "images/fv_vector.svg",
       "images/texture_b.jpg",
-      "images/fv_overlay.gif",
       "images/fv_image.gif",
       "images/heatmap_bg.jpg",
-      "images/bg2.gif",
       "images/texture_w.jpg"
     ]
   }

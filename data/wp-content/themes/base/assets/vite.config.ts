@@ -44,6 +44,7 @@ export default ({ mode }) => {
       rollupOptions: {
         input: {
           home: path.resolve(__dirname, root, 'index.html'),
+          news: path.resolve(__dirname, root, 'news/index.html'),
         },
         output: {
           assetFileNames: (assetInfo) => {
