@@ -1,0 +1,157 @@
+{
+  "key": "group_comics_goods",
+  "title": "グッズ",
+  "fields": [
+    {
+      "key": "field_comics_goods_banner",
+      "label": "グッズバナー画像",
+      "name": "goods_banner",
+      "aria-label": "",
+      "type": "image",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "return_format": "array",
+      "library": "all",
+      "preview_size": "large"
+    },
+    {
+      "key": "field_comics_goods_banner_url",
+      "label": "バナーリンクURL",
+      "name": "goods_banner_url",
+      "aria-label": "",
+      "type": "url",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": "",
+      "placeholder": ""
+    },
+    {
+      "key": "field_comics_goods_list",
+      "label": "グッズリスト",
+      "name": "goods_list",
+      "aria-label": "",
+      "type": "repeater",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "layout": "block",
+      "pagination": 0,
+      "min": 0,
+      "max": 0,
+      "collapsed": "field_goods_title",
+      "button_label": "グッズを追加",
+      "rows_per_page": 20,
+      "sub_fields": [
+        {
+          "key": "field_goods_image",
+          "label": "画像",
+          "name": "image",
+          "aria-label": "",
+          "type": "image",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "return_format": "array",
+          "library": "all",
+          "preview_size": "medium",
+          "parent_repeater": "field_comics_goods_list"
+        },
+        {
+          "key": "field_goods_title",
+          "label": "タイトル",
+          "name": "title",
+          "aria-label": "",
+          "type": "text",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "placeholder": "",
+          "parent_repeater": "field_comics_goods_list"
+        },
+        {
+          "key": "field_goods_text",
+          "label": "テキスト",
+          "name": "text",
+          "aria-label": "",
+          "type": "textarea",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "rows": 2,
+          "placeholder": "",
+          "parent_repeater": "field_comics_goods_list"
+        },
+        {
+          "key": "field_goods_url",
+          "label": "購入URL",
+          "name": "purchase_url",
+          "aria-label": "",
+          "type": "url",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "placeholder": "",
+          "parent_repeater": "field_comics_goods_list"
+        }
+      ]
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "post_type",
+        "operator": "==",
+        "value": "comics"
+      }
+    ]
+  ],
+  "menu_order": 7,
+  "position": "acf_after_title",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "hide_on_screen": "",
+  "active": true,
+  "description": "",
+  "show_in_rest": 0
+}

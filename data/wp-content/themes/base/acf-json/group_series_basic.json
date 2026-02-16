@@ -1,0 +1,125 @@
+{
+  "key": "group_series_basic",
+  "title": "作品基本情報",
+  "fields": [
+    {
+      "key": "field_series_display_title",
+      "label": "表示タイトル（HTML可）",
+      "name": "display_title",
+      "aria-label": "",
+      "type": "text",
+      "instructions": "ルビを含む表示タイトル。例: <ruby>能美<rt>のうみ</rt></ruby>先輩の<ruby>弁明<rt>べんめい</rt></ruby>",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": "",
+      "maxlength": "",
+      "placeholder": ""
+    },
+    {
+      "key": "field_series_author",
+      "label": "著者",
+      "name": "author",
+      "aria-label": "",
+      "type": "post_object",
+      "instructions": "著者を選択",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "post_type": [
+        "author"
+      ],
+      "post_status": "",
+      "taxonomy": "",
+      "return_format": "object",
+      "multiple": 1,
+      "allow_null": 0,
+      "ui": 1
+    },
+    {
+      "key": "field_series_publish_date",
+      "label": "公開日",
+      "name": "publish_date",
+      "aria-label": "",
+      "type": "date_picker",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "display_format": "Y.m.d",
+      "return_format": "Y.m.d",
+      "first_day": 1
+    },
+    {
+      "key": "field_series_preview_url",
+      "label": "試し読みリンクURL",
+      "name": "preview_url",
+      "aria-label": "",
+      "type": "url",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": "",
+      "placeholder": ""
+    },
+    {
+      "key": "field_series_related_comics",
+      "label": "関連単行本ページ",
+      "name": "related_comics",
+      "aria-label": "",
+      "type": "post_object",
+      "instructions": "単行本ページがあれば選択（「単行本ページはこちら」リンク）",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "post_type": [
+        "comics"
+      ],
+      "post_status": "",
+      "taxonomy": "",
+      "return_format": "object",
+      "multiple": 0,
+      "allow_null": 1,
+      "ui": 1
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "post_type",
+        "operator": "==",
+        "value": "series"
+      }
+    ]
+  ],
+  "menu_order": 0,
+  "position": "acf_after_title",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "hide_on_screen": "",
+  "active": true,
+  "description": "",
+  "show_in_rest": 0
+}

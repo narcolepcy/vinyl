@@ -1,0 +1,103 @@
+{
+  "key": "group_comics_volume",
+  "title": "巻情報",
+  "fields": [
+    {
+      "key": "field_volume_parent_comics",
+      "label": "単行本",
+      "name": "parent_comics",
+      "aria-label": "",
+      "type": "post_object",
+      "instructions": "この巻が属する単行本を選択",
+      "required": 1,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "50",
+        "class": "",
+        "id": ""
+      },
+      "post_type": [
+        "comics"
+      ],
+      "post_status": "",
+      "taxonomy": "",
+      "return_format": "object",
+      "multiple": 0,
+      "allow_null": 0,
+      "ui": 1
+    },
+    {
+      "key": "field_volume_release_date",
+      "label": "発売日",
+      "name": "release_date",
+      "aria-label": "",
+      "type": "date_picker",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "50",
+        "class": "",
+        "id": ""
+      },
+      "display_format": "Y.m.d",
+      "return_format": "Y.m.d",
+      "first_day": 1
+    },
+    {
+      "key": "field_volume_description",
+      "label": "説明文",
+      "name": "description",
+      "aria-label": "",
+      "type": "textarea",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": "",
+      "maxlength": "",
+      "rows": 4,
+      "placeholder": "",
+      "new_lines": ""
+    },
+    {
+      "key": "field_volume_preview_url",
+      "label": "試し読みURL",
+      "name": "preview_url",
+      "aria-label": "",
+      "type": "url",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": "",
+      "placeholder": ""
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "post_type",
+        "operator": "==",
+        "value": "comics_volume"
+      }
+    ]
+  ],
+  "menu_order": 0,
+  "position": "acf_after_title",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "hide_on_screen": "",
+  "active": true,
+  "description": "",
+  "show_in_rest": 0
+}

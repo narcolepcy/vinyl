@@ -223,3 +223,324 @@ function get_current_term_link($tax){
 
 	return $this_term_link_array;
 }
+
+/* ===============================================
+#作品関連のヘルパー関数
+=============================================== */
+
+/**
+ * 関連ニュースを取得する
+ * NEWSの related_works フィールドから逆引き
+ *
+ * @param int $post_id 作品のID（comics または series）
+ * @param int $limit 取得件数（デフォルト3件）
+ * @return array WP_Postオブジェクトの配列
+ */
+function vinyl_get_related_news($post_id, $limit = 3) {
+	$args = [
+		'post_type'      => 'news',
+		'posts_per_page' => $limit,
+		'meta_query'     => [
+			[
+				'key'     => 'related_works',
+				'value'   => sprintf(':"%d";', $post_id),
+				'compare' => 'LIKE',
+			],
+		],
+		'orderby'        => 'date',
+		'order'          => 'DESC',
+	];
+
+	return get_posts($args);
+}
+
+/**
+ * 関連ニュースの総数を取得
+ *
+ * @param int $post_id 作品のID
+ * @return int ニュース件数
+ */
+function vinyl_get_related_news_count($post_id) {
+	$args = [
+		'post_type'      => 'news',
+		'posts_per_page' => -1,
+		'meta_query'     => [
+			[
+				'key'     => 'related_works',
+				'value'   => sprintf(':"%d";', $post_id),
+				'compare' => 'LIKE',
+			],
+		],
+		'fields'         => 'ids',
+	];
+
+	$posts = get_posts($args);
+	return count($posts);
+}
+
+/**
+ * 著者の関連作品を取得する
+ *
+ * @param int $author_id 著者のID
+ * @param string|array $post_type 投稿タイプ（デフォルト: comics, series）
+ * @param int $limit 取得件数（デフォルト4件）
+ * @param int $exclude_id 除外する投稿ID
+ * @return array WP_Postオブジェクトの配列
+ */
+function vinyl_get_author_works($author_id, $post_type = ['comics', 'series'], $limit = 4, $exclude_id = 0) {
+	$args = [
+		'post_type'      => $post_type,
+		'posts_per_page' => $limit,
+		'meta_query'     => [
+			[
+				'key'     => 'author',
+				'value'   => sprintf(':"%d";', $author_id),
+				'compare' => 'LIKE',
+			],
+		],
+		'post__not_in'   => $exclude_id ? [$exclude_id] : [],
+		'orderby'        => 'date',
+		'order'          => 'DESC',
+	];
+
+	return get_posts($args);
+}
+
+/**
+ * 著者の表示名を取得（HTML可）
+ * display_nameフィールドがあればそれを、なければタイトルを返す
+ *
+ * @param int|WP_Post $author 著者の投稿ID or オブジェクト
+ * @return string HTML（rubyタグ許可）
+ */
+function vinyl_get_author_display_name($author) {
+	if (is_numeric($author)) {
+		$author = get_post($author);
+	}
+
+	if (!$author) {
+		return '';
+	}
+
+	$display_name = get_field('display_name', $author->ID);
+
+	if ($display_name) {
+		return wp_kses($display_name, vinyl_allowed_ruby_tags());
+	}
+
+	return esc_html(get_the_title($author));
+}
+
+/**
+ * 作品の表示タイトルを取得（HTML可）
+ * display_titleフィールドがあればそれを、なければタイトルを返す
+ *
+ * @param int $post_id 投稿ID
+ * @return string HTML（rubyタグ許可）
+ */
+function vinyl_get_display_title($post_id = null) {
+	if (!$post_id) {
+		$post_id = get_the_ID();
+	}
+
+	$display_title = get_field('display_title', $post_id);
+
+	if ($display_title) {
+		return wp_kses($display_title, vinyl_allowed_ruby_tags());
+	}
+
+	return esc_html(get_the_title($post_id));
+}
+
+/**
+ * ルビ用に許可するHTMLタグ
+ *
+ * @return array wp_kses用の許可タグ配列
+ */
+function vinyl_allowed_ruby_tags() {
+	return [
+		'ruby' => [],
+		'rt'   => [],
+		'rp'   => [],
+	];
+}
+
+/* ===============================================
+#NEWバッジ判定
+=============================================== */
+
+/**
+ * 単話がNEWかどうかを判定（全体で最新2件）
+ *
+ * @param int $episode_id 単話のID
+ * @param int $new_count NEWとする件数（デフォルト2件）
+ * @return bool NEWならtrue
+ */
+function vinyl_is_new_episode($episode_id, $new_count = 2) {
+	static $new_episode_ids = null;
+
+	if ($new_episode_ids === null) {
+		$latest = get_posts([
+			'post_type'      => 'episode',
+			'posts_per_page' => $new_count,
+			'orderby'        => 'date',
+			'order'          => 'DESC',
+			'fields'         => 'ids',
+		]);
+		$new_episode_ids = $latest;
+	}
+
+	return in_array($episode_id, $new_episode_ids);
+}
+
+/**
+ * 連載作品の単話がNEWかどうかを判定（その作品内で最新2件）
+ *
+ * @param int $episode_id 単話のID
+ * @param int $series_id 連載作品のID
+ * @param int $new_count NEWとする件数（デフォルト2件）
+ * @return bool NEWならtrue
+ */
+function vinyl_is_new_episode_in_series($episode_id, $series_id, $new_count = 2) {
+	static $cache = [];
+
+	if (!isset($cache[$series_id])) {
+		$latest = get_posts([
+			'post_type'      => 'episode',
+			'posts_per_page' => $new_count,
+			'orderby'        => 'date',
+			'order'          => 'DESC',
+			'fields'         => 'ids',
+			'meta_query'     => [
+				[
+					'key'     => 'parent_series',
+					'value'   => $series_id,
+					'compare' => '=',
+				],
+			],
+		]);
+		$cache[$series_id] = $latest;
+	}
+
+	return in_array($episode_id, $cache[$series_id]);
+}
+
+/**
+ * 単行本の巻がNEWかどうかを判定（全体で最新2件）
+ *
+ * @param int $volume_id 巻のID
+ * @param int $new_count NEWとする件数（デフォルト2件）
+ * @return bool NEWならtrue
+ */
+function vinyl_is_new_volume($volume_id, $new_count = 2) {
+	static $new_volume_ids = null;
+
+	if ($new_volume_ids === null) {
+		$latest = get_posts([
+			'post_type'      => 'comics_volume',
+			'posts_per_page' => $new_count,
+			'orderby'        => 'date',
+			'order'          => 'DESC',
+			'fields'         => 'ids',
+		]);
+		$new_volume_ids = $latest;
+	}
+
+	return in_array($volume_id, $new_volume_ids);
+}
+
+/**
+ * 単行本の巻がNEWかどうかを判定（その単行本内で最新2件）
+ *
+ * @param int $volume_id 巻のID
+ * @param int $comics_id 単行本のID
+ * @param int $new_count NEWとする件数（デフォルト2件）
+ * @return bool NEWならtrue
+ */
+function vinyl_is_new_volume_in_comics($volume_id, $comics_id, $new_count = 2) {
+	static $cache = [];
+
+	if (!isset($cache[$comics_id])) {
+		$latest = get_posts([
+			'post_type'      => 'comics_volume',
+			'posts_per_page' => $new_count,
+			'orderby'        => 'date',
+			'order'          => 'DESC',
+			'fields'         => 'ids',
+			'meta_query'     => [
+				[
+					'key'     => 'parent_comics',
+					'value'   => $comics_id,
+					'compare' => '=',
+				],
+			],
+		]);
+		$cache[$comics_id] = $latest;
+	}
+
+	return in_array($volume_id, $cache[$comics_id]);
+}
+
+/* ===============================================
+#サイト共通設定
+=============================================== */
+
+/**
+ * ヘッダーロゴを取得
+ *
+ * @param string $size 画像サイズ（デフォルト: full）
+ * @return array|false ACF画像配列 or false
+ */
+function vinyl_get_header_logo($size = 'full') {
+	$logo = get_field('header_logo', 'site_settings');
+	return $logo ?: false;
+}
+
+/**
+ * フッターロゴを取得
+ * 未設定の場合はヘッダーロゴを返す
+ *
+ * @param string $size 画像サイズ（デフォルト: full）
+ * @return array|false ACF画像配列 or false
+ */
+function vinyl_get_footer_logo($size = 'full') {
+	$logo = get_field('footer_logo', 'site_settings');
+	if ($logo) {
+		return $logo;
+	}
+	// フッターロゴ未設定の場合はヘッダーロゴを使用
+	return vinyl_get_header_logo($size);
+}
+
+/**
+ * ロゴのimgタグを出力
+ *
+ * @param string $type 'header' or 'footer'
+ * @param string $size 画像サイズ
+ * @param array $attr 追加属性
+ * @return string imgタグ or 空文字
+ */
+function vinyl_logo_img($type = 'header', $size = 'full', $attr = []) {
+	$logo = ($type === 'footer') ? vinyl_get_footer_logo($size) : vinyl_get_header_logo($size);
+
+	if (!$logo) {
+		return '';
+	}
+
+	$default_attr = [
+		'src'    => esc_url($logo['url']),
+		'alt'    => esc_attr($logo['alt'] ?: get_bloginfo('name')),
+		'width'  => $logo['width'],
+		'height' => $logo['height'],
+	];
+
+	$attributes = array_merge($default_attr, $attr);
+	$attr_string = '';
+	foreach ($attributes as $key => $value) {
+		if ($value !== '') {
+			$attr_string .= sprintf(' %s="%s"', esc_attr($key), esc_attr($value));
+		}
+	}
+
+	return '<img' . $attr_string . '>';
+}

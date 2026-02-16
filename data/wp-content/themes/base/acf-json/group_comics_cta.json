@@ -1,0 +1,182 @@
+{
+  "key": "group_comics_cta",
+  "title": "購入はこちら",
+  "fields": [
+    {
+      "key": "field_comics_digital_links",
+      "label": "電子書籍のお取り扱い",
+      "name": "digital_purchase_links",
+      "aria-label": "",
+      "type": "repeater",
+      "instructions": "最初の2件は大きく表示されます",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "layout": "table",
+      "pagination": 0,
+      "min": 0,
+      "max": 0,
+      "collapsed": "",
+      "button_label": "リンクを追加",
+      "rows_per_page": 20,
+      "sub_fields": [
+        {
+          "key": "field_digital_logo",
+          "label": "ロゴ",
+          "name": "logo",
+          "aria-label": "",
+          "type": "image",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "return_format": "array",
+          "library": "all",
+          "preview_size": "thumbnail",
+          "parent_repeater": "field_comics_digital_links"
+        },
+        {
+          "key": "field_digital_url",
+          "label": "リンクURL",
+          "name": "url",
+          "aria-label": "",
+          "type": "url",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "placeholder": "",
+          "parent_repeater": "field_comics_digital_links"
+        },
+        {
+          "key": "field_digital_name",
+          "label": "書店名",
+          "name": "name",
+          "aria-label": "",
+          "type": "text",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "placeholder": "",
+          "parent_repeater": "field_comics_digital_links"
+        }
+      ]
+    },
+    {
+      "key": "field_comics_store_links",
+      "label": "書店でのお取り扱い",
+      "name": "store_purchase_links",
+      "aria-label": "",
+      "type": "repeater",
+      "instructions": "最初の2件は大きく表示されます",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "layout": "table",
+      "pagination": 0,
+      "min": 0,
+      "max": 0,
+      "collapsed": "",
+      "button_label": "リンクを追加",
+      "rows_per_page": 20,
+      "sub_fields": [
+        {
+          "key": "field_store_logo",
+          "label": "ロゴ",
+          "name": "logo",
+          "aria-label": "",
+          "type": "image",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "return_format": "array",
+          "library": "all",
+          "preview_size": "thumbnail",
+          "parent_repeater": "field_comics_store_links"
+        },
+        {
+          "key": "field_store_url",
+          "label": "リンクURL",
+          "name": "url",
+          "aria-label": "",
+          "type": "url",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "placeholder": "",
+          "parent_repeater": "field_comics_store_links"
+        },
+        {
+          "key": "field_store_name",
+          "label": "書店名",
+          "name": "name",
+          "aria-label": "",
+          "type": "text",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "placeholder": "",
+          "parent_repeater": "field_comics_store_links"
+        }
+      ]
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "post_type",
+        "operator": "==",
+        "value": "comics"
+      }
+    ]
+  ],
+  "menu_order": 3,
+  "position": "acf_after_title",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "hide_on_screen": "",
+  "active": true,
+  "description": "",
+  "show_in_rest": 0
+}

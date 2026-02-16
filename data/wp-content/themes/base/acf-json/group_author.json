@@ -1,0 +1,62 @@
+{
+  "key": "group_author",
+  "title": "著者情報",
+  "fields": [
+    {
+      "key": "field_author_display_name",
+      "label": "表示名（HTML可）",
+      "name": "display_name",
+      "aria-label": "",
+      "type": "text",
+      "instructions": "ルビを含む表示名。例: <ruby>大麦<rt>おおむぎ</rt></ruby>こあら",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": "",
+      "maxlength": "",
+      "placeholder": "<ruby>大麦<rt>おおむぎ</rt></ruby>こあら"
+    },
+    {
+      "key": "field_author_profile",
+      "label": "プロフィール",
+      "name": "author_profile",
+      "aria-label": "",
+      "type": "textarea",
+      "instructions": "著者のプロフィール文",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": "",
+      "maxlength": "",
+      "rows": 4,
+      "placeholder": "",
+      "new_lines": ""
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "post_type",
+        "operator": "==",
+        "value": "author"
+      }
+    ]
+  ],
+  "menu_order": 0,
+  "position": "acf_after_title",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "hide_on_screen": "",
+  "active": true,
+  "description": "",
+  "show_in_rest": 0
+}
