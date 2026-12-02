@@ -74,6 +74,7 @@ Claude Code で進める場合は「comp-coding」スキル（カンプをコー
 - **背景テクスチャ**：`bg-texture-light` / `bg-texture-dark`
 - 文字の既定（Bricolage の opsz 14・行間 1.4・字間 0.03em）は body に設定済み。個別に書かない
 - 状態は `hover:` `focus-visible:` `aria-expanded:` `data-[state=open]:` などのバリアントで書く。フォーカスは必ず見えるようにする。タップ領域 44px 以上。アニメーションは `motion-safe:` / `motion-reduce:` で分ける
+- ホバーで変わる要素には `transition-opacity` / `transition-colors` などと `motion-reduce:transition-none` を付ける。時間は `theme.css` の `--default-transition-duration`（0.3 秒）で共通にしているので `duration-*` は書かない。下線・取り消し線は `underline decoration-transparent hover:decoration-current` のように線の色で出す
 - クラス名を文字列連結で組み立てない。条件付きのクラスは `vinyl_cx('基本のクラス', ['追加クラス' => $条件])`
 - 同じクラスの組み合わせが 3 回以上出たら `template-parts/` に切り出す
 
