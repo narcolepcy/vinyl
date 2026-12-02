@@ -2,7 +2,7 @@
 $vinyl_card = $args;
 ?>
 <a class="group flex items-start gap-3.25 md:flex-col md:gap-6.25" href="<?php echo esc_url($vinyl_card['url']); ?>">
-	<div class="size-20 shrink-0 overflow-hidden md:aspect-square md:size-auto md:w-full">
+	<div class="size-20 shrink-0 md:aspect-square md:size-auto md:w-full">
 		<img class="size-full object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none" src="<?php echo esc_url($vinyl_card['image']); ?>" alt="" width="285" height="285" loading="lazy">
 	</div>
 	<div class="flex min-w-0 flex-col gap-1.5 md:gap-3.5">
