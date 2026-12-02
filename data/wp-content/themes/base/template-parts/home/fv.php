@@ -5,7 +5,7 @@ if (!$vinyl_slides) {
 }
 $vinyl_slide_count = count($vinyl_slides);
 ?>
-<section class="relative z-10 h-190 overflow-hidden bg-fv-dark [clip-path:circle(475px_at_50%_284px)] md:h-182.5 md:[clip-path:none]" aria-label="メインビジュアル" data-fv>
+<section class="relative z-10 h-190 overflow-hidden bg-fv-dark mask-fv-circle md:h-182.5 md:[mask-image:none]" aria-label="メインビジュアル" data-fv>
 	<div class="absolute top-84 left-[calc(50%+1.5px)] h-100.75 w-78.5 -translate-1/2 -rotate-20 bg-paper md:top-85.25 md:left-[calc(50%-4.5px)] md:h-128.25 md:w-100 md:rotate-[17.71deg]" aria-hidden="true"></div>
 
 	<div class="absolute top-86.5 left-[calc(50%+4.5px)] h-99.25 w-77.5 -translate-1/2 -rotate-10 md:top-87 md:left-[calc(50%-1px)] md:h-128.25 md:w-100 md:rotate-10">

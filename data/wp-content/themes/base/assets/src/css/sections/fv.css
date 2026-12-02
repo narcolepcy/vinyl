@@ -5,20 +5,15 @@
 
 @utility bg-fv-dark {
   background-color: var(--color-ink);
-  background-image: url('../../../images/home/fv_bg.jpg');
+  background-image: url('../../../images/home/fv_grain.webp');
   background-size: cover;
   background-position: center top;
+
+  @media (prefers-reduced-motion: reduce) {
+    background-image: url('../../../images/home/fv_grain_static.webp');
+  }
 }
 
-@utility bg-collection {
-  background-color: var(--color-surface);
-  background-image: url('../../../images/home/collection_bg_sp.webp');
-  background-size: 100% 100%;
-  background-position: center top;
-  background-repeat: no-repeat;
-
-  @variant md {
-    background-image: url('../../../images/home/collection_bg.jpg');
-    background-size: cover;
-  }
+@utility mask-fv-circle {
+  mask-image: radial-gradient(circle 475px at 50% 284px, #000 calc(100% - 0.5px), transparent 100%);
 }
