@@ -13,7 +13,10 @@ $vinyl_collection_links = [
 	<ul class="relative flex h-full items-start justify-center gap-10 pt-26.5 md:container-content md:items-center md:justify-between md:gap-6 md:pt-0">
 		<?php foreach ($vinyl_collection_links as $vinyl_collection_link) : ?>
 			<li class="md:w-100">
-				<a class="flex h-34.5 w-25.5 items-center justify-center bg-ink font-ja text-lg leading-[1.2] font-medium tracking-[0.03em] text-paper mix-blend-overlay [writing-mode:vertical-rl] hover:mix-blend-normal focus-visible:mix-blend-normal focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper md:h-25 md:w-full md:leading-[1.4] md:[writing-mode:horizontal-tb]" href="<?php echo esc_url($vinyl_collection_link['url']); ?>"><?php echo esc_html($vinyl_collection_link['label']); ?></a>
+				<a class="group relative block h-34.5 w-25.5 font-ja text-lg leading-[1.2] font-medium tracking-[0.03em] text-paper [writing-mode:vertical-rl] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper md:h-25 md:w-full md:leading-[1.4] md:[writing-mode:horizontal-tb]" href="<?php echo esc_url($vinyl_collection_link['url']); ?>">
+					<span class="absolute inset-0 flex items-center justify-center bg-ink mix-blend-overlay" aria-hidden="true"><?php echo esc_html($vinyl_collection_link['label']); ?></span>
+					<span class="absolute inset-0 flex items-center justify-center bg-ink opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"><?php echo esc_html($vinyl_collection_link['label']); ?></span>
+				</a>
 			</li>
 		<?php endforeach; ?>
 	</ul>

@@ -21,17 +21,17 @@ $vinyl_footer_logo = vinyl_logo_img('footer', 'full', ['class' => 'h-15 w-auto']
 			</nav>
 
 			<div class="flex flex-col items-center gap-7.5 border-y border-inherit pt-7.5 pr-12.75 pb-13.5 md:col-start-2 md:row-start-1 md:flex-row md:gap-10 md:self-end md:border-0 md:pt-0 md:pr-0 md:pb-6.25">
-				<a class="block hover:opacity-70 focus-visible:outline-current" href="<?php echo esc_url(home_url('/')); ?>">
+				<a class="block transition-opacity duration-300 hover:opacity-70 focus-visible:outline-current motion-reduce:transition-none" href="<?php echo esc_url(home_url('/')); ?>">
 					<?php if ($vinyl_footer_logo) : ?>
 						<?php echo $vinyl_footer_logo; ?>
 					<?php else : ?>
 						<img class="h-15 w-auto" src="<?php echo vinyl_img('common/logo_vinyl_partner.png'); ?>" alt="Vinyl" width="124" height="59" loading="lazy">
 					<?php endif; ?>
 				</a>
-				<a class="block hover:opacity-70 focus-visible:outline-current" href="<?php echo esc_url(VINYL_KOBUNSHA_URL); ?>" target="_blank" rel="noopener">
+				<a class="block transition-opacity duration-300 hover:opacity-70 focus-visible:outline-current motion-reduce:transition-none" href="<?php echo esc_url(VINYL_KOBUNSHA_URL); ?>" target="_blank" rel="noopener">
 					<img class="h-7.5 w-auto md:h-10" src="<?php echo vinyl_img('common/logo_kobunsha.svg'); ?>" alt="光文社（外部サイト）" width="198" height="40" loading="lazy">
 				</a>
-				<a class="flex size-11 items-center justify-center hover:opacity-70 focus-visible:outline-current md:size-11" href="<?php echo esc_url(VINYL_SNS_X_URL); ?>" target="_blank" rel="noopener">
+				<a class="flex size-11 items-center justify-center transition-opacity duration-300 hover:opacity-70 focus-visible:outline-current motion-reduce:transition-none md:size-11" href="<?php echo esc_url(VINYL_SNS_X_URL); ?>" target="_blank" rel="noopener">
 					<img class="size-8 md:size-10" src="<?php echo vinyl_img('common/icon_x.svg'); ?>" alt="X（外部サイト）" width="40" height="40" loading="lazy">
 				</a>
 			</div>

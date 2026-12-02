@@ -33,7 +33,7 @@ $vinyl_header_logo = vinyl_logo_img('header', 'full', ['class' => 'h-8.5 w-auto'
 					</li>
 				<?php endforeach; ?>
 				<li>
-					<a class="-mx-3 flex size-11 items-center justify-center hover:opacity-70 focus-visible:outline-current" href="<?php echo esc_url(VINYL_SNS_X_URL); ?>" target="_blank" rel="noopener">
+					<a class="-mx-3 flex size-11 items-center justify-center transition-opacity duration-300 hover:opacity-70 focus-visible:outline-current motion-reduce:transition-none" href="<?php echo esc_url(VINYL_SNS_X_URL); ?>" target="_blank" rel="noopener">
 						<img class="size-5" src="<?php echo vinyl_img('common/icon_x.svg'); ?>" alt="X（外部サイト）" width="20" height="20">
 					</a>
 				</li>
