@@ -7,7 +7,7 @@ $vinyl_last = count($vinyl_items) - 1;
 		<?php foreach ($vinyl_items as $vinyl_index => $vinyl_item) : ?>
 			<li class="flex items-center gap-x-2.5 md:gap-x-3.75">
 				<?php if ($vinyl_item['url']) : ?>
-					<a class="-my-3 inline-block py-3 hover:underline" href="<?php echo esc_url($vinyl_item['url']); ?>"><?php echo esc_html($vinyl_item['label']); ?></a>
+					<a class="-my-3 inline-block py-3 underline decoration-transparent transition-colors hover:decoration-current motion-reduce:transition-none" href="<?php echo esc_url($vinyl_item['url']); ?>"><?php echo esc_html($vinyl_item['label']); ?></a>
 				<?php else : ?>
 					<span aria-current="page"><?php echo esc_html($vinyl_item['label']); ?></span>
 				<?php endif; ?>

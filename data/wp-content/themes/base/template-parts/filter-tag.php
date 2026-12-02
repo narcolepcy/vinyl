@@ -3,7 +3,7 @@ $vinyl_args = wp_parse_args($args, ['label' => '', 'url' => '', 'active' => fals
 $vinyl_is_work = $vinyl_args['size'] === 'work';
 ?>
 <a class="<?php echo vinyl_cx(
-	'relative inline-flex min-h-7 max-w-full items-center justify-center rounded-full border border-ink px-1.5 text-center md:px-2 transition-colors duration-300 after:absolute after:inset-x-0 after:-inset-y-2 hover:bg-ink hover:text-paper focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none motion-reduce:transition-none',
+	'relative inline-flex min-h-7 max-w-full items-center justify-center rounded-full border border-ink px-1.5 text-center md:px-2 transition-colors after:absolute after:inset-x-0 after:-inset-y-2 hover:bg-ink hover:text-paper focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none motion-reduce:transition-none',
 	[
 		'bg-ink text-paper' => $vinyl_args['active'],
 		'bg-paper' => !$vinyl_args['active'],

@@ -15,7 +15,7 @@ $vinyl_collection_links = [
 			<li class="md:w-100">
 				<a class="group relative block h-34.5 w-25.5 font-ja text-lg leading-[1.2] font-medium tracking-[0.03em] text-paper [writing-mode:vertical-rl] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper md:h-25 md:w-full md:leading-[1.4] md:[writing-mode:horizontal-tb]" href="<?php echo esc_url($vinyl_collection_link['url']); ?>">
 					<span class="absolute inset-0 flex items-center justify-center bg-ink mix-blend-overlay" aria-hidden="true"><?php echo esc_html($vinyl_collection_link['label']); ?></span>
-					<span class="absolute inset-0 flex items-center justify-center bg-ink opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"><?php echo esc_html($vinyl_collection_link['label']); ?></span>
+					<span class="absolute inset-0 flex items-center justify-center bg-ink opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"><?php echo esc_html($vinyl_collection_link['label']); ?></span>
 				</a>
 			</li>
 		<?php endforeach; ?>

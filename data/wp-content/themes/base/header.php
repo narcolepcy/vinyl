@@ -29,11 +29,11 @@ $vinyl_header_logo = vinyl_logo_img('header', 'full', ['class' => 'h-8.5 w-auto'
 			<ul class="flex items-center gap-7.5">
 				<?php foreach ($vinyl_nav_items as $item) : ?>
 					<li>
-						<a class="<?php echo vinyl_cx('block py-2.5 font-en text-layout-nav tracking-normal hover:line-through focus-visible:outline-current', ['line-through' => $item['current']]); ?>" href="<?php echo esc_url($item['url']); ?>"<?php echo $item['current'] ? ' aria-current="page"' : ''; ?>><?php echo esc_html($item['key']); ?></a>
+						<a class="<?php echo vinyl_cx('block py-2.5 font-en text-layout-nav tracking-normal line-through transition-colors focus-visible:outline-current motion-reduce:transition-none', ['decoration-current' => $item['current'], 'decoration-transparent hover:decoration-current' => !$item['current']]); ?>" href="<?php echo esc_url($item['url']); ?>"<?php echo $item['current'] ? ' aria-current="page"' : ''; ?>><?php echo esc_html($item['key']); ?></a>
 					</li>
 				<?php endforeach; ?>
 				<li>
-					<a class="-mx-3 flex size-11 items-center justify-center transition-opacity duration-300 hover:opacity-70 focus-visible:outline-current motion-reduce:transition-none" href="<?php echo esc_url(VINYL_SNS_X_URL); ?>" target="_blank" rel="noopener">
+					<a class="-mx-3 flex size-11 items-center justify-center transition-opacity hover:opacity-70 focus-visible:outline-current motion-reduce:transition-none" href="<?php echo esc_url(VINYL_SNS_X_URL); ?>" target="_blank" rel="noopener">
 						<img class="size-5" src="<?php echo vinyl_img('common/icon_x.svg'); ?>" alt="X（外部サイト）" width="20" height="20">
 					</a>
 				</li>
@@ -49,7 +49,7 @@ $vinyl_header_logo = vinyl_logo_img('header', 'full', ['class' => 'h-8.5 w-auto'
 	</div>
 </header>
 
-<div class="invisible fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-ink text-white opacity-0 data-open:visible data-open:bg-layout-spnav data-open:opacity-100 motion-safe:transition-[opacity,visibility] motion-safe:data-open:transition-opacity motion-safe:duration-300 md:hidden" id="sp-nav" role="dialog" aria-modal="true" aria-label="メニュー" data-sp-nav>
+<div class="invisible fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-ink text-white opacity-0 data-open:visible data-open:bg-layout-spnav data-open:opacity-100 motion-safe:transition-[opacity,visibility] motion-safe:data-open:transition-opacity md:hidden" id="sp-nav" role="dialog" aria-modal="true" aria-label="メニュー" data-sp-nav>
 	<div class="flex items-start justify-between pt-5 pr-7.5 pl-6">
 		<a class="block focus-visible:outline-white" href="<?php echo esc_url(home_url('/')); ?>" data-sp-nav-link>
 			<img class="h-auto w-37.5" src="<?php echo vinyl_img('common/logo_header_sp.svg'); ?>" alt="<?php echo esc_attr($vinyl_site_name); ?>" width="150" height="67">
