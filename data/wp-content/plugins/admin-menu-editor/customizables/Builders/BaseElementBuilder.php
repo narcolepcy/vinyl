@@ -2,6 +2,7 @@
 
 namespace YahnisElsts\AdminMenuEditor\Customizable\Builders;
 
+use YahnisElsts\AdminMenuEditor\Customizable\Controls\Tooltip;
 use YahnisElsts\AdminMenuEditor\Customizable\Controls\UiElement;
 
 /**
@@ -19,12 +20,23 @@ abstract class BaseElementBuilder implements ElementBuilder {
 	protected $elementClass;
 
 	/**
+	 * @var array<ElementBuilder|UiElement|array>
+	 */
+	protected $children = array();
+
+	/**
+	 * @var array<string,array<ElementBuilder|UiElement>>
+	 */
+	protected array $slots = [];
+
+	/**
 	 * @param class-string<\YahnisElsts\AdminMenuEditor\Customizable\Controls\UiElement> $elementClass
 	 * @param array $params
 	 */
-	protected function __construct($elementClass, $params = array()) {
+	protected function __construct($elementClass, $params = array(), $children = array()) {
 		$this->elementClass = $elementClass;
 		$this->params = $params;
+		$this->children = $children;
 	}
 
 	protected static function buildItems($items, $preserveKeys = false) {
@@ -72,6 +84,11 @@ abstract class BaseElementBuilder implements ElementBuilder {
 		return $this;
 	}
 
+	public function tooltip($html, $type = Tooltip::DEFAULT_TYPE) {
+		$this->params['tooltip'] = new Tooltip($html, $type);
+		return $this;
+	}
+
 	public function classes(...$cssClassNames) {
 		return $this->addItemsToArrayParam('classes', $cssClassNames);
 	}
@@ -116,6 +133,10 @@ abstract class BaseElementBuilder implements ElementBuilder {
 		return $this;
 	}
 
+	public function getParam($name, $default = null) {
+		return $this->params[$name] ?? $default;
+	}
+
 	/**
 	 * Render the element only if the condition evaluates to true.
 	 *
@@ -124,6 +145,76 @@ abstract class BaseElementBuilder implements ElementBuilder {
 	public function onlyIf($condition) {
 		$this->params['renderCondition'] = $condition;
 		return $this;
+	}
+
+	/**
+	 * @param ElementBuilder|UiElement ...$children
+	 * @return $this
+	 */
+	public function add(...$children) {
+		return $this->addAll($children);
+	}
+
+	/**
+	 * @param array<ElementBuilder|UiElement> $children
+	 * @return $this
+	 */
+	public function addAll(array $children) {
+		foreach ($children as $child) {
+			$this->children[] = $child;
+		}
+		return $this;
+	}
+
+	/**
+	 * @return UiElement[]
+	 */
+	protected function buildChildren(): array {
+		return self::buildItems($this->children);
+	}
+
+	/**
+	 * Set the children for a named slot. This will overwrite any existing children in that slot.
+	 *
+	 * @param string $slotName
+	 * @param ...$children
+	 * @return $this
+	 */
+	public function slot(string $slotName, ...$children): self {
+		$this->slots[$slotName] = $children;
+		return $this;
+	}
+
+	/**
+	 * Add one or more children to a named slot. This will append to any existing children in that slot.
+	 *
+	 * @param string $slotName
+	 * @param ElementBuilder|UiElement ...$children
+	 * @return $this
+	 */
+	public function addToSlot(string $slotName, ...$children): self {
+		if ( !isset($this->slots[$slotName]) ) {
+			$this->slots[$slotName] = [];
+		}
+		$this->slots[$slotName] = array_merge($this->slots[$slotName], $children);
+		return $this;
+	}
+
+	protected function buildSlots(): array {
+		return array_map(function ($slotChildren) {
+			return self::buildItems($slotChildren);
+		}, $this->slots);
+	}
+
+	protected function buildParams(): array {
+		$params = $this->params;
+
+		$slots = $this->buildSlots();
+		if ( !empty($slots) ) {
+			$params['slots'] = $slots;
+		}
+
+		return $params;
 	}
 
 	/**

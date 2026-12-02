@@ -1,11 +1,12 @@
 <?php
 /**
- * ACF Admin Taxonomy Class
+ * @package ACF
+ * @author  WP Engine
  *
- * @class       ACF_Admin_Taxonomiy
- *
- * @package     ACF
- * @subpackage  Admin
+ * © 2026 Advanced Custom Fields (ACF®). All rights reserved.
+ * "ACF" is a trademark of WP Engine.
+ * Licensed under the GNU General Public License v2 or later.
+ * https://www.gnu.org/licenses/gpl-2.0.html
  */
 
 if ( ! class_exists( 'ACF_Admin_Taxonomy' ) ) :
@@ -336,6 +337,8 @@ if ( ! class_exists( 'ACF_Admin_Taxonomy' ) ) :
 					$_POST['acf_taxonomy']['meta_box_sanitize_cb'] = $existing_post['meta_box_sanitize_cb'];
 				}
 			}
+
+			$_POST['acf_taxonomy'] = acf_preserve_unsubmitted_abilities_settings( $_POST['acf_taxonomy'], $post ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Unslashed when saved.
 
 			// Save the taxonomy.
 			acf_update_internal_post_type( $_POST['acf_taxonomy'], $this->post_type ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Validated in verify_save_post

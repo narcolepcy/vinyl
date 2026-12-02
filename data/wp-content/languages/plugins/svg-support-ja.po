@@ -2,238 +2,134 @@
 # This file is distributed under the same license as the Plugins - SVG Support - Stable (latest release) package.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2025-08-08 13:30:46+0000\n"
+"PO-Revision-Date: 2026-11-14 07:16:27+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: GlotPress/4.0.1\n"
+"X-Generator: GlotPress/4.1.0\n"
 "Language: ja_JP\n"
 "Project-Id-Version: Plugins - SVG Support - Stable (latest release)\n"
 
-#: admin/svgs-settings-page.php:309
-msgid "Danger Zone"
+#: functions/enqueue.php:63
+msgid "Finish sign-up"
+msgstr "登録を完了"
+
+#: admin/svgs-settings-page.php:304
+msgid "Kit privacy policy"
+msgstr "キットのプライバシーポリシー"
+
+#: admin/svgs-settings-page.php:299
+msgid "Join the waitlist"
+msgstr "ウェイトリストに参加"
+
+#: functions/enqueue.php:59
+msgid "Saved"
+msgstr "保存しました"
+
+#: functions/enqueue.php:56
+msgid "Couldn't save — retrying on next change"
+msgstr "保存できませんでした — 次回の変更時に再試行します"
+
+#: functions/enqueue.php:55
+msgid "Changes saved"
+msgstr "変更を保存しました"
+
+#: functions/enqueue.php:54 functions/enqueue.php:58
+msgid "Saving…"
+msgstr "保存中…"
+
+#: admin/svgs-settings-page.php:379
+msgid "Try ShortPixel for free"
+msgstr "ShortPixelを無料でお試しください"
+
+#: admin/svgs-settings-page.php:377
+msgid "ShortPixel reduces the size of your JPG and PNG images with no visible quality loss — originals are kept in a backup folder. If you upgrade to a paid plan, I'll receive a small commission."
+msgstr "ShortPixel は、画質を損なうことなくJPG および PNG 画像のサイズを縮小します。元の画像はバックアップフォルダーに保存されます。有料プランにアップグレードすると、私に少額の手数料が入ります。"
+
+#: admin/svgs-settings-page.php:369
+msgid "Optimize your images"
+msgstr "画像を最適化しましょう"
+
+#: admin/svgs-settings-page.php:363
+msgid "Leave a review"
+msgstr "レビューを残す"
+
+#: admin/svgs-settings-page.php:358
+msgid "Get support"
+msgstr "サポートを受ける"
+
+#: admin/svgs-settings-page.php:348
+msgid "WordPress.org"
+msgstr "WordPress.org"
+
+#: admin/svgs-settings-page.php:251
+msgid "Danger zone"
 msgstr "危険ゾーン"
 
-#: admin/svgs-settings-page.php:266
-msgid "Legacy Settings"
+#: admin/svgs-settings-page.php:225
+msgid "Legacy settings"
 msgstr "レガシー設定"
 
 #: includes/svg-tags.php:32
 msgid "SVG Support: SVG Sanitizer library not found. Some features may be limited."
 msgstr "SVG サポート: SVG Sanitizer ライブラリが見つかりません。一部の機能が制限される可能性があります。"
 
-#: functions/attachment.php:509
+#: functions/attachment.php:757
 msgid "SVG sanitization failed for security reasons."
 msgstr "セキュリティ上の理由により、SVG サニタイズに失敗しました。"
 
-#: functions/attachment.php:392
-msgid "Unable to save sanitized SVG file."
-msgstr "サニタイズされた SVG ファイルを保存できません。"
-
-#: functions/attachment.php:377
-msgid "Unable to read SVG file for sanitization."
-msgstr "サニタイズのために SVG ファイルを読み込めません。"
-
-#: functions/attachment.php:345
+#: functions/attachment.php:427 functions/attachment.php:452
 msgid "File is not a valid SVG."
 msgstr "ファイルは有効な SVG ではありません。"
 
-#: functions/attachment.php:355
+#: functions/attachment.php:468
 msgid "Security check failed."
 msgstr "セキュリティチェックに失敗しました。"
 
-#: admin/svgs-settings-page.php:484
-msgid "Warpcast"
-msgstr "Warpcast"
-
-#: admin/svgs-settings-page.php:483
-msgid "Twitter"
-msgstr "Twitter"
-
-#: admin/svgs-settings-page.php:482
-msgid "Follow Benbodhi on:"
-msgstr "Benbodhi をフォロー:"
-
-#: admin/svgs-settings-page.php:399
+#: admin/svgs-settings-page.php:374
 msgid "ShortPixel logo"
 msgstr "ShortPixel ロゴ"
 
-#: admin/svgs-settings-page.php:223
-msgid "When enabled, only the first SVG in a .style-svg container will be inlined. Useful for Gutenberg Cover blocks with nested SVG images."
-msgstr "有効化すると、.style-svg コンテナ内の最初の SVG のみがインライン化されます。ネストされた SVG 画像を含む Gutenberg Cover ブロックに役立ちます。"
-
-#: admin/svgs-settings-page.php:217
-msgid "Skip Nested SVGs"
+#: admin/svgs-settings-page.php:197
+msgid "Skip nested SVGs"
 msgstr "ネストされた SVG をスキップする"
 
 #. translators: %1$s: Opening strong tag, %2$s: Closing strong tag, %3$s:
 #. Opening anchor tag for rating link, %4$s: Closing anchor tag
-#: admin/admin-init.php:213
+#: admin/admin-init.php:240
 msgid "If you like %1$sSVG Support%2$s please leave a %3$s★★★★★%4$s rating. A huge thanks in advance!"
 msgstr "%1$sSVG サポート%2$s が気に入ったら、%3$s★★★★★%4$s の評価を付けてください。どうぞよろしくお願いいたします !"
 
-#: admin/svgs-settings-page.php:432
-msgid "please consider leaving a"
-msgstr "残すことを検討してください"
-
-#: admin/svgs-settings-page.php:430
-msgid "If you like"
-msgstr "もし良かったら"
-
-#: admin/svgs-settings-page.php:364
-msgid "(or your custom class from above) to any IMG tags that you want this plugin to swap out with your actual SVG code."
-msgstr "(または上記のカスタム クラス) を、このプラグインで実際の SVG コードと置き換えたい IMG タグに追加します。"
-
-#: admin/svgs-settings-page.php:360
-msgid "Now, embed your SVG image like a standard image with the addition of adding the class"
-msgstr "次に、クラスを追加して、標準画像と同様に SVG 画像を埋め込みます"
-
-#: admin/svgs-settings-page.php:285
-msgid "Use case scenario: When using a visual builder such as in the Divi Theme or The Divi Builder, the class is not automatically added with the \"Automatically insert class?\" option selected or the builder module doesn't give you the option to manually add a CSS class directly to your image."
-msgstr "使用例のシナリオ: Divi テーマや Divi Builder などのビジュアルビルダーを使用する場合、「クラスを自動的に挿入しますか ?」オプションを選択してもクラスは自動的に追加されません。または、ビルダーモジュールで、画像に CSS クラスを手動で直接追加するオプションが提供されません。"
-
-#: admin/svgs-settings-page.php:283
-msgid "Checking this will automatically add the SVG class to ALL image tags containing SVG file sources in the rendered HTML via javascript and will therefore render all of your SVG files inline."
-msgstr "これをチェックすると、JavaScript 経由でレンダリングされた HTML 内の SVG ファイルソースを含むすべての画像タグに SVG クラスが自動的に追加され、すべての SVG ファイルがインラインでレンダリングされます。"
-
-#: admin/svgs-settings-page.php:282
-msgid "Use with caution!"
-msgstr "慎重に使用してください !"
-
-#: admin/svgs-settings-page.php:209
-msgid "Plugin can now go any level down to find your SVG! It will keep looking as long as the element with the target class has children. If it finds any IMG tags with .svg in the src URL, it will replace the IMG tag with your SVG code."
-msgstr "プラグインは、SVG を見つけるために任意のレベルまで下がれるようになりました。ターゲット クラスの要素に子がある限り、検索を続けます。src URL に .svg を含む IMG タグが見つかった場合、IMG タグを SVG コードに置き換えます。"
-
-#: admin/svgs-settings-page.php:207
-msgid "by typing it here. Leave blank to use the default class."
-msgstr "ここに入力します。デフォルトのクラスを使用する場合は空白のままにします。"
-
-#: admin/svgs-settings-page.php:205
-msgid "You can change it to your own class such as"
-msgstr "次のような独自のクラスに変更できます"
-
-#: admin/svgs-settings-page.php:203
+#: admin/svgs-settings-page.php:181
 msgid "The default target class is"
 msgstr "デフォルトのターゲットクラスは、"
 
-#: admin/svgs-settings-page.php:134
-msgid "Select the user roles that should bypass SVG sanitization."
-msgstr "SVG サニタイズをバイパスするユーザー権限グループを選択します。"
-
-#: admin/svgs-settings-page.php:108
-msgid "Select the user roles that are allowed to upload SVG files."
-msgstr "SVG ファイルのアップロードが許可されるユーザー権限グループを選択します。"
-
-#: admin/svgs-settings-page.php:38
-msgid "tags alone."
-msgstr "タグだけ。"
-
-#: admin/svgs-settings-page.php:37
-msgid "img"
-msgstr "img"
-
-#: admin/svgs-settings-page.php:35
-msgid "object"
-msgstr "オブジェクト"
-
-#: admin/svgs-settings-page.php:34
-msgid "embed"
-msgstr "埋め込み"
-
-#: admin/svgs-settings-page.php:33
-msgid "The main purpose of this is to allow styling of SVG elements. Usually your styling options are restricted when using"
-msgstr "この主な目的は、SVG 要素のスタイル設定を可能にすることです。通常、スタイル設定オプションは、"
-
-#: admin/svgs-settings-page.php:30
-msgid "class with your complete SVG."
-msgstr "完全な SVG を使用してクラスを作成します。"
-
-#: admin/svgs-settings-page.php:28
-msgid "to your IMG elements, this plugin dynamically replaces any IMG elements containing the"
-msgstr "IMG 要素に対して、このプラグインは、含まれている任意の IMG 要素を動的に置き換えます"
-
-#: admin/svgs-settings-page.php:27 admin/svgs-settings-page.php:29
-msgid "style-svg"
-msgstr "style-svg"
-
-#: admin/svgs-settings-page.php:26
-msgid "When you enable advanced mode, this plugin not only provides SVG Support like the name says, it also allows you to easily embed your full SVG file's code using a simple IMG tag. By adding the class"
-msgstr "アドバンスモードを有効化すると、このプラグインは名前の通り SVG サポートを提供するだけでなく、シンプルな IMG タグを使用して SVG ファイルのコード全体を簡単に埋め込むこともできます。クラスを追加することで"
-
-#: admin/svgs-settings-page.php:23
-msgid "Now you can, easily!"
-msgstr "簡単にできるようになりました !"
-
-#: admin/svgs-settings-page.php:22
-msgid "When using SVG images on your WordPress site, it can be hard to style elements within the SVG using CSS."
-msgstr "WordPress サイトで SVG 画像を使用する場合、CSS を使用して SVG 内の要素にスタイルを設定するのは難しい場合があります。"
-
-#: admin/svgs-settings-page.php:114
+#: admin/svgs-settings-page.php:124
 msgid "Do not sanitize for these roles"
 msgstr "下記の権限グループのときはサニタイズしない"
 
-#: admin/svgs-settings-page.php:90
-msgid "Restrict SVG Uploads to?"
+#: admin/svgs-settings-page.php:118
+msgid "Restrict SVG uploads to"
 msgstr "アップロードを許可する権限グループ"
 
-#: admin/svgs-settings-page.php:247
-msgid "Checking this will use vanilla JS file instead of the jQuery."
-msgstr "これをチェックすると、jQueryの代わりにバニラJSファイルが使用されます。"
-
-#: admin/svgs-settings-page.php:242
-msgid "Use Vanilla JS?"
+#: admin/svgs-settings-page.php:212
+msgid "Use vanilla JS"
 msgstr "Vanilla JS を使用"
 
-#: admin/svgs-settings-page.php:145
-msgid "Enhance security by sanitizing svg images on Front-end. This will help to prevent XSS and Injection attacks."
+#: admin/svgs-settings-page.php:133
+msgid "Enhance security by sanitizing SVG images on the front-end. This helps prevent XSS and injection attacks."
 msgstr "フロントエンドで SVG 画像をサニタイズし、セキュリティを強化します。XSS (クロスサイトスクリプティング) 攻撃やインジェクション攻撃からの防御につながります。"
 
-#: admin/svgs-settings-page.php:140
-msgid "Sanitize SVG on Front-end"
+#: admin/svgs-settings-page.php:132
+msgid "Sanitize SVG on front-end"
 msgstr "フロントエンドで SVG をサニタイズ"
 
-#: admin/svgs-settings-page.php:319
-msgid "Delete all plugin's data during uninstallation process."
-msgstr "アンインストール時にプラグインのデータをすべて削除します。"
-
-#: admin/svgs-settings-page.php:314
-msgid "Delete Plugin Data"
-msgstr "プラグインデータの削除"
-
-#: functions/attachment.php:385
+#: functions/attachment.php:480 functions/attachment.php:536
 msgid "Sorry, this file couldn't be sanitized for security reasons and wasn't uploaded."
 msgstr "このファイルはセキュリティ上の理由からサニタイズ処理できなかったため、アップロードされませんでした。"
 
-#: admin/svgs-settings-page.php:479
-msgid "on Twitter"
-msgstr "(Twitterアカウント)"
-
-#: admin/svgs-settings-page.php:478
-msgid "@SVGSupport"
-msgstr "@SVGSupport"
-
-#: admin/svgs-settings-page.php:477
-msgid "Follow"
-msgstr "ぜひフォローを:"
-
-#: admin/svgs-settings-page.php:460
-msgid "Sanitize SVG files on upload"
-msgstr "アップロード時に SVG をサニタイズ"
-
-#: admin/svgs-settings-page.php:385
-msgid "- You can set this target class on any element and the script will traverse all children of that target element looking for IMG tags with SVG in the src to replace."
-msgstr "- 上の例に示したようなターゲットクラスを任意の要素に設定すると、スクリプトはその要素のすべての子要素を走査して、src に SVG を含む IMG タグを探して置換します。"
-
-#: admin/svgs-settings-page.php:367
-msgid "You can even use the class on an outer container and it will traverse all child elements to find all of the IMG tags with SVG files in the src and replace them."
-msgstr "外側のコンテナでこのターゲットクラスを使うと、子要素すべてを走査した上で src 属性に SVG を含む IMG タグをすべて置換することもできます。"
-
-#: admin/svgs-settings-page.php:157
-msgid "Enabling this option will auto-minify all svg uploads."
-msgstr "このオプションを有効化すると、すべての SVG アップロードが自動的に縮小されます。"
-
-#: admin/svgs-settings-page.php:152
+#: admin/svgs-settings-page.php:139
 msgid "Minify SVG"
 msgstr "SVG を最小化"
 
@@ -249,74 +145,22 @@ msgstr "アップロードされた SVG ファイルのサニタイズや最小�
 msgid "You can simply upload SVG files to your media library like any other image.<br>Make sure to select \"Restrict to Administrators\" if you only want to allow admins to upload SVG files."
 msgstr "SVG ファイルは他の画像と同様にメディアライブラリにアップロードできます。<br>管理者のみに SVG ファイルのアップロードを許可したいときは必ず、「アップロードを許可する権限グループ」の項目で「管理者」のみを設定してください。"
 
-#: admin/svgs-settings-page.php:446
-msgid "Support is handled exclusively through WordPress.org by my one man team - me."
-msgstr "サポートは WordPress.org を通じて、私一人のチームによって行われます。"
-
-#: admin/svgs-settings-page.php:445
-msgid "I'm always happy to help out!"
-msgstr "喜んでお手伝いします !"
-
-#: admin/svgs-settings-page.php:443
-msgid "Having Issues?"
-msgstr "お困りのときは"
-
-#: admin/svgs-settings-page.php:62
-msgid "You can also"
-msgstr "こちらもご利用ください:"
-
 #: admin/plugin-action-meta-links.php:36
 msgid "Leave a Review"
 msgstr "レビューを書く"
 
-#: admin/svgs-settings-page.php:169
-msgid "A very small piece of code that helps with displaying SVGs on the frontend in some cases."
+#: admin/svgs-settings-page.php:147
+msgid "A very small piece of CSS that helps with displaying SVGs on the front-end in some cases."
 msgstr "フロントエンドで SVG を表示する際に役立つ、とても小さなサイズのコードを読み込みます。"
 
-#: admin/svgs-settings-page.php:164
-msgid "Load frontend CSS?"
+#: admin/svgs-settings-page.php:146
+msgid "Load front-end CSS"
 msgstr "フロントエンド CSS の読み込み"
 
 #. Description of the plugin
 #: svg-support.php
 msgid "Upload SVG files to the Media Library and render SVG files inline for direct styling/animation of an SVG's internal elements using CSS/JS."
 msgstr "メディアライブラリへの SVG ファイルアップロードを可能にするプラグイン。アップロードしたファイルをインラインでレンダリングし、SVG の内部要素を CSSや JS で直接スタイリングしたり、アニメーション化したりすることもできます。"
-
-#: admin/svgs-settings-page.php:488
-msgid "Thanks for your support, please consider donating."
-msgstr "ご協力ありがとうございます。寄付もご検討ください。"
-
-#: admin/svgs-settings-page.php:475
-msgid "Visit The Support Forum"
-msgstr "サポート掲示板を見る"
-
-#: admin/svgs-settings-page.php:474
-msgid "Learn more about SVG Support on:"
-msgstr "SVG Support についての詳細はこちら:"
-
-#: admin/svgs-settings-page.php:404
-msgid "If you upgrade to a paid plan, I'll receive a small commission... And that's really nice!"
-msgstr "有料プランへアップグレードされると、開発者のもとに少額の手数料が支払われます。アップグレードいただけると、とてもうれしいです !"
-
-#: admin/svgs-settings-page.php:188
-msgid "Advanced"
-msgstr "高度な設定"
-
-#: admin/svgs-settings-page.php:62 admin/svgs-settings-page.php:489
-msgid "Donate using PayPal"
-msgstr "PayPalを使って寄付する"
-
-#: admin/svgs-settings-page.php:57
-msgid "SVG Support has grown to be installed on 1,000,000+ active websites. That's insane! It's developed and maintained by one person alone. If you find it useful, please consider donating to help keep it going. I truly appreciate any contribution."
-msgstr "SVG Support は、100万以上のアクティブなサイトにインストールされるまでに成長しました。1人で開発しメンテナンスしているプラグインにもかかわらずです ! このプラグインを気に入っていただけましたら、継続的な開発やメンテナンスのための寄付を検討いただけないでしょうか。どんな寄付でも、心から感謝いたします。"
-
-#: admin/svgs-settings-page.php:54
-msgid "Send Some Love"
-msgstr "プラグインを気に入っていただけた方に"
-
-#: admin/svgs-settings-page.php:41
-msgid "For help and more information, please check the help tab (top right of your screen)."
-msgstr "プラグインの概要や詳しい使い方を見るには、画面右上の「ヘルプ」タブをクリックしてください。"
 
 #: admin/svgs-settings-page-help.php:157
 msgid "<a target=\"_blank\" href=\"https://wordpress.org/support/plugin/svg-support\">SVG Support Forum</a>"
@@ -342,7 +186,7 @@ msgstr "私の Coinbase の紹介リンクは、100米ドル相当の支払い�
 msgid "Need to buy some crypto to donate?"
 msgstr "寄付のために暗号資産を購入する必要がありますか ?"
 
-#: admin/svgs-settings-page-help.php:140 admin/svgs-settings-page.php:60
+#: admin/svgs-settings-page-help.php:140
 msgid "ETH: 0x599695Eb51aFe2e5a0DAD60aD9c89Bc8f10B54f4"
 msgstr "ETH: 0x599695Eb51aFe2e5a0DAD60aD9c89Bc8f10B54f4"
 
@@ -350,7 +194,7 @@ msgstr "ETH: 0x599695Eb51aFe2e5a0DAD60aD9c89Bc8f10B54f4"
 msgid "LTC: LUnQPJrSk6cVFmMqBMv5FAqweJbnzRUz4o"
 msgstr "LTC: LUnQPJrSk6cVFmMqBMv5FAqweJbnzRUz4o"
 
-#: admin/svgs-settings-page-help.php:140 admin/svgs-settings-page.php:59
+#: admin/svgs-settings-page-help.php:140
 msgid "BTC: 1qF8r2HkTLifND7WLGfWmvxfXc9ze55DZ"
 msgstr "BTC: 1qF8r2HkTLifND7WLGfWmvxfXc9ze55DZ"
 
@@ -530,227 +374,77 @@ msgstr "SVG ファイルには、従来の画像フォーマットよりはる�
 msgid "Overview"
 msgstr "概要"
 
-#: admin/svgs-settings-page.php:466
-msgid "Force all SVG files to be rendered inline"
-msgstr "すべての SVG ファイルの強制的なインラインレンダリング"
+#: admin/svgs-settings-page.php:230
+msgid "Force inline SVG"
+msgstr "SVG をインラインで表示"
 
-#: admin/svgs-settings-page.php:413
-msgid "An online tool to optimize your SVG files."
-msgstr "SVG ファイルを最適化するためのオンラインツールです。"
-
-#: admin/svgs-settings-page.php:412
-msgid "Upload your SVG files and use the tools provided to animate strokes."
-msgstr "SVG ファイルをアップロードし、ツールを使ってアニメーションの動きを付けます。"
-
-#: admin/svgs-settings-page.php:410
-msgid "Animate and Optimize your SVG files using these open source projects"
-msgstr "オープンソースのプロジェクトを使って、SVG ファイルをアニメーション化したり最適化したりしましょう"
-
-#: admin/svgs-settings-page.php:275
-msgid "Force Inline SVG?"
-msgstr "強制的に SVG をインラインレンダリング"
-
-#: admin/svgs-settings-page.php:259
-msgid "Checking this will use the expanded JS file instead of the minified JS file. Useful if you want to minify this externally using a caching plugin or similar."
-msgstr "これをチェックすると、最小化された JS ファイルの代わりに完全に展開された JS ファイルが使用されます。キャッシュプラグインなどほかの方法で最小化するときに便利です。"
-
-#: admin/svgs-settings-page.php:254
-msgid "Use Expanded JS?"
+#: admin/svgs-settings-page.php:219
+msgid "Use expanded JS"
 msgstr "展開された JS ファイルを使用"
-
-#: admin/svgs-settings-page.php:452
-msgid "SVG Support Features"
-msgstr "SVG Support の特長"
-
-#: admin/svgs-settings-page.php:405
-msgid "Try ShortPixel WordPress Plugin for FREE"
-msgstr "ShortPixel プラグインを試してみる"
-
-#: admin/svgs-settings-page.php:403
-msgid "ShortPixel improves website performance by reducing the size of your images. The results are no different in quality from the original, plus your originals are stored in a backup folder for you."
-msgstr "ShortPixel プラグインを使うと画像のファイルサイズが縮小され、ウェブサイトのパフォーマンスを引き上げることができます。オリジナルファイルはバックアップフォルダに保存されます。"
-
-#: admin/svgs-settings-page.php:402
-msgid "Now that you've set up SVG Support on your site, it's time to look at optimizing your existing images (jpg & png)."
-msgstr "SVG Support を設定した後は、既存画像 (jpg と png) の最適化も検討してみましょう。"
-
-#: admin/svgs-settings-page.php:393
-msgid "Compress and Optimize Images with ShortPixel"
-msgstr "ShortPixel プラグインによる画像の圧縮と最適化"
 
 #: admin/plugin-action-meta-links.php:17
 msgid "SVG Support Settings"
 msgstr "設定"
 
-#: admin/svgs-settings-page.php:436
-msgid "A huge thanks in advance!"
-msgstr "レビューありがとうございます !"
-
-#: admin/svgs-settings-page.php:434
-msgid "rating."
-msgstr "の5段階評価をお願いします。"
-
-#: admin/svgs-settings-page.php:427
-msgid "Ratings & Reviews"
-msgstr "評価とレビュー"
-
-#: admin/svgs-settings-page.php:300
-msgid "(Classic Editor Only) Checking this will make sure that either the default class or the custom one you set in \"CSS Class to target\" option will be inserted into the style attributes of img tags when you insert SVG images into a post. Additionally, it will remove all of the default WordPress classes. It will leave normal image types as default and only affect SVG files."
-msgstr "(旧エディターのみ) これにチェックを入れると、SVG 画像を投稿に挿入する際に、デフォルトのクラスまたは「CSSクラス指定」オプションで設定したカスタムクラスが img タグのスタイル属性に挿入されます。また、WordPress のデフォルトのクラスはすべて削除されます。通常の画像タイプはデフォルトのままとなり、SVG ファイルのみに適用されます。"
-
 #: functions/featured-image.php:23
 msgid "Render this SVG inline (advanced)"
 msgstr "SVG をインラインでレンダリング (高度な設定)"
 
-#: admin/svgs-settings-page.php:465
-msgid "Inline SVG featured image support"
-msgstr "アイキャッチ画像に設定した SVG のインラインレンダリング対応"
-
-#: admin/svgs-settings-page.php:464
-msgid "Use odd shapes as links"
-msgstr "異形の領域をリンクとして設定可"
-
-#: admin/svgs-settings-page.php:463
-msgid "Include multiple URLs inside single SVG"
-msgstr "1つの SVG 内に複数の URL を設定可能"
-
-#: admin/svgs-settings-page.php:462
-msgid "Animate SVG using CSS or JS"
-msgstr "CSS や JS による SVG のアニメーション化"
-
-#: admin/svgs-settings-page.php:461
-msgid "Style SVG elements using CSS"
-msgstr "CSS による SVG 要素のスタイル指定"
-
-#: admin/svgs-settings-page.php:459
+#: admin/svgs-settings-page.php:158
 msgid "Advanced Mode"
 msgstr "上級者モード"
-
-#: admin/svgs-settings-page.php:455
-msgid "Basic Use"
-msgstr "基本的な使い方"
-
-#: admin/svgs-settings-page.php:355
-msgid "You can simply upload SVG files to your media library like any other image. Make sure to select \"Restrict to Administrators\" if you only want to allow admins to upload SVG files."
-msgstr "このプラグインを使うと、他の画像と同様に SVG ファイルをメディアライブラリにアップロードできます。管理者のみにアップロードを許可するときは必ず、「アップロードを許可する権限グループ」を「管理者」のみに設定してください。"
-
-#: admin/svgs-settings-page.php:347
-msgid "Advanced Usage"
-msgstr "高度な使い方"
-
-#: admin/svgs-settings-page.php:181
-msgid "You don't need to enable this to simply use SVG files as images. Enabling this will trigger advanced options and SVG functionality such as inline rendering."
-msgstr "有効化すると、SVG のインラインレンダリングなど高度なオプションが設定できるようになります。SVG ファイルを単に画像として扱うときは有効化する必要はありません。"
-
-#: admin/svgs-settings-page.php:176
-msgid "Enable Advanced Mode?"
-msgstr "高度な設定"
 
 #. Author URI of the plugin
 #: svg-support.php
 msgid "https://benbodhi.com"
 msgstr "https://benbodhi.com"
 
-#: admin/svgs-settings-page.php:486
-msgid "Benbodhi"
-msgstr "Benbodhi"
-
 #. Plugin URI of the plugin
 #: svg-support.php
 msgid "http://wordpress.org/plugins/svg-support/"
 msgstr "http://ja.wordpress.org/plugins/svg-support/"
 
-#: admin/svgs-settings-page.php:475
-msgid "Need help?"
-msgstr "お困りですか ?"
-
-#: admin/svgs-settings-page.php:474
-msgid "The WordPress Plugin Repository"
-msgstr "WordPress.org プラグインページ"
-
-#: admin/svgs-settings-page.php:472
-msgid "About The Plugin"
-msgstr "このプラグインについて"
-
-#: admin/svgs-settings-page.php:457
-msgid "Restrict to Administrators only"
-msgstr "アップロード権限を管理者のみに制限"
-
-#: admin/svgs-settings-page.php:456
-msgid "SVG Support for your media library"
-msgstr "メディアライブラリへの SVG アップロード許可"
-
-#: admin/svgs-settings-page.php:384
-msgid "- Your uploaded image needs to be an SVG file for this plugin to replace the img tag with the inline SVG code. It will not create SVG files for you."
-msgstr "- このプラグインには SVG ファイルの作成機能はありません。img タグをインライン SVG コードに置き換えるためには、アップロードされた画像が SVG ファイルである必要があります。"
-
-#: admin/svgs-settings-page.php:383
-msgid "- You will need to set your own height and width in your CSS for SVG files to display correctly."
-msgstr "- SVG ファイルを正しく表示するために、CSS で高さと幅を設定する必要があります。"
-
-#: admin/svgs-settings-page-help.php:84 admin/svgs-settings-page.php:382
+#: admin/svgs-settings-page-help.php:84
 msgid "Please Note:"
 msgstr "ご使用上の留意点:"
 
-#: admin/svgs-settings-page-help.php:82 admin/svgs-settings-page.php:379
+#: admin/svgs-settings-page-help.php:82
 msgid "This allows you to target elements within your SVG using CSS."
 msgstr "したがって、CSS で SVG 内の要素をターゲットとすることができるようにもなります。"
 
-#: admin/svgs-settings-page-help.php:82 admin/svgs-settings-page.php:378
+#: admin/svgs-settings-page-help.php:82
 msgid "The whole IMG tag element will now be dynamically replaced by the actual code of your SVG, making the inner content targetable."
 msgstr "こうすることで、IMG タグの要素全体が SVG の実際のコードに動的に置き換えられるようになります。"
 
-#: admin/svgs-settings-page-help.php:80 admin/svgs-settings-page.php:36
-#: admin/svgs-settings-page.php:373
+#: admin/svgs-settings-page-help.php:80
 msgid "or"
 msgstr "または"
 
-#: admin/svgs-settings-page-help.php:78 admin/svgs-settings-page.php:371
+#: admin/svgs-settings-page-help.php:78
 msgid "For example:"
 msgstr "例:"
 
-#: admin/svgs-settings-page.php:343
-msgid "Usage"
-msgstr "使い方"
-
-#: admin/svgs-settings-page.php:328
-msgid "Save Changes"
+#: admin/svgs-settings-page.php:270 functions/enqueue.php:57
+msgid "Save changes"
 msgstr "変更を保存"
 
-#: admin/svgs-settings-page.php:197
-msgid "CSS Class to target"
+#: admin/svgs-settings-page.php:178
+msgid "CSS class to target"
 msgstr "ターゲットとする CSS クラス"
 
-#: admin/svgs-settings-page.php:293
-msgid "Automatically insert class?"
+#: admin/svgs-settings-page.php:237
+msgid "Automatically insert class"
 msgstr "クラスの自動挿入"
 
-#: admin/svgs-settings-page.php:235
-msgid "Normally, scripts are placed in head of the HTML document. If \"Yes\" is selected, the script is placed before the closing body tag. This requires the theme to have the wp_footer() template tag in the appropriate place."
-msgstr "通常、スクリプトは HTML ドキュメントの head タグ内に配置されます。「はい」を選択した場合、スクリプトは body 終了タグの前に配置されます。この場合、テーマの適切な場所に wp_footer() テンプレートタグが必要です。"
-
-#: admin/svgs-settings-page.php:230
-msgid "Output JS in Footer?"
+#: admin/svgs-settings-page.php:205
+msgid "Output JS in footer"
 msgstr "JS をフッター部に読み込む"
 
-#: admin/svgs-settings-page.php:145 admin/svgs-settings-page.php:157
-#: admin/svgs-settings-page.php:169 admin/svgs-settings-page.php:181
-#: admin/svgs-settings-page.php:222 admin/svgs-settings-page.php:235
-#: admin/svgs-settings-page.php:247 admin/svgs-settings-page.php:259
-#: admin/svgs-settings-page.php:280 admin/svgs-settings-page.php:298
-#: admin/svgs-settings-page.php:319
-msgid "Yes"
-msgstr "はい"
-
-#: admin/plugin-action-meta-links.php:17 admin/svgs-settings-page.php:79
+#: admin/plugin-action-meta-links.php:17
 msgid "Settings"
 msgstr "設定"
 
-#: admin/svgs-settings-page.php:18
-msgid "Introduction"
-msgstr "はじめに"
-
-#: admin/admin-init.php:15 admin/svgs-settings-page.php:10
+#: admin/admin-init.php:15
 msgid "SVG Support Settings and Usage"
 msgstr "SVG Support 設定と使い方"
 
@@ -758,15 +452,15 @@ msgstr "SVG Support 設定と使い方"
 msgid "Donate to author"
 msgstr "開発者に寄付する"
 
-#: admin/plugin-action-meta-links.php:35 admin/svgs-settings-page.php:447
+#: admin/plugin-action-meta-links.php:35
 msgid "Get Support"
 msgstr "サポートを受ける"
 
-#: admin/admin-init.php:37
+#: admin/admin-init.php:37 admin/admin-init.php:90
 msgid "You can't play with this."
 msgstr "プラグインを使用できる権限がありません。"
 
 #. Plugin Name of the plugin
-#: svg-support.php admin/admin-init.php:16 admin/svgs-settings-page.php:431
+#: svg-support.php admin/admin-init.php:16 admin/svgs-settings-page.php:79
 msgid "SVG Support"
 msgstr "SVG Support"

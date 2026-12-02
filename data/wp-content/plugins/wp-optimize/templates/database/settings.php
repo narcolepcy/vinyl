@@ -1,11 +1,11 @@
-<?php if (!defined('WPO_VERSION')) die('No direct access allowed'); ?>
+<?php if (!defined('ABSPATH')) die('No direct access allowed'); ?>
 
 <div id="wp-optimize-database-settings" class="wpo_section wpo_group">
 	<form action="#" method="post" enctype="multipart/form-data" name="database_settings_form" id="database_settings_form">
 		<div id="wpo_database_settings_warnings"></div>
 		<?php
-		WP_Optimize()->include_template('database/settings-general.php');
-		WP_Optimize()->include_template('database/settings-auto-cleanup.php', false, array('show_innodb_option' => false));
+		WP_Optimize()->include_template('database/settings-general.php', false, $settings_general_data);
+		WP_Optimize()->include_template('database/settings-auto-cleanup.php', false, array('show_innodb_option' => false, 'settings_cleanup_data' => $settings_cleanup_data));
 		?>
 
 		<div id="wp-optimize-save-database-settings-results"></div>
@@ -16,11 +16,13 @@
 
 		<div class="wp-optimize-settings-save-results"></div>
 
-		<input id="wp-optimize-save-database-settings" class="button button-primary wpo-save-settings" type="submit" name="wp-optimize-settings" value="<?php esc_attr_e('Save settings', 'wp-optimize'); ?>">
-		
-		<img class="wpo_spinner wpo-saving-settings" src="<?php echo esc_url(admin_url('images/spinner-2x.gif')); // phpcs:ignore PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage -- N/A ?>" alt="...">
-		
-		<span class="dashicons dashicons-yes display-none save-done"></span>
+		<div class="wpo-save-btn-container">
+			<input id="wp-optimize-save-database-settings" class="button button-primary wpo-save-settings" type="submit" name="wp-optimize-settings" value="<?php esc_attr_e('Save settings', 'wp-optimize'); ?>">
+			
+			<img class="wpo_spinner wpo-saving-settings" src="<?php echo esc_url(admin_url('images/spinner-2x.gif')); // phpcs:ignore PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage -- N/A ?>" alt="...">
+			
+			<span class="dashicons dashicons-yes display-none save-done"></span>
+		</div>
 
 	</form>
 </div><!-- end #wp-optimize-general-settings -->

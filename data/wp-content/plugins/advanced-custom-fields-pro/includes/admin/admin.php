@@ -1,4 +1,13 @@
 <?php
+/**
+ * @package ACF
+ * @author  WP Engine
+ *
+ * © 2026 Advanced Custom Fields (ACF®). All rights reserved.
+ * "ACF" is a trademark of WP Engine.
+ * Licensed under the GNU General Public License v2 or later.
+ * https://www.gnu.org/licenses/gpl-2.0.html
+ */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly
@@ -19,6 +28,7 @@ if ( ! class_exists( 'ACF_Admin' ) ) :
 			add_action( 'admin_body_class', array( $this, 'admin_body_class' ) );
 			add_action( 'current_screen', array( $this, 'current_screen' ) );
 			add_action( 'admin_notices', array( $this, 'maybe_show_escaped_html_notice' ) );
+			add_action( 'admin_notices', array( $this, 'maybe_show_select2_v3_deprecation_notice' ) );
 			add_action( 'admin_init', array( $this, 'dismiss_escaped_html_notice' ) );
 			add_action( 'admin_init', array( $this, 'clear_escaped_html_log' ) );
 			add_filter( 'parent_file', array( $this, 'ensure_menu_selection' ) );
@@ -77,12 +87,11 @@ if ( ! class_exists( 'ACF_Admin' ) ) :
 		public function admin_body_class( $classes ) {
 			global $wp_version;
 
-			// Determine body class version.
-			$wp_minor_version = floatval( $wp_version );
-			if ( $wp_minor_version >= 5.3 ) {
-				$classes .= ' acf-admin-5-3';
-			} else {
-				$classes .= ' acf-admin-3-8';
+			// Add body class.
+			$classes .= ' acf-admin-5-3';
+
+			if ( version_compare( $wp_version, '7.0', '>=' ) ) {
+				$classes .= ' acf-admin-7-0';
 			}
 
 			// Add browser for specific CSS.
@@ -103,11 +112,18 @@ if ( ! class_exists( 'ACF_Admin' ) ) :
 		 */
 		public function current_screen( $screen ) {
 			// Determine if the current page being viewed is "ACF" related.
-			if ( isset( $screen->post_type ) && in_array( $screen->post_type, acf_get_internal_post_types(), true ) ) {
+			if (
+				isset( $screen->post_type ) &&
+				in_array( $screen->post_type, acf_get_internal_post_types(), true )
+			) {
 				add_action( 'in_admin_header', array( $this, 'in_admin_header' ) );
 				add_filter( 'admin_footer_text', array( $this, 'admin_footer_text' ) );
 				add_filter( 'update_footer', array( $this, 'admin_footer_version_text' ) );
-				$this->setup_help_tab();
+
+				// Add the screen help tab on any page except settings pages.
+				if ( ! in_array( (string) acf_maybe_get_GET( 'page' ), acf_get_instance( 'ACF\Settings_Page\Settings_Page' )->get_page_slugs(), true ) ) {
+					$this->setup_help_tab();
+				}
 				$this->maybe_show_import_from_cptui_notice();
 			}
 		}
@@ -216,7 +232,7 @@ if ( ! class_exists( 'ACF_Admin' ) ) :
 			}
 
 			// Allow opting-out of the notice.
-			if ( apply_filters( 'acf/admin/prevent_escaped_html_notice', false ) ) {
+			if ( apply_filters( 'acf/admin/prevent_escaped_html_notice', true ) ) {
 				return;
 			}
 
@@ -282,6 +298,34 @@ if ( ! class_exists( 'ACF_Admin' ) ) :
 
 			wp_safe_redirect( remove_query_arg( 'acf-clear-esc-html-log' ) );
 			exit;
+		}
+
+		/**
+		 * Notifies the user that Select2 v3 has been deprecated and will be removed.
+		 *
+		 * @since 6.4.3
+		 *
+		 * @return void
+		 */
+		public function maybe_show_select2_v3_deprecation_notice() {
+			// Only show to editors and above.
+			if ( ! current_user_can( 'edit_others_posts' ) ) {
+				return;
+			}
+
+			if ( 3 === acf_get_setting( 'select2_version' ) ) {
+				$acf_plugin_name = acf_is_pro() ? 'ACF PRO' : 'ACF';
+				$acf_plugin_name = '<strong>' . $acf_plugin_name . ' &mdash;</strong>';
+
+				$text = sprintf(
+					/* translators: %1$s - Plugin name, %2$s URL to documentation */
+					__( '%1$s We have detected that this website is configured to use v3 of the Select2 jQuery library, which has been deprecated in favor of v4 and will be removed in a future version of ACF. <a href="%2$s" target="_blank">Learn more</a>.', 'acf' ),
+					$acf_plugin_name,
+					acf_add_url_utm_tags( 'https://www.advancedcustomfields.com/resources/select2-v3-deprecation/', 'docs', 'select2-deprecation-notice' ),
+				);
+
+				acf_add_admin_notice( $text, 'warning', false );
+			}
 		}
 
 		/**

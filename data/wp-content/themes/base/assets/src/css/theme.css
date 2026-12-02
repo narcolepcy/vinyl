@@ -1,0 +1,76 @@
+@theme {
+  --font-sans: 'Bricolage Grotesque', 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+  --font-en: 'Bricolage Grotesque', sans-serif;
+  --font-ja: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+
+  --color-ink: #000;
+  --color-paper: #fff;
+  --color-surface: #eeeeec;
+  --color-footer: #000;
+  --color-footer-logo: #effaf0;
+
+  --tracking-vinyl: 0.03em;
+  --leading-vinyl: 1.4;
+
+  --default-transition-duration: 300ms;
+
+  --text-2xs: 0.5rem;
+  --text-2xs--line-height: 1.4;
+  --text-xs: 0.625rem;
+  --text-xs--line-height: 1.4;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.4;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.4;
+  --text-base: 1rem;
+  --text-base--line-height: 1.4;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.4;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.4;
+  --text-display-sp: 3.75rem;
+  --text-display-sp--line-height: 1.4;
+  --text-display: 5rem;
+  --text-display--line-height: 1.4;
+
+  --radius-tag-sp: 0.4375rem;
+  --radius-tag: 0.625rem;
+
+  --container-site: 75rem;
+  --container-content: 56.25rem;
+
+  --breakpoint-md: 48rem;
+}
+
+@utility bg-texture-light {
+  background-color: var(--color-surface);
+  background-image: url('../../images/home/texture_w.jpg');
+  background-size: cover;
+  background-position: center top;
+}
+
+@utility bg-texture-dark {
+  background-color: var(--color-ink);
+  background-image: url('../../images/home/texture_b.jpg');
+  background-size: cover;
+  background-position: center top;
+}
+
+@utility container-site {
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--container-site);
+  padding-inline: 0.6875rem;
+
+  @variant md {
+    padding-inline: 2.5rem;
+    max-width: calc(var(--container-site) + 5rem);
+  }
+}
+
+@utility container-content {
+  margin-inline: auto;
+  width: 100%;
+  max-width: calc(var(--container-content) + 3rem);
+  padding-inline: 1.5rem;
+}

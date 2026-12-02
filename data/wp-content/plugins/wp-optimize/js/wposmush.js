@@ -1,5 +1,24 @@
+function wposmush_init_tooltips(context) {
+	if ('function' !== typeof jQuery.fn.tooltip) return;
+	var $context = context ? jQuery(context) : jQuery(document);
+	$context.find('.wpo-tooltip').not('[data-ui-tooltip-init]').tooltip({
+		items: '[data-tooltip]',
+		content: function() {
+			return jQuery('<span>').text(jQuery(this).attr('data-tooltip'));
+		},
+		show: false,
+		hide: false,
+		position: {
+			my: 'center bottom',
+			at: 'center top',
+			collision: 'flipfit'
+		}
+	}).attr('data-ui-tooltip-init', '1');
+}
+
 jQuery(function($) {
 	WP_Optimize_Smush = WP_Optimize_Smush();
+	wposmush_init_tooltips();
 });
 
 var WP_Optimize_Smush = function() {
@@ -24,7 +43,6 @@ var WP_Optimize_Smush = function() {
 		smush_images_stats_clear_btn = $('#wpo_smush_clear_stats_btn'),
 		smush_selected_images_btn = $('#wpo_smush_images_btn'),
 		smush_mark_as_compressed_btn = $('#wpo_smush_mark_as_compressed'),
-		convert_to_webp_btn = $('.wpo_smush.column-wpo_smush .convert-to-webp');
 		smush_mark_all_as_uncompressed_btn = $('#wpo_smush_mark_all_as_uncompressed_btn'),
 		restore_all_compressed_images_btn = $('#wpo_smush_restore_all_compressed_images_btn'),
 		smush_view_logs_btn = $('.wpo_smush_get_logs'),
@@ -103,8 +121,6 @@ var WP_Optimize_Smush = function() {
 				smush_completed = false;
 				if (smush_timer_locked) return;
 				block_ui('', $.extend(block_ui_custom_options, {message: $('#wpo_smush_images_information_container')}), false, true);
-				$('#wpo_smush_images_information_server').html(wposmush.smush_settings.compression_server);
-
 				clear_smush_stats();
 
 				smush_timer_handle = window.setInterval(smush_timer, 1000);
@@ -726,7 +742,7 @@ var WP_Optimize_Smush = function() {
 				if ('update_failed_no_working_webp_converter' === resp.error_code) {
 					var html_msg = '<p>'
 						+ wposmush.webp_conversion_tool_error
-						+ ' <a href="https://getwpo.com/faqs/#How-can-I-get-WebP-conversion-tools-to-work-" target="_blank">'
+						+ ' <a href="https://teamupdraft.com/documentation/wp-optimize/topics/image-compression/troubleshooting/the-webp-conversion-tool-is-not-working/" target="_blank">'
 						+ wposmush.webp_conversion_tool_how_to
 						+ '</a></p>';
 					$('#smush-information-modal .smush-information').html(html_msg);
@@ -739,7 +755,7 @@ var WP_Optimize_Smush = function() {
 		});
 	});
 
-	convert_to_webp_btn.on('click', function(e){
+	$('body').on('click', '.wpo_smush.column-wpo_smush .convert-to-webp', function(e){
 		e.preventDefault();
 		var $link = $(this);
 		data = {
@@ -748,12 +764,13 @@ var WP_Optimize_Smush = function() {
 		};
 		block_ui(wposmush.converting_to_webp, {}, 0, true);
 		smush_manager_send_command('convert_to_webp_format', data, function(response) {
-			if (response.error) {
-				block_ui(response.error, {}, 2000);
-			} else {
+			if (response.success) {
 				block_ui(response.success, {}, 2000);
 				$link.next().remove();
+				if ($link.prev().is('.wpo-action-separator')) $link.prev().remove();
 				$link.remove();
+			} else {
+				block_ui(response.error || response.error_message || wposmush.server_error , {}, 2000);
 			}
 		});
 	});
@@ -929,7 +946,7 @@ var WP_Optimize_Smush = function() {
 	/**
 	 * Update images optimization tab view with data returned from images optimization.
 	 *
-	 * @param {Object} data - meta data returned from task manager
+	 * @param {Object} data - metadata returned from task manager
 	 *
 	 * @return void
 	 */
@@ -991,8 +1008,6 @@ var WP_Optimize_Smush = function() {
 		if (smush_timer_locked) return;
 
 		block_ui('', $.extend(block_ui_custom_options, {message: $('#wpo_smush_images_information_container')}), false, true);
-		service = $('.compression_server input[type="radio"]:checked + label small').text();
-		$('#wpo_smush_images_information_server').html(service);
 
 		clear_smush_stats();
 
@@ -1024,7 +1039,8 @@ var WP_Optimize_Smush = function() {
 	function update_media_library_screen(smush_details) {
 		for (var image_id in smush_details) {
 			if(smush_details.hasOwnProperty(image_id)) {
-				$('#post-' + image_id + ' .column-wpo_smush').html(smush_details[image_id]);
+				var $col = $('#post-' + image_id + ' .column-wpo_smush').html(smush_details[image_id]);
+				wposmush_init_tooltips($col[0]);
 			}
 		}
 		reset_bulk_actions_dropdown();
@@ -1069,6 +1085,9 @@ var WP_Optimize_Smush = function() {
 
 		(function(single_callback) {
 			heartbeat_agents.push(heartbeat.add_agent({
+				// We have to use a non-unique agent in the complete action because the info update subactions
+				// have the same names, and the agent may not be added. This ensures that the "smush_complete" action will run.
+				_unique: false,
 				_wait: false,
 				_keep: false,
 				command: 'updraft_smush_ajax',
@@ -1222,7 +1241,8 @@ var WP_Optimize_Smush = function() {
 
 		data = {
 			selected_image: selected_image,
-			smush_options: smush_options
+			smush_options: smush_options,
+			skip_notice: true
 		}
 
 		block_ui(wposmush.compress_single_image_dialog, {}, false, true);
@@ -1246,7 +1266,7 @@ var WP_Optimize_Smush = function() {
 		if (0 == selected_image.length) return;
 		
 		block_ui(wposmush.please_wait);
-		var data = { 'blog_id': blog_id, 'selected_image': selected_image };
+		var data = { 'blog_id': blog_id, 'selected_image': selected_image, skip_notice: true };
 		
 		smush_manager_send_command.apply({unique: false}, ['restore_single_image', data, function(resp) {
 			var done = function(resp_summary_alt) {
@@ -1310,7 +1330,9 @@ var WP_Optimize_Smush = function() {
 				}
 			}
 		} else {
-			block_ui(resp.error_message);
+			// Update the error message to be user-friendly
+			if (/exceeded_max_filesize/.test(resp.error_message)) resp.error_message = wposmush.exceeded_max_filesize
+			block_ui(resp.error_message, {}, 4000);
 		}
 	}
 
@@ -1322,7 +1344,9 @@ var WP_Optimize_Smush = function() {
 	 * @param {string} html
 	 */
 	function update_smush_information_media_library_column(blog_id, image_id, html) {
-		$(['.wpo-smush-media-library-column[data-blog="',blog_id,'"][data-id="',image_id,'"]'].join('')).parent().html(html);
+		var $parent = $(['.wpo-smush-media-library-column[data-blog="',blog_id,'"][data-id="',image_id,'"]'].join('')).parent();
+		$parent.html(html);
+		wposmush_init_tooltips($parent[0]);
 	}
 
 	/**
@@ -1442,18 +1466,25 @@ var WP_Optimize_Smush = function() {
 	 * @param {[type]}   data	   Data to send
 	 * @param {Function} callback   Will be called with the results
 	 * @param {boolean}  json_parse JSON parse the results
+	 * @param {boolean}  wait       Wait for the response
 	 *
 	 * @return {JSON}
 	 */
-	function smush_manager_send_command(action, data, callback, json_parse) {
+	function smush_manager_send_command(action, data, callback, json_parse, wait) {
 
 		json_parse = ('undefined' === typeof json_parse) ? true : json_parse;
+		var _wait = ('undefined' === typeof wait) ? false : wait;
 
-		data = (data.hasOwnProperty('skip_notice') && Object.keys(data).length === 1) || $.isEmptyObject(data) ? {'use_cache' : false} : data;
+		var skip_notice = data.hasOwnProperty('skip_notice');
+		var data_has_only_skip_notice = skip_notice && 1 === Object.keys(data).length;
+		var is_data_empty = $.isEmptyObject(data);
+
+		data = is_data_empty ? {'use_cache' : false} : data;
+		if (data_has_only_skip_notice) data.use_cache = false;
 
 		(function(single_callback, _keep, _unique) {
 			heartbeat_agents.push(heartbeat.add_agent({
-				_wait: false,
+				_wait: _wait,
 				_keep: _keep,
 				_unique: _unique,
 				command: 'updraft_smush_ajax',

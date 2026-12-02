@@ -1,6 +1,6 @@
 <?php
 
-if (!defined('WPO_VERSION')) die('No direct access allowed');
+if (!defined('ABSPATH')) die('No direct access allowed');
 
 class WP_Optimization_orphanedtables extends WP_Optimization {
 
@@ -28,7 +28,7 @@ class WP_Optimization_orphanedtables extends WP_Optimization {
 	 */
 	public function optimize() {
 		// check if the data contain action attribute then lead to innoDb conversion.
-		if (isset($this->data['optimization_action']) && 'toinnodb' == $this->data['optimization_action']) {
+		if (isset($this->data['optimization_action']) && 'toinnodb' === $this->data['optimization_action']) {
 			$table = $this->optimizer->get_table($this->data['optimization_table']);
 			if (false === $table) {
 				$this->register_meta('error', 1);
@@ -47,7 +47,7 @@ class WP_Optimization_orphanedtables extends WP_Optimization {
 		}
 		
 		// check if single table name posted or optimize all tables.
-		if (isset($this->data['optimization_table']) && '' != $this->data['optimization_table']) {
+		if (isset($this->data['optimization_table']) && '' !== $this->data['optimization_table']) {
 			$table = $this->optimizer->get_table($this->data['optimization_table']);
 
 			if (false === $table) {
@@ -102,27 +102,27 @@ class WP_Optimization_orphanedtables extends WP_Optimization {
 		// check InnoDB is Active
 		$mysql_engine = $wpdb->get_results('SHOW ENGINES');
 		foreach ($mysql_engine as $check) {
-			if ('InnoDB' == $check->Engine && ('DEFAULT' == $check->Support || 'YES' == $check->Support)) {
+			if ('InnoDB' === $check->Engine && ('DEFAULT' === $check->Support || 'YES' === $check->Support)) {
 				$inno_db=1;
 			}
 		}
 		
 
-		if (0 == $inno_db) return false;
+		if (0 === $inno_db) return false;
 		// If InnoDB is active then convert MyISAM to InnoDB.
 		else {
-			$table_name = sanitize_text_field($table_obj->Name);
-			$sql_query = $wpdb->prepare("ALTER TABLE `%1s`  ENGINE=InnoDB", $table_name);
+			$table_name = esc_sql($table_obj->Name);
+			$sql_query = "ALTER TABLE `{$table_name}` ENGINE=InnoDB";
 			$this->logger->info($sql_query);
-			$result = $wpdb->query($sql_query); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- Statement is already prepared
+			$result = $wpdb->query($sql_query); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- Statement is safe, not using user input
 		}
 		// check if alter query finished successfully.
-		if ('' != $wpdb->last_error) {
+		if ('' !== $wpdb->last_error) {
 			$this->last_message = $wpdb->last_error;
 			$this->logger->info($wpdb->last_error);
 		}
 		
-		return $result;
+		return (bool) $result;
 	}
 
 	/**
@@ -138,20 +138,20 @@ class WP_Optimization_orphanedtables extends WP_Optimization {
 		// don't delete table if it in use and plugin active.
 		if (!$table_obj->can_be_removed) return true;
 
-		$table_name = sanitize_text_field($table_obj->Name);
-		$sql_query = $wpdb->prepare("DROP TABLE `%1s`", $table_name);
+		$table_name = esc_sql($table_obj->Name);
+		$sql_query = "DROP TABLE `{$table_name}`";
 
 		$this->logger->info($sql_query);
 
-		$result = $wpdb->query($sql_query); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- Statement is already prepared
+		$result = $wpdb->query($sql_query); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- Statement is safe, not using user input
 
 		// check if drop query finished successfully.
-		if ('' != $wpdb->last_error) {
+		if ('' !== $wpdb->last_error) {
 			$this->last_message = $wpdb->last_error;
 			$this->logger->info($wpdb->last_error);
 		}
 
-		return $result;
+		return (bool) $result;
 	}
 
 	/**
@@ -166,7 +166,7 @@ class WP_Optimization_orphanedtables extends WP_Optimization {
 
 		if (!empty($tablesinfo)) {
 			foreach ($tablesinfo as $tableinfo) {
-				if (false == $tableinfo->is_using) {
+				if (!$tableinfo->is_using) {
 					$unused_tables++;
 				}
 			}
@@ -182,7 +182,7 @@ class WP_Optimization_orphanedtables extends WP_Optimization {
 
 		$corrupted_tables = $this->get_unused_tables_count();
 
-		if (0 == $corrupted_tables) {
+		if (0 === $corrupted_tables) {
 			$this->register_output(__('No corrupted tables found', 'wp-optimize'));
 		} else {
 			// translators: %s is the number of corrupted tables

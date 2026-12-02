@@ -6,9 +6,15 @@ if (!defined('ABSPATH')) die('No direct access allowed');
  * All cache commands that are intended to be available for calling from any sort of control interface (e.g. wp-admin, UpdraftCentral) go in here. All public methods should either return the data to be returned, or a WP_Error with associated error code, message and error data.
  */
 class WP_Optimize_Cache_Commands {
-
+	
+	/**
+	 * @var WP_Optimizer
+	 */
 	private $optimizer;
-
+	
+	/**
+	 * @var WP_Optimize_Options
+	 */
 	private $options;
 
 	/**
@@ -44,19 +50,31 @@ class WP_Optimize_Cache_Commands {
 		$disabled = false;
 		$return = empty($validation) ? array() : $validation;
 		$previous_settings = WPO_Cache_Config::instance()->get();
+		$settings_changed = false;
 
 		// Attempt to change current status if required
-		if (isset($previous_settings['enable_page_caching']) && $previous_settings['enable_page_caching'] != $data['cache-settings']['enable_page_caching']) {
+		if (isset($previous_settings['enable_page_caching']) && (bool) $previous_settings['enable_page_caching'] !== (bool) $data['cache-settings']['enable_page_caching']) {
 			// Disable cache.
 			if (empty($data['cache-settings']['enable_page_caching'])) {
 				$disabled = WPO_Page_Cache::instance()->disable();
 				// Disabling failed
 				if ($disabled && is_wp_error($disabled)) {
 					// If disabling failed, we re-enable whatever was disabled, to make sure nothing breaks.
-					if ($previous_settings['enable_page_caching']) WPO_Page_Cache::instance()->enable(true);
+					$cache_enable_result = null;
+					if ($previous_settings['enable_page_caching']) {
+						$cache_enable_result = WPO_Page_Cache::instance()->enable(true);
+					}
+
+					$error_message = $disabled->get_error_message();
+
+					if (is_wp_error($cache_enable_result)) {
+						// translators: %s: The error message.
+						$error_message .= ' '. sprintf(__('Additionally, WP-Optimize failed to re-enable page caching after the failed disable attempt: %s', 'wp-optimize'), $cache_enable_result->get_error_message());
+					}
+
 					$return['error'] = array(
 						'code' => $disabled->get_error_code(),
-						'message' => $disabled->get_error_message()
+						'message' => $error_message,
 					);
 				} elseif (WPO_Page_Cache::instance()->has_warnings()) {
 					$return['warnings_label'] = __('Page caching was disabled, but with some warnings:', 'wp-optimize');
@@ -86,8 +104,7 @@ class WP_Optimize_Cache_Commands {
 			// Override enabled setting value
 			$data['cache-settings']['enable_page_caching'] = ($enabled && !is_wp_error($enabled)) || ($previous_settings['enable_page_caching'] && is_wp_error($disabled));
 		} else {
-			$data['cache-settings']['enable_page_caching'] = $previous_settings['enable_page_caching'];
-			$enabled = $previous_settings['enable_page_caching'];
+			$enabled = isset($data['cache-settings']['enable_page_caching']) ? (bool) $data['cache-settings']['enable_page_caching'] : false;
 		}
 
 		$data['cache-settings']['use_webp_images'] = (bool) WP_Optimize()->get_options()->get_option('webp_conversion');
@@ -96,7 +113,12 @@ class WP_Optimize_Cache_Commands {
 		$save_settings_result = WPO_Cache_Config::instance()->update($data['cache-settings'], $skip_if_no_file_yet);
 
 		if ($save_settings_result && !is_wp_error($save_settings_result)) {
-			WP_Optimize_Page_Cache_Preloader::instance()->cache_settings_updated($data['cache-settings'], $previous_settings);
+			$settings_changed = !WP_Optimize_Utils::array_contains($data['cache-settings'], $previous_settings);
+
+			if ($settings_changed) {
+				WP_Optimize_Page_Cache_Preloader::instance()->cache_settings_updated($data['cache-settings'], $previous_settings);
+				WPO_Page_Cache::instance()->cache_settings_updated($data['cache-settings']);
+			}
 			$return['result'] = $save_settings_result;
 		} else {
 			// Saving the settings returned an error
@@ -116,14 +138,32 @@ class WP_Optimize_Cache_Commands {
 		$return['enabled'] = ($enabled && !is_wp_error($enabled)) || ($previous_settings['enable_page_caching'] && is_wp_error($disabled));
 
 		if ($enabled && !is_wp_error($enabled)) {
-			if (isset($data['cache-settings']['host_gravatars_locally']) && $data['cache-settings']['host_gravatars_locally'] !== $previous_settings['host_gravatars_locally']) {
+			$options_needs_purge = array_flip(array(
+				'enable_mobile_caching',
+				'enable_user_caching',
+				'enable_per_role_cache',
+				'enable_user_specific_cache',
+				'enable_rest_caching',
+				'host_gravatars_locally',
+				'cache_exception_urls',
+				'cache_ignore_query_variables',
+				'cache_exception_cookies',
+				'cache_exception_conditional_tags',
+				'cache_exception_browser_agents',
+			));
+			$previous_settings = array_intersect_key($previous_settings, $options_needs_purge);
+			$current_settings = wp_parse_args($data['cache-settings'], WPO_Cache_Config::instance()->defaults);
+			$current_settings = array_intersect_key($current_settings, $options_needs_purge);
+			ksort($previous_settings);
+			ksort($current_settings);
+			if ($current_settings !== $previous_settings) {
 				$cache = WPO_Page_Cache::instance();
-				$cache->file_log('Host gravatars locally setting changed, purging cache');
+				$cache->file_log('Setting changed, purging cache');
 				$cache->purge();
 			}
 		}
 		// $disable can either be boolean or WP_Error
-		if (!is_wp_error($disabled) && $disabled) {
+		if (!is_wp_error($disabled) && $disabled && $settings_changed) {
 			WPO_Page_Cache::instance()->prune_cache_logs();
 			wp_clear_scheduled_hook('wpo_prune_cache_logs');
 		}

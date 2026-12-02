@@ -1,0 +1,19 @@
+@theme {
+  --color-fv-accent: #84abff;
+  --color-fv-muted: #9f9f9f;
+}
+
+@utility bg-fv-dark {
+  background-color: var(--color-ink);
+  background-image: url('../../../images/home/fv_grain.webp');
+  background-size: cover;
+  background-position: center top;
+
+  @media (prefers-reduced-motion: reduce) {
+    background-image: url('../../../images/home/fv_grain_static.webp');
+  }
+}
+
+@utility mask-fv-circle {
+  mask-image: radial-gradient(circle 475px at 50% 284px, #000 calc(100% - 0.5px), transparent 100%);
+}

@@ -4,22 +4,23 @@ namespace YahnisElsts\AdminMenuEditor\Customizable\Controls;
 
 use YahnisElsts\AdminMenuEditor\Customizable\Rendering\Renderer;
 use YahnisElsts\AdminMenuEditor\Customizable\Settings\AbstractSetting;
+use YahnisElsts\AdminMenuEditor\WireDSL\EvaluationContext;
 
 class CheckBox extends ClassicControl {
 	protected $type = 'checkbox';
 	protected $koComponentName = 'ame-toggle-checkbox';
 
-	public function __construct($settings = [], $params = []) {
+	public function __construct($settings = [], $params = [], $children = []) {
 		$this->hasPrimaryInput = true;
-		parent::__construct($settings, $params);
+		parent::__construct($settings, $params, $children);
 	}
 
-	public function renderContent(Renderer $renderer) {
+	public function renderContent(Renderer $renderer, EvaluationContext $context) {
 		//buildInputElement() is safe, and we intentionally allow HTML in the label and description.
 		//phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo '<label>';
 		echo $this->buildInputElement(
-			[
+			$context, [
 				'type'      => 'checkbox',
 				'checked'   => $this->isChecked(),
 				'data-bind' => $this->makeKoDataBind([
@@ -27,7 +28,7 @@ class CheckBox extends ClassicControl {
 				]),
 			]
 		);
-		echo ' ', $this->label;
+		echo ' ', $this->getLabel($context);
 
 		$this->outputNestedDescription();
 		echo '</label>';
@@ -35,19 +36,19 @@ class CheckBox extends ClassicControl {
 	}
 
 	public function isChecked() {
-		if ( $this->mainSetting instanceof AbstractSetting ) {
-			return boolval($this->mainSetting->getValue());
+		if ( $this->mainBinding instanceof AbstractSetting ) {
+			return boolval($this->mainBinding->getValue());
 		}
 		return false;
 	}
 
-	public function includesOwnLabel() {
+	public function includesOwnLabel(): bool {
 		return true;
 	}
 
-	protected function getKoComponentParams() {
+	protected function getKoComponentParams(EvaluationContext $context): array {
 		return array_merge(
-			parent::getKoComponentParams(),
+			parent::getKoComponentParams($context),
 			[
 				'onValue'  => true,
 				'offValue' => false,

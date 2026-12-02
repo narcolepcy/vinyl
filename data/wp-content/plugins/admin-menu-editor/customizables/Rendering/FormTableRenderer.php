@@ -2,12 +2,18 @@
 
 namespace YahnisElsts\AdminMenuEditor\Customizable\Rendering;
 
+use YahnisElsts\AdminMenuEditor\Customizable\Controls\Control;
+use YahnisElsts\AdminMenuEditor\Customizable\Controls\ControlGroup;
+use YahnisElsts\AdminMenuEditor\Customizable\Controls\Section;
+use YahnisElsts\AdminMenuEditor\Customizable\HtmlHelper;
+use YahnisElsts\AdminMenuEditor\WireDSL\EvaluationContext;
+
 class FormTableRenderer extends ClassicRenderer {
 	protected $isInsideRow = false;
 
 	protected $sectionNestingLevel = 0;
 
-	public function renderSection($section) {
+	public function renderSection(Section $section, EvaluationContext $context) {
 		if ( !$section->shouldRender() ) {
 			//Should this even be allowed?
 			echo sprintf(
@@ -20,7 +26,7 @@ class FormTableRenderer extends ClassicRenderer {
 		echo '<div>';
 		$this->renderSectionHeading($section);
 
-		$description = $section->getDescription();
+		$description = $section->getDescription($context);
 		if ( !empty($description) ) {
 			//phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML intentionally allowed.
 			echo "\n", '<p>', $description, '</p>';
@@ -28,7 +34,7 @@ class FormTableRenderer extends ClassicRenderer {
 
 		//Render each section as a table.
 		echo '<table class="form-table ame-rendered-form-table">';
-		$this->renderSectionChildren($section);
+		$this->renderSectionChildren($section, $context);
 		echo '</table>';
 		echo '</div>';
 	}
@@ -42,7 +48,7 @@ class FormTableRenderer extends ClassicRenderer {
 		}
 	}
 
-	protected function renderChildSection($section) {
+	protected function renderChildSection(Section $section, EvaluationContext $context) {
 		$this->sectionNestingLevel++;
 
 		if ( $section->hasTitle() ) {
@@ -52,12 +58,14 @@ class FormTableRenderer extends ClassicRenderer {
 			echo '</td></tr>';
 		}
 
-		$this->renderSectionChildren($section);
+		$this->renderSectionChildren($section, $context);
 		$this->sectionNestingLevel--;
 	}
 
-	protected function renderControlGroup($group) {
+	protected function renderControlGroup(ControlGroup $group, EvaluationContext $context) {
 		$isStacked = $group->isStacked();
+		$classes = $group->getClasses();
+		$titleDone = false;
 
 		/*
 		 * - Render top-level groups as table rows. Optionally, their contents
@@ -75,24 +83,34 @@ class FormTableRenderer extends ClassicRenderer {
 		if ( $renderAsTableRow ) {
 			$this->isInsideRow = true;
 
-			printf('<tr id="%s">', esc_attr($group->getId()));
+			printf('<tr id="%s">', esc_attr($group->getHtmlIdBase($context)));
 			printf(
 				'<th scope="row" class="%s">',
 				esc_attr($group->hasTooltip() ? 'ame-customizable-cg-has-tooltip' : '')
 			);
 
 			$this->renderGroupTitleContent($group);
+			$titleDone = true;
 
 			echo '</th>';
 			echo '<td>';
 		}
 
 		if ( $isFieldset ) {
-			/** @noinspection HtmlUnknownAttribute */
-			printf('<fieldset %s>', $group->isEnabled() ? '' : 'disabled');
+			HtmlHelper::outputTag('fieldset', [
+				'disabled' => !$group->isEnabled($context),
+				'class'    => $classes,
+			]);
 		}
 
-		$this->renderGroupChildren($group, $isStacked);
+		if ( !$renderAsTableRow && !$titleDone ) {
+			$this->renderGroupTitleContent($group);
+		}
+
+		$childContext = $context->withAttributes([
+			self::IS_STACKED_ATTRIBUTE => $isStacked,
+		]);
+		$this->renderGroupChildren($group, $childContext);
 
 		if ( $isFieldset ) {
 			echo '</fieldset>';
@@ -104,26 +122,26 @@ class FormTableRenderer extends ClassicRenderer {
 		}
 	}
 
-	public function renderControl($control, $parentContext = null) {
+	public function renderControl(Control $control, EvaluationContext $context) {
 		if ( !$control->shouldRender() ) {
 			//This should really never happen.
 			echo '<!-- Skipped control: ' . esc_html($control->getId()) . ' -->';
 			return;
 		}
 
-		$addLineBreaks = ($parentContext && !$control->declinesExternalLineBreaks());
+		$addLineBreaks = ($context->getAttribute(self::IS_STACKED_ATTRIBUTE) && !$control->declinesExternalLineBreaks());
 		if ( $addLineBreaks ) {
 			echo '<p>';
 		}
 
-		parent::renderControl($control, $parentContext);
+		parent::renderControl($control, $context);
 
 		if ( $addLineBreaks ) {
 			echo '</p>';
 		}
 	}
 
-	public function enqueueDependencies($containerSelector = '') {
+	public function enqueueDependencies(string $containerSelector = '') {
 		static $done = false;
 		if ( $done ) {
 			return;

@@ -1,0 +1,11 @@
+@theme {
+  --color-series-shade: #969696;
+  --text-top-caption: 0.75rem;
+  --text-top-caption--line-height: 1.4;
+}
+
+@utility bg-series-btn-hover {
+  background-image: url('../../../images/home/series_btn_hover.jpg');
+  background-size: 217% auto;
+  background-position: 72% 46%;
+}

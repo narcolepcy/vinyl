@@ -81,13 +81,14 @@ class WP_Optimize_Database_Information {
 	}
 
 	/**
-	 * Return table type by $table_name.
+	 * Return the table type by $table_name.
 	 *
-	 * @param String $table_name Database table name.
-	 * @return String|Boolean - returns false upon failure
+	 * @param string      $table_name Database table name.
+	 * @param object|null $table_info Optional pre-fetched table status object (e.g. from a bulk fetch), to avoid a redundant lookup.
+	 * @return string|boolean - returns false upon failure
 	 */
-	public function get_table_type($table_name) {
-		$table_info = $this->get_table_status($table_name);
+	public function get_table_type($table_name, $table_info = null) {
+		if (null === $table_info) $table_info = $this->get_table_status($table_name);
 
 		if ($table_info) {
 			if (!$table_info->Engine && $this->is_view($table_name)) return self::VIEW;
@@ -103,23 +104,84 @@ class WP_Optimize_Database_Information {
 	 *
 	 * @param string $table_name
 	 * @param bool   $update     if true, then force request to database and don't use cached values.
-	 * @return bool|mixed
+	 * @return mixed
 	 */
 	public function get_table_status($table_name, $update = false) {
 		$tables_info = $this->get_show_table_status($update, $table_name);
 
 		foreach ($tables_info as $table_info) {
-			if ($table_name == $table_info->Name) return $table_info;
+			if ($table_name === $table_info->Name) return $table_info;
 		}
 
 		return false;
 	}
 
 	/**
+	 * Count the tables in the database
+	 *
+	 * @param string $prefix The generic prefix of the tables in the database
+	 * @param bool   $update if true, then force request to database and don't use cached values.
+	 * @return int
+	 */
+	public function get_table_count($prefix = '', $update = false) {
+		global $wpdb;
+		static $table_counts = array();
+
+		if (!$update && isset($table_counts[$prefix])) return $table_counts[$prefix];
+
+		$table_counts[$prefix] = (int) $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT COUNT(1)
+			 FROM INFORMATION_SCHEMA.TABLES
+			 WHERE TABLE_SCHEMA = %s
+			   AND TABLE_NAME LIKE %s",
+				DB_NAME,
+				$prefix . '%'
+			)
+		);
+
+		return $table_counts[$prefix];
+	}
+
+	/**
+	 * Get all tables names from information_schema
+	 *
+	 * @param string $prefix The global table prefix
+	 * @param int    $offset Paginate the result to avoid request timeout for large table counts
+	 * @param int    $limit  Pagination size
+	 * @return array
+	 */
+	public function get_tables_names($prefix = '', $offset = 0, $limit = null) {
+		global $wpdb;
+
+		$sql = "SELECT *
+			 FROM INFORMATION_SCHEMA.TABLES
+			 WHERE TABLE_SCHEMA = %s
+			   AND TABLE_NAME LIKE %s";
+
+		$params = array(DB_NAME, $prefix . '_%');
+
+		if (null !== $limit) {
+			$sql .= " LIMIT %d, %d";
+			$params[] = (int) $offset;
+			$params[] = (int) $limit;
+		}
+
+		$result = $wpdb->get_results($wpdb->prepare($sql, $params)); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- $sql only contains static text and %s/%d placeholders, passed through $wpdb->prepare()
+
+		$names = array();
+		foreach ($result as $row) {
+			$names[] = $row->TABLE_NAME;
+		}
+
+		return $names;
+	}
+
+	/**
 	 * Returns result for query SHOW TABLE STATUS.
 	 *
 	 * @param bool $update refresh or no cached data
-	 * @return array
+	 * @return array|object|stdClass[]|null
 	 */
 	public function get_show_table_status($update = false, $table_name = '') {
 		global $wpdb;
@@ -149,7 +211,7 @@ class WP_Optimize_Database_Information {
 		// If option innodb_file_per_table is disabled then Data_free column will have summary overhead value for all table.
 		if (!empty($tables_info)) {
 			foreach ($tables_info as $i => $table) {
-				if (self::INNODB_ENGINE == $table->Engine && false == $this->is_option_enabled('innodb_file_per_table')) {
+				if (self::INNODB_ENGINE == $table->Engine && !$this->is_option_enabled('innodb_file_per_table')) {
 					$tables_info[$i]->Data_free = 0;
 				}
 			}
@@ -161,6 +223,8 @@ class WP_Optimize_Database_Information {
 	/**
 	 * Whether a table exists
 	 *
+	 * @param string $table_name         Name of the table
+	 * @param bool   $use_default_prefix Whether to use default prefix
 	 * @return boolean
 	 */
 	public function table_exists($table_name, $use_default_prefix = true) {
@@ -202,7 +266,7 @@ class WP_Optimize_Database_Information {
 
 		if (!array_key_exists($table_name, $tables_info)) return false;
 
-		return ('VIEW' == $tables_info[$table_name]);
+		return ('VIEW' === $tables_info[$table_name]);
 	}
 
 	/**
@@ -211,13 +275,13 @@ class WP_Optimize_Database_Information {
 	 * @return bool
 	 */
 	public function has_online_ddl() {
-		if (self::MYSQL_DB == $this->get_server_type()) {
+		if (self::MYSQL_DB === $this->get_server_type()) {
 			if (version_compare($this->get_version(), '5.7', '>=')) {
 				return true;
 			} else {
 				return false;
 			}
-		} elseif (self::MARIA_DB == $this->get_server_type()) {
+		} elseif (self::MARIA_DB === $this->get_server_type()) {
 			if (version_compare($this->get_version(), '10.0.0', '>=')) {
 				return true;
 			} else {
@@ -261,36 +325,36 @@ class WP_Optimize_Database_Information {
 	public function is_option_enabled($option_name) {
 		$option_value = $this->get_option_value($option_name);
 
-		if ('ON' == strtoupper($option_value)) return true;
-		return false;
+		return 'ON' === strtoupper($option_value);
 	}
 
 	/**
 	 * Returns true if table $table_name is optimizable
 	 *
-	 * @param string $table_name Name of database table
+	 * @param string      $table_name Name of database table
+	 * @param string|bool $table_type Optional pre-resolved table engine/type, to avoid a redundant lookup.
 	 * @return bool
 	 */
-	public function is_table_optimizable($table_name) {
+	public function is_table_optimizable($table_name, $table_type = null) {
 		$server_type = $this->get_server_type();
 		$server_version = $this->get_version();
-		$table_type = $this->get_table_type($table_name);
+		$table_type = null !== $table_type ? $table_type : $this->get_table_type($table_name);
 
 		// return true if table is MyISAM.
-		if (self::MYISAM_ENGINE == $table_type) return true;
+		if (self::MYISAM_ENGINE === $table_type) return true;
 
 		// return true if table is Archive or Aria.
-		if (self::ARCHIVE_ENGINE == $table_type || self::ARIA_ENGINE == $table_type) return true;
+		if (self::ARCHIVE_ENGINE === $table_type || self::ARIA_ENGINE === $table_type) return true;
 
 		// if InnoDB then check if we can optimize.
-		if (self::INNODB_ENGINE == $table_type) {
+		if (self::INNODB_ENGINE === $table_type) {
 			// check for MysqlDB.
-			if (self::MYSQL_DB == $server_type && $this->has_online_ddl()) {
+			if (self::MYSQL_DB === $server_type && $this->has_online_ddl()) {
 				return true;
 			}
 
 			// check for MariaDB.
-			if (self::MARIA_DB == $server_type) {
+			if (self::MARIA_DB === $server_type) {
 				// if innodb_file_per_table enabled or version not older than 10.1.1 and innodb_defragment enabled.
 				if ($this->is_option_enabled('innodb_file_per_table') || (version_compare($server_version, '10.1.1', '>=') && $this->is_option_enabled('innodb_defragment'))) {
 					return true;
@@ -303,13 +367,14 @@ class WP_Optimize_Database_Information {
 	}
 
 	/**
-	 * Returns true if table type is supported for optimization.
+	 * Returns true if the table type is supported for optimization.
 	 *
-	 * @param string $table_name Name of database table
+	 * @param string      $table_name Name of database table
+	 * @param string|bool $table_type Optional pre-resolved table engine/type, to avoid a redundant lookup.
 	 * @return bool
 	 */
-	public function is_table_type_optimize_supported($table_name) {
-		$table_type = $this->get_table_type($table_name);
+	public function is_table_type_optimize_supported($table_name, $table_type = null) {
+		$table_type = null !== $table_type ? $table_type : $this->get_table_type($table_name);
 
 		$supported_table_types = array(
 			self::MYISAM_ENGINE,
@@ -324,11 +389,12 @@ class WP_Optimize_Database_Information {
 	/**
 	 * Returns true if table type is supported for repair.
 	 *
-	 * @param string $table_name
+	 * @param string      $table_name
+	 * @param string|bool $table_type Optional pre-resolved table engine/type, to avoid a redundant lookup.
 	 * @return bool
 	 */
-	public function is_table_type_repair_supported($table_name) {
-		$table_type = $this->get_table_type($table_name);
+	public function is_table_type_repair_supported($table_name, $table_type = null) {
+		$table_type = null !== $table_type ? $table_type : $this->get_table_type($table_name);
 
 		$supported_table_types = array(
 			self::MYISAM_ENGINE,
@@ -343,6 +409,7 @@ class WP_Optimize_Database_Information {
 	 * Run CHECK TABLE query and returns statuses for single or list of tables.
 	 *
 	 * @param array|string $table
+	 * @return array
 	 */
 	public function check_table($table) {
 		global $wpdb;
@@ -370,7 +437,7 @@ class WP_Optimize_Database_Information {
 				);
 			}
 
-			if ('error' == $row->Msg_type) {
+			if ('error' === $row->Msg_type) {
 				$result[$table_name]['status'] = $row->Msg_type;
 
 				if (preg_match('/corrupt/i', $row->Msg_text)) {
@@ -380,7 +447,7 @@ class WP_Optimize_Database_Information {
 				}
 			}
 
-			if ('status' == $row->Msg_type) {
+			if ('status' === $row->Msg_type) {
 				$result[$table_name]['status'] = $row->Msg_text;
 			}
 		}
@@ -402,7 +469,7 @@ class WP_Optimize_Database_Information {
 		$supported_tables = array();
 
 		foreach ($tables as $table) {
-			if ('' == $table->Engine || $this->is_table_type_repair_supported($table->Name)) {
+			if ('' === $table->Engine || $this->is_table_type_repair_supported($table->Name, $table->Engine)) {
 				$supported_tables[] = $table->Name;
 			}
 		}
@@ -415,37 +482,33 @@ class WP_Optimize_Database_Information {
 	/**
 	 * Returns true if table needing repair.
 	 *
-	 * @param string $table_name Database table name.
+	 * @param string      $table_name Database table name.
+	 * @param string|bool $table_type Optional pre-resolved table engine/type, to avoid a redundant lookup.
 	 */
-	public function is_table_needing_repair($table_name) {
+	public function is_table_needing_repair($table_name, $table_type = null) {
 		$table_statuses = $this->check_all_tables();
 
-		if (!$this->is_table_type_repair_supported($table_name)) return false;
+		if (!$this->is_table_type_repair_supported($table_name, $table_type)) return false;
 
-		if (is_array($table_statuses) && array_key_exists($table_name, $table_statuses) && $table_statuses[$table_name]['corrupted']) {
-			return true;
-		} else {
-			return false;
-		}
+		return (array_key_exists($table_name, $table_statuses) && $table_statuses[$table_name]['corrupted']);
 	}
 
 	/**
-	 * Check if $table using by any of installed plugins.
+	 * Check if any of plugins from $plugin_names is installed.
 	 *
-	 * @param string $table
+	 * @param array $plugin_names
 	 * @return bool
 	 */
-	public function is_table_using_by_plugin($table) {
-		$plugin_names = $this->get_table_plugin($table);
+	public function is_any_plugin_installed($plugin_names) {
 
-		// if we can't determine which plugin use $table then return true.
-		if (false == $plugin_names) {
-			return true;
+		if (empty($plugin_names)) {
+			return false;
 		}
 
 		// is WordPress core table or using by any of installed plugins then return true.
 		foreach ($plugin_names as $plugin_name) {
-			if (__('WordPress core', 'wp-optimize') == $plugin_name || in_array($plugin_name, $this->get_all_installed_plugins())) {
+			// $plugin_name is a translatable string, so we compare it with a translated string
+			if (__('WordPress core', 'wp-optimize') === $plugin_name || in_array($plugin_name, $this->get_all_installed_plugins())) {
 				return true;
 			}
 		}
@@ -468,7 +531,7 @@ class WP_Optimize_Database_Information {
 			// if match with base_prefix_(number)_
 			if (preg_match('/^'.$wpdb->base_prefix.'(\d+)_/', $table_name, $match)) {
 				// check if matched number in available sites.
-				if (false !== array_search($match[1], $blogs_ids)) return $match[1];
+				if (in_array($match[1], $blogs_ids)) return absint($match[1]);
 			}
 		}
 
@@ -528,8 +591,14 @@ class WP_Optimize_Database_Information {
 
 		// add WP-Optimize tables.
 		$wpo = 'wp-optimize';
-		if (false === array_search($wpo, $plugin_tables['tm_taskmeta']) && false === array_search($wpo, $plugin_tables['tm_tasks'])) {
+		$plugin_tables['tm_taskmeta'] = $plugin_tables['tm_taskmeta'] ?? array();
+		$plugin_tables['tm_tasks']    = $plugin_tables['tm_tasks'] ?? array();
+
+		if (!in_array($wpo, $plugin_tables['tm_taskmeta'], true)) {
 			$plugin_tables['tm_taskmeta'][] = $wpo;
+		}
+
+		if (!in_array($wpo, $plugin_tables['tm_tasks'], true)) {
 			$plugin_tables['tm_tasks'][] = $wpo;
 		}
 
@@ -545,12 +614,28 @@ class WP_Optimize_Database_Information {
 	public function get_table_plugin($table) {
 		global $wpdb;
 
+		$plugins = array();
+		$original_table = $table;
 		// delete table prefix.
 		$table = preg_replace('/^'.$wpdb->prefix.'([0-9]+_)?/', '', $table);
 		$plugins_tables = $this->get_all_plugin_tables_relationship();
 
+		// If a direct match exists.
 		if (array_key_exists($table, $plugins_tables)) {
-			return $plugins_tables[$table];
+			$plugins = $plugins_tables[$table];
+		}
+
+		// if has pro_quiz in name then try to match with learndash tables.
+		if (false !== stripos($original_table, 'pro_quiz')) {
+			$match_learndash_tables_plugin = $this->match_learndash_tables_plugin($original_table);
+			
+			if (!empty($match_learndash_tables_plugin)) {
+				$plugins = array_merge($plugins, $match_learndash_tables_plugin);
+			}
+		}
+
+		if (!empty($plugins)) {
+			return array_unique($plugins);
 		}
 
 		return false;
@@ -563,7 +648,8 @@ class WP_Optimize_Database_Information {
 	 */
 	private function get_plugin_json_file_path() {
 		$uploads_dir = wp_upload_dir(null, false);
-		return apply_filters('wpo_get_plugin_json_file_path', trailingslashit($uploads_dir['basedir']).'wpo/wpo-plugins-tables-list.json');
+		$filtered_path = apply_filters('wpo_get_plugin_json_file_path', trailingslashit($uploads_dir['basedir']).'wpo/wpo-plugins-tables-list.json');
+		return is_string($filtered_path) ? $filtered_path : '';
 	}
 
 	/**
@@ -583,7 +669,7 @@ class WP_Optimize_Database_Information {
 		$plugins = get_plugins();
 
 		foreach ($plugins as $plugin_file => $plugin_data) {
-			if ('' != $plugin_data['TextDomain']) {
+			if ('' !== $plugin_data['TextDomain']) {
 				$installed_plugins[] = $plugin_data['TextDomain'];
 			} else {
 				$plugin_file_parts = explode('/', $plugin_file);
@@ -606,7 +692,7 @@ class WP_Optimize_Database_Information {
 		$plugins = get_plugins();
 
 		// return true for wp-optimize without checking.
-		if ('wp-optimize' == $plugin) {
+		if ('wp-optimize' === $plugin) {
 			return array(
 				'installed' => true,
 				'active' => true,
@@ -618,9 +704,9 @@ class WP_Optimize_Database_Information {
 
 		foreach ($plugins as $plugin_file => $plugin_data) {
 			$plugin_file_parts = explode('/', $plugin_file);
-			$plugin_slug = $plugin_file_parts[0];
+			$plugin_slug = $plugin_file_parts[0] ?? '';
 
-			if ($plugin == $plugin_slug) {
+			if ($plugin === $plugin_slug) {
 				$installed = true;
 				$active = is_plugin_active($plugin_file);
 			}
@@ -645,8 +731,31 @@ class WP_Optimize_Database_Information {
 		if (200 !== wp_remote_retrieve_response_code($update_request)) return;
 		$json_content = wp_remote_retrieve_body($update_request);
 		if (json_decode($json_content)) {
-			file_put_contents($this->get_plugin_json_file_path(), $json_content);
+			// phpcs:disable
+			// WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- WP_Filesystem not available this early
+			// Generic.PHP.NoSilencedErrors.Discouraged -- suppress PHP warning in case of failure
+			if (false === @file_put_contents($this->get_plugin_json_file_path(), $json_content)) {
+				error_log("WP-Optimize: wpo-plugins-tables-list.json couldn't be updated");
+				return;
+			}
+			// phpcs:enable
+			$this->change_plugin_json_permissions();
 		}
+	}
+
+	/**
+	 * Set permissions to 640 for plugin.json
+	 *
+	 * @return void
+	 */
+	public function change_plugin_json_permissions() {
+		$plugin_json_file_path = $this->get_plugin_json_file_path();
+		// phpcs:disable
+		// Generic.PHP.NoSilencedErrors.Discouraged -- suppress PHP warning in case of failure
+		if (is_file($plugin_json_file_path)) {
+			@chmod($plugin_json_file_path, 0640);
+		}
+		// phpcs:enable
 	}
 
 	/**
@@ -656,8 +765,41 @@ class WP_Optimize_Database_Information {
 		global $wpdb;
 		$tables_info = $wpdb->get_results('SHOW TABLE STATUS');
 		foreach ($tables_info as $table) {
-			$rows_count = $wpdb->get_var("SELECT COUNT(*) FROM `$table->Name`");
+			$rows_count = $wpdb->get_var("SELECT COUNT(*) FROM `" . esc_sql($table->Name) . "`");
 			set_transient('wpo_' . $table->Name . '_count', $rows_count, 24*60*60);
 		}
+	}
+
+	/**
+	 * Check if the give table name belongs to a LearnDash plugin table and return the plugin slug.
+	 *
+	 * @param string $table_name The original table name with prefix to check if it belongs to LearnDash plugin.
+	 * @return array
+	 */
+	private function match_learndash_tables_plugin($table_name) {
+
+		$table_names = array(
+			'pro_quiz_category',
+			'pro_quiz_form',
+			'pro_quiz_lock',
+			'pro_quiz_prerequisite',
+			'pro_quiz_question',
+			'pro_quiz_statistic',
+			'pro_quiz_statistic_ref',
+			'pro_quiz_template',
+			'pro_quiz_toplist',
+		);
+
+		$learndash_slug = 'sfwd-lms';
+
+		foreach ($table_names as $learndash_table) {
+			$table_suffix = substr($table_name, -strlen($learndash_table));
+
+			if ($table_suffix === $learndash_table) {
+				return array($learndash_slug);
+			}
+		}
+
+		return array();
 	}
 }

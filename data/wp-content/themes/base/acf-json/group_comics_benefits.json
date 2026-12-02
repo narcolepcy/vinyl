@@ -1,0 +1,274 @@
+{
+  "key": "group_comics_benefits",
+  "title": "特典",
+  "fields": [
+    {
+      "key": "field_comics_store_benefits",
+      "label": "店舗特典",
+      "name": "store_benefits",
+      "aria-label": "",
+      "type": "repeater",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "layout": "block",
+      "pagination": 0,
+      "min": 0,
+      "max": 0,
+      "collapsed": "field_store_benefit_shop",
+      "button_label": "店舗特典を追加",
+      "rows_per_page": 20,
+      "sub_fields": [
+        {
+          "key": "field_store_benefit_type",
+          "label": "種別",
+          "name": "benefit_type",
+          "aria-label": "",
+          "type": "select",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "20",
+            "class": "",
+            "id": ""
+          },
+          "choices": {
+            "normal": "通常",
+            "limited": "初回限定"
+          },
+          "default_value": "normal",
+          "return_format": "value",
+          "multiple": 0,
+          "allow_null": 0,
+          "ui": 0,
+          "ajax": 0,
+          "placeholder": "",
+          "parent_repeater": "field_comics_store_benefits"
+        },
+        {
+          "key": "field_store_benefit_image",
+          "label": "特典画像",
+          "name": "image",
+          "aria-label": "",
+          "type": "image",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "30",
+            "class": "",
+            "id": ""
+          },
+          "return_format": "array",
+          "library": "all",
+          "preview_size": "medium",
+          "parent_repeater": "field_comics_store_benefits"
+        },
+        {
+          "key": "field_store_benefit_shop",
+          "label": "店舗名",
+          "name": "shop_name",
+          "aria-label": "",
+          "type": "text",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "25",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "placeholder": "",
+          "parent_repeater": "field_comics_store_benefits"
+        },
+        {
+          "key": "field_store_benefit_content",
+          "label": "内容テキスト",
+          "name": "content",
+          "aria-label": "",
+          "type": "textarea",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "25",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "rows": 3,
+          "placeholder": "",
+          "parent_repeater": "field_comics_store_benefits"
+        },
+        {
+          "key": "field_store_benefit_url",
+          "label": "詳しくはこちらURL",
+          "name": "detail_url",
+          "aria-label": "",
+          "type": "url",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "placeholder": "",
+          "parent_repeater": "field_comics_store_benefits"
+        }
+      ]
+    },
+    {
+      "key": "field_comics_digital_benefits",
+      "label": "電子特典",
+      "name": "digital_benefits",
+      "aria-label": "",
+      "type": "repeater",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "layout": "block",
+      "pagination": 0,
+      "min": 0,
+      "max": 0,
+      "collapsed": "field_digital_benefit_shop",
+      "button_label": "電子特典を追加",
+      "rows_per_page": 20,
+      "sub_fields": [
+        {
+          "key": "field_digital_benefit_type",
+          "label": "種別",
+          "name": "benefit_type",
+          "aria-label": "",
+          "type": "select",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "20",
+            "class": "",
+            "id": ""
+          },
+          "choices": {
+            "normal": "通常",
+            "limited": "初回限定"
+          },
+          "default_value": "normal",
+          "return_format": "value",
+          "multiple": 0,
+          "allow_null": 0,
+          "ui": 0,
+          "ajax": 0,
+          "placeholder": "",
+          "parent_repeater": "field_comics_digital_benefits"
+        },
+        {
+          "key": "field_digital_benefit_image",
+          "label": "特典画像",
+          "name": "image",
+          "aria-label": "",
+          "type": "image",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "30",
+            "class": "",
+            "id": ""
+          },
+          "return_format": "array",
+          "library": "all",
+          "preview_size": "medium",
+          "parent_repeater": "field_comics_digital_benefits"
+        },
+        {
+          "key": "field_digital_benefit_shop",
+          "label": "店舗名",
+          "name": "shop_name",
+          "aria-label": "",
+          "type": "text",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "25",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "placeholder": "",
+          "parent_repeater": "field_comics_digital_benefits"
+        },
+        {
+          "key": "field_digital_benefit_content",
+          "label": "内容テキスト",
+          "name": "content",
+          "aria-label": "",
+          "type": "textarea",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "25",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "rows": 3,
+          "placeholder": "",
+          "parent_repeater": "field_comics_digital_benefits"
+        },
+        {
+          "key": "field_digital_benefit_url",
+          "label": "詳しくはこちらURL",
+          "name": "detail_url",
+          "aria-label": "",
+          "type": "url",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "placeholder": "",
+          "parent_repeater": "field_comics_digital_benefits"
+        }
+      ]
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "post_type",
+        "operator": "==",
+        "value": "comics"
+      }
+    ]
+  ],
+  "menu_order": 5,
+  "position": "acf_after_title",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "hide_on_screen": "",
+  "active": true,
+  "description": "",
+  "show_in_rest": 0
+}

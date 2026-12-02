@@ -26,9 +26,10 @@ class WP_Optimize_Minify_Admin {
 		add_action('elementor/editor/after_save', array('WP_Optimize_Minify_Cache_Functions', 'reset'));
 		add_action('fusion_cache_reset_after', array('WP_Optimize_Minify_Cache_Functions', 'reset'));
 		// Output asset preload placeholder, replaced by premium
-		add_action('wpo_minify_settings_tabs', array($this, 'output_assets_preload_placeholder'), 10, 1);
+		add_action('wpo_minify_settings_tabs', array($this, 'output_assets_preload_placeholder'));
 
 		add_action('wp_optimize_register_admin_content', array($this, 'register_content'));
+		add_action('wpo_after_minify_javascript_options', array($this, 'output_capo_js_settings'));
 	}
 
 	/**
@@ -48,6 +49,19 @@ class WP_Optimize_Minify_Admin {
 	}
 
 	/**
+	 * Output Capo JS settings
+	 *
+	 * @return void
+	 */
+	public function output_capo_js_settings() {
+		$wpo_minify_options = wp_optimize_minify_config()->get();
+		$extract = array(
+			'enable_capo_js' => $wpo_minify_options['enable_capo_js'] ?? false,
+		);
+		WP_Optimize()->include_template('minify/capo-js.php', false, $extract);
+	}
+
+	/**
 	 * Load scripts for controlling the admin pages
 	 *
 	 * @param string $hook
@@ -57,8 +71,30 @@ class WP_Optimize_Minify_Admin {
 		$enqueue_version = WP_Optimize()->get_enqueue_version();
 		$min_or_not_internal = WP_Optimize()->get_min_or_not_internal_string();
 		if (preg_match('/wp\-optimize/i', $hook)) {
-			wp_enqueue_script('wp-optimize-min-js', WPO_PLUGIN_URL.'js/minify' . $min_or_not_internal . '.js', array('jquery', 'wp-optimize-admin-js'), $enqueue_version);
+			wp_enqueue_script('wp-optimize-min-js', WPO_PLUGIN_URL.'js/minify' . $min_or_not_internal . '.js', array('jquery', 'wp-optimize-admin-js'), $enqueue_version, true);
+			$this->enqueue_analytics_script($min_or_not_internal, $enqueue_version);
 		}
+	}
+
+	/**
+	 * Enqueue the script for the Analytics tab (provider choice and Burst install flow).
+	 * The tab state itself is rendered server-side; the JS reads the steps from the button and the step responses.
+	 *
+	 * @param string $min_or_not_internal - The .min-version-number suffix to use on internal assets
+	 * @param string $enqueue_version     - The enqueued version
+	 * @return void
+	 */
+	private function enqueue_analytics_script($min_or_not_internal, $enqueue_version) {
+		wp_enqueue_script('wp-optimize-analytics-js', WPO_PLUGIN_URL.'js/analytics' . $min_or_not_internal . '.js', array('jquery', 'wp-optimize-send-command', 'wp-optimize-min-js'), $enqueue_version, true);
+		wp_localize_script('wp-optimize-analytics-js', 'wpo_analytics', array(
+			'labels' => array(
+				'download' => __('Downloading Burst…', 'wp-optimize'),
+				'activate' => __('Activating…', 'wp-optimize'),
+				'configure' => __('Applying recommended settings…', 'wp-optimize'),
+				/* translators: 1: current step number, 2: total number of steps */
+				'step_of' => __('(Step %1$s of %2$s)', 'wp-optimize'),
+			),
+		));
 	}
 
 	/**
@@ -145,11 +181,13 @@ class WP_Optimize_Minify_Admin {
 	 */
 	public function output_font_settings() {
 		$wpo_minify_options = wp_optimize_minify_config()->get();
+		
 		WP_Optimize()->include_template(
 			'minify/font-settings-tab.php',
 			false,
 			array(
-				'wpo_minify_options' => $wpo_minify_options
+				'wpo_minify_options' => $wpo_minify_options,
+				'fonts_cache_size' => WP_Optimize()::is_premium() ? WP_Optimize_Host_Google_Fonts::instance()->get_cache_stats() : '',
 			)
 		);
 	}
@@ -160,19 +198,71 @@ class WP_Optimize_Minify_Admin {
 	 * @return void
 	 */
 	public function output_analytics_settings() {
-		$config = wp_optimize_minify_config()->get();
-		$id = isset($config['tracking_id']) ? $config['tracking_id'] : '';
-		$method = isset($config['analytics_method']) ? $config['analytics_method'] : '';
-		$is_enabled = isset($config['enable_analytics']) ? $config['enable_analytics'] : false;
-	
 		WP_Optimize()->include_template(
 			'minify/analytics-settings-tab.php',
 			false,
 			array(
-				'id' => $id,
-				'method'=> $method,
-				'is_enabled'=> $is_enabled
+				'state' => WPO_Analytics_Provider::instance()->get_state(),
 			)
+		);
+	}
+
+	/**
+	 * Minify - Get the output settings for the CSS or JS settings tabs
+	 *
+	 * @param string $type - css or js
+	 *
+	 * @return array
+	 */
+	private function get_output_setting($type) {
+		$wpo_minify_options = wp_optimize_minify_config()->get();
+		$is_http1 = WP_Optimize_Utils::is_request_protocol_http1();
+		$protocol = $is_http1 ? 'HTTP/1.x' : 'HTTP/2/3';
+
+		$merge_enabled = !empty($wpo_minify_options['enable_merging_of_'.$type]);
+
+		// Determine if the notice should be shown
+		$should_show_notice = (($is_http1 && !$merge_enabled) || (!$is_http1 && $merge_enabled));
+		$user_dismissed = get_user_meta(get_current_user_id(), 'wpo_hide_'.$type.'_merging_notice', true);
+
+		// Only show if a user hasn't dismissed yet
+		$show_section_notice = $should_show_notice && !$user_dismissed;
+		$is_enabled_minification = $wpo_minify_options['enable_'.$type.'_minification'];
+
+		$label = 'js' === $type ? 'JavaScript' : 'CSS';
+
+		// Notice text
+		$notice_text = sprintf(
+		/* translators: 1: File type (CSS/JS), 2: HTTP protocol */
+			__('Merging %1$s files may improve performance on HTTP/1.1, but could reduce speed on HTTP/2/3.<br><b>Note:</b> Your site is currently using %2$s.', 'wp-optimize'),
+			$label,
+			$protocol
+		);
+
+		// Tooltip parts
+		$tooltip_parts = array(
+			sprintf(
+			/* translators: %s: File type (CSS/JS) */
+				__('Combines multiple %s files into one to reduce HTTP requests.', 'wp-optimize'),
+				$label
+			),
+			__('May improve performance on HTTP/1.1, but could reduce speed on HTTP/2/3.', 'wp-optimize'),
+			__('Disable this option if your site experiences issues.', 'wp-optimize'),
+			sprintf(
+			/* translators: %s: HTTP protocol */
+				__('Note: Your site is currently using %s.', 'wp-optimize'),
+				$protocol
+			),
+		);
+		$tooltip = implode(' ', $tooltip_parts);
+
+		return array(
+			'protocol' => $protocol,
+			'show_section_notice' => $show_section_notice,
+			'wpo_minify_options' => $wpo_minify_options,
+			'is_enabled_minification' => $is_enabled_minification,
+			'notice_text' => $notice_text,
+			'tooltip' => $tooltip,
 		);
 	}
 
@@ -182,13 +272,15 @@ class WP_Optimize_Minify_Admin {
 	 * @return void
 	 */
 	public function output_css_settings() {
-		$wpo_minify_options = wp_optimize_minify_config()->get();
+		$template_args = $this->get_output_setting('css');
+		$template_args['show_unused_css'] = !WP_Optimize::is_premium() || (WP_Optimize::is_premium() && $template_args['is_enabled_minification']);
+		$template_args['show_unused_css_advertise'] = !WP_Optimize::is_premium();
+		$template_args['is_page_cache_enabled'] = WPO_Cache_Config::instance()->get_option('enable_page_caching');
+
 		WP_Optimize()->include_template(
 			'minify/css-settings-tab.php',
 			false,
-			array(
-				'wpo_minify_options' => $wpo_minify_options
-			)
+			$template_args
 		);
 	}
 
@@ -198,13 +290,11 @@ class WP_Optimize_Minify_Admin {
 	 * @return void
 	 */
 	public function output_js_settings() {
-		$wpo_minify_options = wp_optimize_minify_config()->get();
+		$template_args = $this->get_output_setting('js');
 		WP_Optimize()->include_template(
 			'minify/js-settings-tab.php',
 			false,
-			array(
-				'wpo_minify_options' => $wpo_minify_options
-			)
+			$template_args
 		);
 	}
 
@@ -257,7 +347,7 @@ class WP_Optimize_Minify_Admin {
 			array(
 				'is_cache_enabled' => $cache_config->get_option('enable_page_caching'),
 				'is_running' => $is_running,
-				'status_message' => isset($status['message']) ? $status['message'] : '',
+				'status_message' => $status['message'] ?? '',
 			)
 		);
 	}

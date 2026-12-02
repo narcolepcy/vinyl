@@ -6,8 +6,7 @@ var WP_Optimize_Cache = function () {
 	var heartbeat = WP_Optimize_Heartbeat();
 	var heartbeat_agents = [];
 
-	var browser_cache_enable_btn = $('#wp_optimize_browser_cache_enable'),
-		purge_cache_btn = $('#wp-optimize-purge-cache'),
+	var purge_cache_btn = $('#wp-optimize-purge-cache'),
 		enable_page_caching_switch = $('#enable_page_caching'),
 		page_cache_length_value_inp = $('#page_cache_length_value');
 
@@ -44,18 +43,44 @@ var WP_Optimize_Cache = function () {
 	$('body').on('wpo_purge_cache', function() {
 		purge_cache_btn.trigger('click');
 	});
+	
+	/**
+	 * Update browser static cache tab when activated
+	 */
+	$('#wp-optimize-wrap').on('tab-change/wpo_cache/settings', function() {
+		if (!$('#wp-optimize-nav-tab-wpo_cache-settings').data('activated')) {
+			$('#wp-optimize-nav-tab-wpo_cache-settings').data('activated', true);
+			update_browser_cache_panel();
+		}
+	});
 
 	/**
-	 * Trigger click Browser cache button if user push Enter and form start submitting.
+	 * Update browser cache tab content
 	 */
-	browser_cache_enable_btn.closest('form').on(
-		'submit',
-		function(e) {
-			e.preventDefault();
-			browser_cache_enable_btn.trigger('click');
-			return false;
-		}
-	);
+	function update_browser_cache_panel() {
+		$('#browser_cache_control_panel .wpo_shade').removeClass('hidden');
+		send_command('get_browser_cache_control_panel', {}, function(response) {
+			$('#browser_cache_control_panel').html(response.browser_cache_control_panel);
+
+			/**
+			 * Trigger click Browser cache button if user push Enter and form start submitting.
+			 */
+			$('#browser_cache_control_panel').on(
+				'submit',
+				'form',
+				function(e) {
+					e.preventDefault();
+					$('#wp_optimize_browser_cache_enable').trigger('click');
+					return false;
+				}
+			);
+			
+		}).fail(function() {
+			alert(wpoptimize.error_unexpected_response);
+		}).always(function() {
+			$('#browser_cache_control_panel .wpo_shade').addClass('hidden');
+		});
+	}
 
 	/**
 	 * Disable or enable preload cache lifespan value
@@ -69,25 +94,18 @@ var WP_Optimize_Cache = function () {
 	/**
 	 * Handle Enable Gzip compression button click.
 	 */
-	$('#wp_optimize_gzip_compression_enable').on('click', function() {
+	$('#wp-optimize-nav-tab-wpo_cache-gzip-contents').on('click', '#wp_optimize_gzip_compression_enable', function() {
 		var button = $(this),
 			loader = button.next();
 
 		loader.show();
 
 		send_command('enable_gzip_compression', {enable: button.data('enable')}, function(response) {
-			var gzip_status_message = $('#wpo_gzip_compression_status');
 			if (response) {
-				if (response.enabled) {
-					button.text(wpoptimize.disable);
-					button.data('enable', '0');
-					gzip_status_message.removeClass('wpo-disabled').addClass('wpo-enabled');
-				} else {
-					button.text(wpoptimize.enable);
-					button.data('enable', '1');
-					gzip_status_message.addClass('wpo-disabled').removeClass('wpo-enabled');
-				}
 
+				$('#wpo_gzip_compression_test_btn').trigger('click');
+				
+				// Handle error message
 				if (response.message) {
 					$('#wpo_gzip_compression_error_message').text(response.message).show();
 				} else {
@@ -112,9 +130,50 @@ var WP_Optimize_Cache = function () {
 	});
 
 	/**
+	 * Handle Test again compressions button click
+	 */
+	$('#wp-optimize-nav-tab-wpo_cache-gzip-contents').on('click', '#wpo_gzip_compression_test_btn', function() {
+		var btn = $(this);
+
+		if (btn.prop('disabled')) return;
+
+		btn.prop('disabled', true);
+		$('#wpo_gzip_compression_details').hide();
+		$('#wpo_gzip_control_panel .wpo_shade').removeClass('hidden');
+
+		send_command('get_compression_test_results_html', {}, function(response) {
+			if (response.results_html) {
+				$('#wpo_gzip_compression_details').html(response.results_html);
+			} else {
+				$('#wpo_gzip_compression_details').text(wpoptimize.error_unexpected_response);
+			}
+
+			if (response.gzip_compression_control_panel) {
+				$('#wpo_gzip_control_panel').html(response.gzip_compression_control_panel);
+			}
+		}).fail(function() {
+			alert(wpoptimize.error_unexpected_response);
+		}).always(function() {
+			$('#wpo_gzip_control_panel .wpo_shade').addClass('hidden');
+			$('#wpo_gzip_compression_details').show();
+			btn.prop('disabled', false);
+		});
+	});
+
+	/**
+	 * Update gzip test results when tab is activated
+	 */
+	$('#wp-optimize-wrap').on('tab-change/wpo_cache/gzip', function() {
+		if (!$('#wp-optimize-nav-tab-wpo_cache-gzip').data('activated')) {
+			$('#wp-optimize-nav-tab-wpo_cache-gzip').data('activated', true);
+			$('#wpo_gzip_compression_test_btn').trigger('click');
+		}
+	});
+
+	/**
 	 * Manually check gzip status
 	 */
-	$('.wpo-refresh-gzip-status').on('click', function(e) {
+	$('#wp-optimize-nav-tab-wpo_cache-gzip-contents').on('click', '.wpo-refresh-gzip-status', function(e) {
 		e.preventDefault();
 		$link = $(this);
 		$link.addClass('loading');
@@ -140,7 +199,7 @@ var WP_Optimize_Cache = function () {
 	/**
 	 * Handle Enable browser cache button click.
 	 */
-	browser_cache_enable_btn.on('click', function() {
+	$('#browser_cache_control_panel').on('click', '#wp_optimize_browser_cache_enable', function() {
 		var browser_cache_expire_days_el = $('#wpo_browser_cache_expire_days'),
 			browser_cache_expire_hours_el = $('#wpo_browser_cache_expire_hours'),
 			browser_cache_expire_days = parseInt(browser_cache_expire_days_el.val(), 10),
@@ -153,10 +212,10 @@ var WP_Optimize_Cache = function () {
 		if (isNaN(browser_cache_expire_hours)) browser_cache_expire_hours = 0;
 
 		if (browser_cache_expire_days < 0 || browser_cache_expire_hours < 0) {
-			$('#wpo_browser_cache_error_message').text(wpoptimize.please_use_positive_integers).show();
+			alert(wpoptimize.please_use_positive_integers);
 			return false;
 		} else if (browser_cache_expire_hours > 23) {
-			$('#wpo_browser_cache_error_message').text(wpoptimize.please_use_valid_values).show();
+			alert(wpoptimize.please_use_valid_values);
 			return false;
 		} else {
 			$('#wpo_browser_cache_error_message').hide();
@@ -168,44 +227,46 @@ var WP_Optimize_Cache = function () {
 
 		loader.show();
 
-		send_command('enable_browser_cache', {browser_cache_expire_days: browser_cache_expire_days, browser_cache_expire_hours: browser_cache_expire_hours}, function(response) {
-			var cache_status_message = $('#wpo_browser_cache_status');
-			var cache_status_field = $('#wpo_enable_browser_cache');
-			if (response) {
-				if (response.enabled) {
-					button.text(wpoptimize.update);
-					cache_status_message.removeClass('wpo-disabled').addClass('wpo-enabled');
-					cache_status_field.val('true');
+		send_command('enable_browser_cache',
+			{browser_cache_expire_days: browser_cache_expire_days,
+				browser_cache_expire_hours: browser_cache_expire_hours}, function(response) {
+				var cache_status_message = $('#wpo_browser_cache_status');
+				var cache_status_field = $('#wpo_enable_browser_cache');
+				if (response) {
+					if (response.enabled) {
+						button.text(wpoptimize.update);
+						cache_status_message.removeClass('wpo-disabled').addClass('wpo-enabled');
+						cache_status_field.val('true');
+					} else {
+						button.text(wpoptimize.enable);
+						cache_status_message.addClass('wpo-disabled').removeClass('wpo-enabled');
+						cache_status_field.val('false');
+					}
+
+					if (response.message) {
+						$('#wpo_browser_cache_message').text(response.message).show();
+					} else {
+						$('#wpo_browser_cache_message').hide();
+					}
+
+					if (response.error_message) {
+						$('#wpo_browser_cache_error_message').text(response.error_message).show();
+					} else {
+						$('#wpo_browser_cache_error_message').hide();
+					}
+
+					if (response.output) {
+						$('#wpo_browser_cache_output').html(response.output).show();
+					} else {
+						$('#wpo_browser_cache_output').hide();
+					}
+
 				} else {
-					button.text(wpoptimize.enable);
-					cache_status_message.addClass('wpo-disabled').removeClass('wpo-enabled');
-					cache_status_field.val('false');
+					alert(wpoptimize.error_unexpected_response);
 				}
 
-				if (response.message) {
-					$('#wpo_browser_cache_message').text(response.message).show();
-				} else {
-					$('#wpo_browser_cache_message').hide();
-				}
-
-				if (response.error_message) {
-					$('#wpo_browser_cache_error_message').text(response.error_message).show();
-				} else {
-					$('#wpo_browser_cache_error_message').hide();
-				}
-
-				if (response.output) {
-					$('#wpo_browser_cache_output').html(response.output).show();
-				} else {
-					$('#wpo_browser_cache_output').hide();
-				}
-
-			} else {
-				alert(wpoptimize.error_unexpected_response);
-			}
-
-			loader.hide();
-		}).fail(function() {
+				loader.hide();
+			}).fail(function() {
 			alert(wpoptimize.error_unexpected_response);
 			loader.hide();
 		});
@@ -322,6 +383,8 @@ var WP_Optimize_Cache = function () {
 				$('#wp_optimize_run_minify_preload').prop('disabled', false);
 				$('#minify-preload').hide();
 			}
+
+			$(document).trigger('wp-optimize/cache/toggle-status', {enabled: response.enabled});
 
 			if (response.result) {
 				// If Result is true, show the success icon.
@@ -491,16 +554,6 @@ var WP_Optimize_Cache = function () {
 		cache_preload_status_el.text(response.message);
 		update_cache_size_information(response);
 	}
-
-	// Handle avatar display settings
-	$('#wpo-show-avatars').on('change', function() {
-		if ($(this).is(':checked')) {
-			$('#wpo-host-gravatars-locally-container').show();
-		} else {
-			$('#wpo-host-gravatars-locally').prop('checked', false);
-			$('#wpo-host-gravatars-locally-container').hide();
-		}
-	});
 
 	/**
 	 * Run update information about cache size.

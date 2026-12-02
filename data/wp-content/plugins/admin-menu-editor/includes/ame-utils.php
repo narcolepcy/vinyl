@@ -544,7 +544,7 @@ class ameFileLock {
 	}
 }
 
-class ameOrderedMap implements Iterator, Countable {
+class ameOrderedMap implements Iterator, Countable, ArrayAccess {
 	/**
 	 * @var ameLinkedListNode[]
 	 */
@@ -562,6 +562,10 @@ class ameOrderedMap implements Iterator, Countable {
 	 * @var ameLinkedListNode|null
 	 */
 	private $currentNode = null;
+
+	public function __construct($initialItems = array()) {
+		$this->addAll($initialItems);
+	}
 
 	/**
 	 * @param array $items
@@ -586,12 +590,13 @@ class ameOrderedMap implements Iterator, Countable {
 
 		$previousNode = $this->nodesByKey[$previousKey];
 		foreach ($items as $key => $value) {
-			if ( isset($this->nodesByKey[$key]) ) {
-				$node = $this->nodesByKey[$key];
+			$node = $this->extract($key);
+			if ( $node !== null ) {
+				$node->value = $value;
 			} else {
 				$node = new ameLinkedListNode($value, $key);
-				$this->nodesByKey[$key] = $node;
 			}
+			$this->nodesByKey[$key] = $node;
 
 			$this->insertNodeAfter($previousNode, $node);
 			$previousNode = $node;
@@ -638,12 +643,13 @@ class ameOrderedMap implements Iterator, Countable {
 		$nextNode = $this->nodesByKey[$nextKey];
 		$previousNode = $nextNode->previous;
 
-		if ( isset($this->nodesByKey[$key]) ) {
-			$node = $this->nodesByKey[$key];
+		$node = $this->extract($key);
+		if ( $node !== null ) {
+			$node->value = $item;
 		} else {
 			$node = new ameLinkedListNode($item, $key);
-			$this->nodesByKey[$key] = $node;
 		}
+		$this->nodesByKey[$key] = $node;
 
 		$node->next = $nextNode;
 		$node->previous = $previousNode;
@@ -682,6 +688,33 @@ class ameOrderedMap implements Iterator, Countable {
 		}
 
 		return $this;
+	}
+
+	/**
+	 * Remove an item from the map and return its node. Returns null if the key is not found.
+	 *
+	 * @param string|int $key
+	 * @return ameLinkedListNode|null
+	 */
+	private function extract($key): ?ameLinkedListNode {
+		if ( isset($this->nodesByKey[$key]) ) {
+			$node = $this->nodesByKey[$key];
+			if ( $node->previous !== null ) {
+				$node->previous->next = $node->next;
+			} else {
+				$this->head = $node->next;
+			}
+
+			if ( $node->next !== null ) {
+				$node->next->previous = $node->previous;
+			} else {
+				$this->tail = $node->previous;
+			}
+
+			unset($this->nodesByKey[$key]);
+			return $node;
+		}
+		return null;
 	}
 
 	#[\ReturnTypeWillChange]
@@ -731,6 +764,29 @@ class ameOrderedMap implements Iterator, Countable {
 			}
 		}
 		return $result;
+	}
+
+	public function offsetExists($offset): bool {
+		return isset($this->nodesByKey[$offset]);
+	}
+
+	//Return type should be `mixed`, but PHP 7.4 doesn't support that.
+	//So we add the annotation to suppress the deprecation notice.
+	/** @noinspection PhpLanguageLevelInspection */
+	#[\ReturnTypeWillChange]
+	public function offsetGet($offset) {
+		if ( isset($this->nodesByKey[$offset]) ) {
+			return $this->nodesByKey[$offset]->value;
+		}
+		return null;
+	}
+
+	public function offsetSet($offset, $value): void {
+		$this->set($offset, $value);
+	}
+
+	public function offsetUnset($offset): void {
+		$this->extract($offset);
 	}
 }
 
@@ -1009,99 +1065,6 @@ class ameCustomizationFeatureToggle {
 				!empty($additionalText) ? esc_html(' ' . $additionalText) : ''
 			);
 		}
-	}
-}
-
-class ameKnockoutSaveForm {
-	private $action;
-	private $submitUrl;
-	private $saveButtonText;
-
-	public function __construct($action, $submitUrl, $saveButtonText = '') {
-		$this->action = $action;
-		$this->submitUrl = $submitUrl;
-		$this->saveButtonText = $saveButtonText;
-	}
-
-	public function getSaveFormConfig() {
-		$config = [
-			'action'      => $this->action,
-			'actionNonce' => wp_create_nonce($this->action),
-			'submitUrl'   => $this->submitUrl,
-			'referer'     => remove_query_arg('_wp_http_referer'),
-		];
-		if ( !empty($this->saveButtonText) ) {
-			$config['saveButtonText'] = $this->saveButtonText;
-		}
-		return $config;
-	}
-
-	public function processSubmission(array $post) {
-		check_admin_referer($this->action);
-
-		if ( empty($post['settings']) ) {
-			wp_die('The "settings" field is missing or empty.');
-		}
-
-		if ( !is_string($post['settings']) ) {
-			wp_die('Invalid settings data: expected a JSON string.');
-		}
-
-		$newSettings = json_decode($post['settings'], true);
-		if ( !is_array($newSettings) ) {
-			wp_die('Invalid settings data: expected a valid JSON object.');
-		}
-
-		return new ameParsedKnockoutFormSubmission($newSettings, $post);
-	}
-}
-
-class ameParsedKnockoutFormSubmission {
-	const SELECTED_ACTOR_FIELD = 'selectedActor';
-
-	private $settings;
-	private $fields;
-
-	public function __construct(array $settings, array $fields) {
-		$this->settings = $settings;
-		$this->fields = $fields;
-	}
-
-	public function getSettings() {
-		return $this->settings;
-	}
-
-	public function getField($name, $defaultValue = null) {
-		if ( isset($this->fields[$name]) ) {
-			return $this->fields[$name];
-		}
-		return $defaultValue;
-	}
-
-	/**
-	 * @return string
-	 */
-	public function getSelectedActorId() {
-		$defaultValue = '';
-		$result = $this->getField('selectedActor', $defaultValue);
-		if ( is_string($result) ) {
-			return $result;
-		}
-		return $defaultValue;
-	}
-
-	/**
-	 * Add the selected actor submitted via the form to the provided query parameters.
-	 *
-	 * @param array $queryParams
-	 * @return array
-	 */
-	public function withSelectedActor(array $queryParams) {
-		return ameUtils::withSelectedActor(
-			$queryParams,
-			$this->fields,
-			self::SELECTED_ACTOR_FIELD
-		);
 	}
 }
 

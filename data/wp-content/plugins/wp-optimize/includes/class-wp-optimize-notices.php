@@ -1,10 +1,10 @@
 <?php
 
-if (!defined('WPO_PLUGIN_MAIN_PATH')) die('No direct access allowed');
+if (!defined('ABSPATH')) die('No direct access allowed');
 
-if (!class_exists('Updraft_Notices_1_2')) require_once(WPO_PLUGIN_MAIN_PATH.'vendor/team-updraft/common-libs/src/updraft-notices/updraft-notices.php');
+if (!class_exists('Updraft_Notices_1_3')) require_once(WPO_PLUGIN_MAIN_PATH.'vendor/team-updraft/common-libs/src/updraft-notices/updraft-notices.php');
 
-class WP_Optimize_Notices extends Updraft_Notices_1_2 {
+class WP_Optimize_Notices extends Updraft_Notices_1_3 {
 
 	private $initialized = false;
 
@@ -28,25 +28,29 @@ class WP_Optimize_Notices extends Updraft_Notices_1_2 {
 	/**
 	 * This method gets any parent notices and adds its own notices to the notice array
 	 *
-	 * @return Array returns an array of notices
+	 * @return array returns an array of notices
 	 */
 	protected function populate_notices_content() {
-		
+
 		$parent_notice_content = parent::populate_notices_content();
 
-		$sale_description = __('Make your site even faster with Premium.', 'wp-optimize') . ' ';
-		$sale_description .= __('Identify orphaned images, load webpages faster and get premium support.', 'wp-optimize') . ' ';
-		$sale_description .= __('Get advanced options, like the ability to optimize your site using WP-CLI.', 'wp-optimize') . ' ';
-		$sale_description .= __('Premium is compatible with WordPress multisite, WooCommerce and other add-ons, including multilingual and multi-currency WordPress plugins.', 'wp-optimize');
-		$sale_description .= '<br>';
+		$bf_checkout_url = 'https://teamupdraft.com/black-friday-plugin-free-wpoz/?utm_source=wpoz-free-plugin&utm_medium=in-plugin&utm_campaign=black-friday&utm_content=wpoz-free-banner&code_variable=WPOBF26';
+		/* translators: 1: Discount percentage, 2: Coupon code. */
+		$bf_checkout_text = sprintf(__('Save %1$s by entering the following coupon code at checkout: %2$s', 'wp-optimize'), '40%', 'WPOBF26');
+		$bf_checkout_html = '<b><a href="' . $bf_checkout_url . '" target="_blank">' . $bf_checkout_text . '</a></b>';
 
-		$checkout_html = '<a href="https://getwpo.com/buy/">'.__('checkout', 'wp-optimize').'</a>';
+		$bf_premium_checkout_url = 'https://teamupdraft.com/black-friday-plugin-premium-wpoz/?utm_source=wpoz-premium-banner&utm_medium=in-plugin&utm_campaign=black-friday&utm_content=wpoz-premium-banner';
+		$bf_premium_checkout_html = '<b><a href="' . $bf_premium_checkout_url . '" target="_blank">' . __('Get my Black Friday discount', 'wp-optimize') . '</a></b>';
+		/* translators: 1: Discount percentage, 2: AIOS coupon code. */
+		$bf_premium_aios_code_text = sprintf(__('Save %1$s on AIOS Premium with coupon code: %2$s', 'wp-optimize'), '75%', 'WPOAIOSVIP26');
+		/* translators: 1: Discount percentage, 2: UpdraftPlus coupon code. */
+		$bf_premium_updraftplus_code_text = sprintf(__('Save %1$s on UpdraftPlus Premium with coupon code: %2$s', 'wp-optimize'), '40%', 'WPOUDPVIP26');
 
 		$child_notice_content = array(
 			'updraftplus' => array(
 				'prefix' => '',
 				'title' => __('Make sure you backup before you optimize your database', 'wp-optimize'),
-				'text' => __("UpdraftPlus is the world's most trusted backup plugin from the owners of WP-Optimize", 'wp-optimize'),
+				'text' => __("UpdraftPlus is the world's most trusted backup plugin, from the owners of WP-Optimize.", 'wp-optimize'),
 				'image' => 'notices/updraft_logo.png',
 				'button_link' => 'https://wordpress.org/plugins/updraftplus/',
 				'button_meta' => 'updraftplus',
@@ -56,10 +60,10 @@ class WP_Optimize_Notices extends Updraft_Notices_1_2 {
 			),
 			'updraftcentral' => array(
 				'prefix' => '',
-				'title' => __('Save Time and Money.', 'wp-optimize') . ' ' . __('Manage multiple WordPress sites from one location.', 'wp-optimize'),
-				'text' => __('UpdraftCentral is a highly efficient way to take backup, update and manage multiple WP sites from one location.', 'wp-optimize'),
-				'image' => 'notices/updraft_logo.png',
-				'button_link' => 'https://updraftcentral.com',
+				'title' => __('Save time and money.', 'wp-optimize') . ' ' . __('Manage multiple sites from one location.', 'wp-optimize'),
+				'text' => __('Back up, update and manage multiple WordPress websites centrally.', 'wp-optimize'),
+				'image' => 'notices/updraft_central_logo.png',
+				'button_link' => 'https://teamupdraft.com/updraftcentral/?utm_source=wpo-plugin&utm_medium=referral&utm_campaign=paac&utm_content=updraftcentral&utm_creative_format=advert',
 				'button_meta' => 'updraftcentral',
 				'dismiss_time' => 'dismiss_page_notice_until',
 				'supported_positions' => $this->dashboard_top_or_report,
@@ -67,8 +71,8 @@ class WP_Optimize_Notices extends Updraft_Notices_1_2 {
 			),
 			'rate_plugin' => array(
 				// translators: %1$s is an anchor tag to WP-Optimize support forum, %2$s is closing tags
-				'text' => __("Hey - We noticed WP-Optimize has kept your site running fast for a while.", 'wp-optimize') . ' ' . __('If you like us, please consider leaving a positive review to spread the word.', 'wp-optimize') . ' ' . sprintf(__('Or if you have any issues or questions please leave us a support message %1$s here %2$s', 'wp-optimize'), '<a href="https://wordpress.org/support/plugin/wp-optimize/" target="_blank">', '</a><br>') . __('Thank you so much!', 'wp-optimize') . ' - <b>WP-Optimize</b><br>',
-				'image' => 'notices/ud_smile.png',
+				'text' => __("We noticed WP-Optimize has kept your site running fast for a while.", 'wp-optimize') . ' ' . __('If you like us, please consider leaving us a positive review.', 'wp-optimize') . ' ' . sprintf(__('If you have any issues or questions please contact %1$s support. %2$s', 'wp-optimize'), '<a href="https://wordpress.org/support/plugin/wp-optimize/" target="_blank">', '</a><br>') . __('Thank you so much!', 'wp-optimize'),
+				'image' => 'notices/wp_optimize_logo.png',
 				'button_link' => 'https://wordpress.org/support/plugin/wp-optimize/reviews/?rate=5#new-post',
 				'button_meta' => 'review',
 				'dismiss_time' => 'dismiss_review_notice',
@@ -77,11 +81,11 @@ class WP_Optimize_Notices extends Updraft_Notices_1_2 {
 			),
 			'translation_needed' => array(
 				'prefix' => '',
-				'title' => 'Can you translate? Want to improve WP-Optimize for speakers of your language?',
-				'text' => $this->url_start(true, 'translate.wordpress.org/projects/wp-plugins/wp-optimize')."Please go here for instructions - it is easy.".$this->url_end(true, 'translate.wordpress.org/projects/wp-plugins/wp-optimize'),
-				'text_plain' => $this->url_start(false, 'translate.wordpress.org/projects/wp-plugins/wp-optimize')."Please go here for instructions - it is easy.".$this->url_end(false, 'translate.wordpress.org/projects/wp-plugins/wp-optimize'),
+				'title' => 'Can you translate?',
+				'text' => __("Want to improve WP-Optimize for speakers of your language? Go here for instructions", 'wp-optimize'),
 				'image' => 'notices/wp_optimize_logo.png',
-				'button_link' => false,
+				'button_link' => 'https://teamupdraft.com/translate-for-us?utm_source=wpo-plugin&utm_medium=referral&utm_campaign=paac&utm_content=translate&utm_creative_format=advert',
+				'button_meta' => 'translate',
 				'dismiss_time' => false,
 				'supported_positions' => $this->anywhere,
 				'validity_function' => 'translation_needed',
@@ -89,9 +93,9 @@ class WP_Optimize_Notices extends Updraft_Notices_1_2 {
 			'wpo-premium' => array(
 				'prefix' => '',
 				'title' => __("Perform optimizations while your visitors sleep", "wp-optimize"),
-				'text' => __("WP-Optimize Premium features an advanced scheduling system that allows you to run optimizations at the quietest time of day (or night).", "wp-optimize"),
+				'text' => __("Schedule optimizations for set times e.g. overnight when server resources are high.", "wp-optimize"),
 				'image' => 'notices/wp_optimize_logo.png',
-				'button_link' => 'https://getwpo.com',
+				'button_link' => 'https://teamupdraft.com/wp-optimize/features?utm_source=wpo-plugin&utm_medium=referral&utm_campaign=paac&utm_content=while-they-sleep&utm_creative_format=advert',
 				'button_meta' => 'wpo-premium',
 				'dismiss_time' => 'dismiss_notice',
 				'supported_positions' => $this->anywhere,
@@ -99,21 +103,10 @@ class WP_Optimize_Notices extends Updraft_Notices_1_2 {
 			),
 			'wpo-premium-multisite' => array(
 				'prefix' => '',
-				'title' => __("Manage a multisite installation? Need extra control?", "wp-optimize"),
-				'text' => __("WP-Optimize Premium's multisite feature includes a locking system that restricts optimization commands to users with the right permissions.", "wp-optimize"),
+				'title' => __("Manage a multisite installation?", "wp-optimize"),
+				'text' => __("Optimize any site (or combination of sites) on the multisite network.", "wp-optimize") . ' ' . __("Give the right permissions to the right users.", "wp-optimize"),
 				'image' => 'notices/wp_optimize_logo.png',
-				'button_link' => 'https://getwpo.com',
-				'button_meta' => 'wpo-premium',
-				'dismiss_time' => 'dismiss_notice',
-				'supported_positions' => $this->anywhere,
-				'validity_function' => 'is_wpo_premium_installed',
-			),
-			'wpo-premium2' => array(
-				'prefix' => '',
-				'title' => __("WP-Optimize Premium offers unparalleled choice and flexibility", "wp-optimize"),
-				'text' => __("Upgrade today to combine over a dozen optimization options.", "wp-optimize"),
-				'image' => 'notices/wp_optimize_logo.png',
-				'button_link' => 'https://getwpo.com',
+				'button_link' => 'https://teamupdraft.com/wp-optimize/features?utm_source=wpo-plugin&utm_medium=referral&utm_campaign=paac&utm_content=multisite&utm_creative_format=advert',
 				'button_meta' => 'wpo-premium',
 				'dismiss_time' => 'dismiss_notice',
 				'supported_positions' => $this->anywhere,
@@ -124,122 +117,88 @@ class WP_Optimize_Notices extends Updraft_Notices_1_2 {
 				'title' => __("Remove unwanted images for better site performance.", "wp-optimize"),
 				'text' => __("WP-Optimize Premium comes with a feature to easily remove orphaned images, or images that exceed a certain size from your website.", "wp-optimize"),
 				'image' => 'notices/wp_optimize_logo.png',
-				'button_link' => 'https://getwpo.com',
+				'button_link' => 'https://teamupdraft.com/wp-optimize/features?utm_source=wpo-plugin&utm_medium=referral&utm_campaign=paac&utm_content=unwanted-images&utm_creative_format=advert',
 				'button_meta' => 'wpo-premium',
 				'dismiss_time' => 'dismiss_notice',
 				'supported_positions' => $this->anywhere,
 				'validity_function' => 'is_wpo_premium_installed',
 			),
-			'wpo-power-tweaks' => array(
+			'aios' => array(
 				'prefix' => '',
-				'title' => __("Power tweaks for advanced users and better site performance.", "wp-optimize"),
-				'text' => __("WP-Optimize Premium comes with the power tweaks that will enable you to improve performance by targeting specific weak points, either in WordPress Core, or in popular plugins.", "wp-optimize"),
-				'image' => 'notices/wp_optimize_logo.png',
-				'button_link' => 'https://getwpo.com/faqs/#Power-tweaks-2-',
-				'button_meta' => 'wpo-premium',
-				'dismiss_time' => 'dismiss_notice',
-				'supported_positions' => $this->anywhere,
-				'validity_function' => 'is_wpo_premium_installed',
-			),
-			'subscriben' => array(
-				'prefix' => '',
-				'title' => 'Subscriben ' .__('by', 'wp-optimize'). ' UpdraftPlus',
-				'text' => __("The WordPress subscription extension for WooCommerce store owners.", "wp-optimize"),
-				'image' => 'notices/subscriben.png',
-				'button_link' => 'https://subscribenplugin.com',
-				'button_meta' => 'subscriben',
+				'title' => __('Secure your site', 'wp-optimize'),
+				// translators: %1$s is the name of plugin and %2$s is the name of the team
+				'text' => sprintf(__('The %1$s plugin from %2$s.', 'wp-optimize'), '"All-In-One" Security', 'TeamUpdraft'),
+				'image' => 'notices/aios_logo.png',
+				'button_link' => 'https://teamupdraft.com/all-in-one-security/?utm_source=wpo-plugin&utm_medium=referral&utm_campaign=paac&utm_content=aios&utm_creative_format=advert',
+				'button_meta' => 'aios',
 				'dismiss_time' => 'dismiss_notice',
 				'supported_positions' => $this->anywhere,
 			),
 
-			// The sale adverts content starts here
+			// Each seasonal notice must define a validity_function to specify its intended audience.
+			// The sale adverts content starts here.
 			'blackfriday' => array(
 				'prefix' => '',
-				'title' => __('20% off - Black Friday Sale', 'wp-optimize'),
-				// translators: %1$s is a link to Black Friday sale page, %2$s is Black Friday sale discount code
-				'text' => $sale_description . '<br>' . sprintf('<a class="updraft_notice_link" href="%1$s" target="_blank">%2$s</a>', 'http://getwpo.com/blackfriday', sprintf(__('Save 20%% with code %s', 'wp-optimize'), '<b>blackfridaysale2024</b>'))  . ' ' . __('Hurry, offer ends on 2 December.', 'wp-optimize'),
-				'image' => 'notices/sale_20.png',
-				'button_link' => 'https://getwpo.com/blackfriday',
-				'button_meta' => 'collection',
+				'title' => __('Get 40% off your first year with WP-Optimize Premium', 'wp-optimize'),
+				'text' => __('This year we\'re going big for Black Friday.', 'wp-optimize') . ' ' . __('This is your only opportunity to try out Premium at 40% off.', 'wp-optimize') . '<b> ' . __('Hurry, offer ends on the 2nd Dec 2026.', 'wp-optimize') . '</b><br><br>' . $bf_checkout_html,
+				'image' => 'notices/wpo_sale_icon_2026.png',
+				'button_link' => $bf_checkout_url,
+				'button_meta' => 'no-button',
 				'dismiss_time' => 'dismiss_season',
-				// 'discount_code' => 'blackfridaysale2022',
-				'valid_from' => '2024-11-14 00:00:00',
-				'valid_to' => '2024-12-02 23:59:59',
+				'valid_from' => '2026-11-23 00:00:00 UTC',
+				'valid_to' => '2026-12-02 23:59:59 UTC',
 				'supported_positions' => $this->dashboard_top_or_report,
 				'validity_function' => 'is_wpo_premium_installed',
 			),
-			'newyear' => array(
+			'blackfriday-premium' => array(
 				'prefix' => '',
-				'title' => __('20% off - New Year Sale', 'wp-optimize'),
-				// translators: %1$s is New Year sale discount code, %2$s is a link to check out page
-				'text' => $sale_description . '<br>' . sprintf(__('Save 20%% with code %1$s at %2$s.', 'wp-optimize'), '<b>newyearsale2025</b>', $checkout_html) . ' ' . __('Hurry, offer ends 28 January.', 'wp-optimize'),
-				'image' => 'notices/sale_20.png',
-				'button_link' => 'https://getwpo.com',
-				// 'button_meta' => 'wp-optimize',
+				'title' => __('This Black Friday Only', 'wp-optimize'),
+				'text' => __('We\'re not going to do this again soon: Up to 75% off our other essential WordPress tools.', 'wp-optimize') . ' <br><b>' . $bf_premium_aios_code_text . '<br>' . $bf_premium_updraftplus_code_text . '</b><br><br>' . $bf_premium_checkout_html,
+				'image' => 'notices/wpo_premium_sale_icon_2026.png',
+				'button_link' => $bf_premium_checkout_url,
+				'button_meta' => 'no-button',
 				'dismiss_time' => 'dismiss_season',
-				// 'discount_code' => 'newyearsale2023',
-				'valid_from' => '2025-01-01 00:00:00',
-				'valid_to' => '2025-01-28 23:59:59',
+				'valid_from' => '2026-11-23 00:00:00 UTC',
+				'valid_to' => '2026-12-02 23:59:59 UTC',
 				'supported_positions' => $this->dashboard_top_or_report,
-				'validity_function' => 'is_wpo_premium_installed',
+				'validity_function' => 'is_wpo_premium_only',
 			),
-			'spring' => array(
-				'prefix' => '',
-				'title' => __('20% off - Spring Sale', 'wp-optimize'),
-				// translators: %1$s is Spring sale discount code, %2$s is a link to check out page
-				'text' => $sale_description . '<br>' . sprintf(__('Save 20%% off with code %1$s at %2$s.', 'wp-optimize'), '<b>springsale2024</b>', $checkout_html) . ' ' . __('Hurry, offer ends 31 May.', 'wp-optimize'),
-				'image' => 'notices/sale_20.png',
-				'button_link' => 'https://getwpo.com',
-				// 'button_meta' => 'wp-optimize',
-				'dismiss_time' => 'dismiss_season',
-				// 'discount_code' => 'springsale2022',
-				'valid_from' => '2024-05-01 00:00:00',
-				'valid_to' => '2024-05-31 23:59:59',
-				'supported_positions' => $this->dashboard_top_or_report,
-				'validity_function' => 'is_wpo_premium_installed',
-			),
-			'summer' => array(
-				'prefix' => '',
-				'title' => __('20% off - Summer Sale', 'wp-optimize'),
-				// translators: %1$s is Summer sale discount code, %2$s is a link to check out page
-				'text' => $sale_description . '<br>' . sprintf(__('Save 20%% off with code %1$s at %2$s.', 'wp-optimize'), '<b>summersale2024</b>', $checkout_html) . ' ' . __('Hurry, offer ends 31 July.', 'wp-optimize'),
-				'image' => 'notices/sale_20.png',
-				'button_link' => 'https://getwpo.com',
-				// 'button_meta' => 'wp-optimize',
-				'dismiss_time' => 'dismiss_season',
-				// 'discount_code' => 'summersale2022',
-				'valid_from' => '2024-07-01 00:00:00',
-				'valid_to' => '2024-07-31 23:59:59',
-				'supported_positions' => $this->dashboard_top_or_report,
-				'validity_function' => 'is_wpo_premium_installed',
-			),
-			'collection' => array(
-				'prefix' => '',
-				'title' => __('The UpdraftPlus Plugin Collection Sale', 'wp-optimize'),
-				// translators: %s is a discount code
-				'text' => sprintf(__('Visit any of our websites and use code %s at the checkout to get 20%% off all our plugins.', 'wp-optimize'), '<b>WPO2024</b>') . ' ' . __('Be quick, offer ends 30 September.', 'wp-optimize'),
-				'image' => 'notices/sale_20.png',
-				'button_link' => 'https://teamupdraft.com',
-				'campaign' => 'collection',
-				'button_meta' => 'collection',
-				'dismiss_time' => 'dismiss_season',
-				// 'discount_code' => 'WPO2022',
-				'valid_from' => '2024-09-01 00:00:00',
-				'valid_to' => '2024-09-24 23:59:59',
-				'supported_positions' => $this->dashboard_top_or_report,
-			)
 		);
 
 		return array_merge($parent_notice_content, $child_notice_content);
 	}
-	
+
 	/**
-	 * Call this method to setup the notices
+	 * Call this method to set up the notices
 	 */
 	public function notices_init() {
 		if ($this->initialized) return;
 		$this->initialized = true;
 		$this->notices_content = (defined('WP_OPTIMIZE_NOADS_B') && WP_OPTIMIZE_NOADS_B) ? array() : $this->populate_notices_content();
+	}
+
+	/**
+	 * Returns the end time of the active seasonal notice using a dismissal key.
+	 *
+	 * @param string $dismiss_key e.g. 'dismiss_season'
+	 * @return int
+	 */
+	public function get_season_dismiss_until($dismiss_key) {
+		$this->notices_init();
+		$time_now = defined('WPO_NOTICES_FORCE_TIME') ? WPO_NOTICES_FORCE_TIME : time();
+
+		foreach ($this->notices_content as $notice) {
+			if (empty($notice['valid_from']) || empty($notice['valid_to']) || empty($notice['dismiss_time'])) continue;
+			if ($dismiss_key !== $notice['dismiss_time']) continue;
+
+			$check = isset($notice['validity_function']) ? $notice['validity_function'] : '';
+			if ($check && !call_user_func(array($this, $check))) continue;
+
+			$valid_to = strtotime($notice['valid_to']);
+			if ($time_now >= strtotime($notice['valid_from']) && $time_now <= $valid_to) return $valid_to;
+		}
+
+		return 0;
 	}
 
 	/**
@@ -265,7 +224,7 @@ class WP_Optimize_Notices extends Updraft_Notices_1_2 {
 	}
 
 	/**
-	 * This method will call the is premium function in the WPO object to check if this install is premium and if it is we won't display the notice
+	 * This method will call the is premium function in the WPO object to check if this installation is premium and if it is we won't display the notice
 	 *
 	 * @return boolean a bool to indicate if we should display the notice or not
 	 */
@@ -278,13 +237,22 @@ class WP_Optimize_Notices extends Updraft_Notices_1_2 {
 	}
 
 	/**
+	 * Check whether the Premium Black Friday notice should be displayed.
+	 *
+	 * @return bool Whether WP-Optimize Premium is installed.
+	 */
+	protected function is_wpo_premium_only() {
+		return WP_Optimize::is_premium();
+	}
+
+	/**
 	 * This method will check to see if a number of different backup plugins are installed and if they are we won't display the notice
 	 *
-	 * @param  String  $product             the plugin slug
-	 * @param  boolean $also_require_active a bool to indicate if the plugin should be active or not
-	 * @return boolean                      a bool to indicate if the notice should be displayed or not
+	 * @param  ?string      $product             the plugin slug
+	 * @param  boolean      $also_require_active a bool to indicate if the plugin should be active or not
+	 * @return boolean                           a bool to indicate if the notice should be displayed or not
 	 */
-	public function is_backup_plugin_installed($product = null, $also_require_active = false) {
+	public function is_backup_plugin_installed(?string $product = null, bool $also_require_active = false): bool {
 		$backup_plugins = array('updraftplus' => 'UpdraftPlus', 'backwpup' => 'BackWPup', 'backupwordpress' => 'BackupWordPress', 'vaultpress' => 'VaultPress', 'wp-db-backup' => 'WP-DB-Backup', 'backupbuddy' => 'BackupBuddy');
 
 		foreach ($backup_plugins as $slug => $title) {
@@ -317,9 +285,9 @@ class WP_Optimize_Notices extends Updraft_Notices_1_2 {
 	/**
 	 * This method calls the parent version and will work out if the user is using a non english language and if so returns true so that they can see the translation advert.
 	 *
-	 * @param  String $plugin_base_dir the plugin base directory
-	 * @param  String $product_name    the name of the plugin
-	 * @return Boolean                 returns true if the user is using a non english language and could translate otherwise false
+	 * @param  ?string $plugin_base_dir the plugin base directory
+	 * @param  ?string $product_name    the name of the plugin
+	 * @return boolean                 returns true if the user is using a non english language and could translate otherwise false
 	 */
 	protected function translation_needed($plugin_base_dir = null, $product_name = null) {// phpcs:ignore VariableAnalysis.CodeAnalysis.VariableAnalysis.UnusedVariable -- using this because of parent class method signature
 		return parent::translation_needed(WPO_PLUGIN_MAIN_PATH, 'wp-optimize');
@@ -328,21 +296,21 @@ class WP_Optimize_Notices extends Updraft_Notices_1_2 {
 	/**
 	 * This method is used to generate the correct URL output for the start of the URL
 	 *
-	 * @param  Boolean $html_allowed a boolean value to indicate if HTML can be used or not
-	 * @param  String  $url          the url to use
-	 * @param  Boolean $https        a boolean value to indicate if https should be used or not
-	 * @param  String  $website_home a string to be displayed
-	 * @return String                returns a string of the completed url
+	 * @param  boolean $html_allowed a boolean value to indicate if HTML can be used or not
+	 * @param  string  $url          the url to use
+	 * @param  boolean $https        a boolean value to indicate if https should be used or not
+	 * @param  string  $website_home a string to be displayed
+	 * @return string                returns a string of the completed url
 	 */
-	protected function url_start($html_allowed, $url, $https = false, $website_home = 'getwpo.com') {
+	protected function url_start($html_allowed, $url, $https = false, $website_home = 'teamupdraft.com/wp-optimize/') {
 		return parent::url_start($html_allowed, $url, $https, $website_home);
 	}
 
 	/**
 	 * This method checks to see if the notices dismiss_time parameter has been dismissed
 	 *
-	 * @param  String $dismiss_time a string containing the dimiss time ID
-	 * @return Boolean returns true if the notice has been dismissed and shouldn't be shown otherwise display it
+	 * @param  string $dismiss_time a string containing the dismiss time ID
+	 * @return boolean returns true if the notice has been dismissed and shouldn't be shown otherwise display it
 	 */
 	protected function check_notice_dismissed($dismiss_time) {
 
@@ -363,15 +331,14 @@ class WP_Optimize_Notices extends Updraft_Notices_1_2 {
 	 */
 	protected function skip_seasonal_notices($notice_data) {
 		$time_now = defined('WPO_NOTICES_FORCE_TIME') ? WPO_NOTICES_FORCE_TIME : time();
-		// Do not show seasonal notices in Premium version.
-		if (false === WP_Optimize::is_premium()) {
-			$valid_from = strtotime($notice_data['valid_from']);
-			$valid_to = strtotime($notice_data['valid_to']);
-			$dismiss = $this->check_notice_dismissed($notice_data['dismiss_time']);
-			if (($time_now >= $valid_from && $time_now <= $valid_to) && !$dismiss) {
-				// return true so that we return this notice to be displayed
-				return true;
-			}
+		$valid_from = strtotime($notice_data['valid_from']);
+		$valid_to = strtotime($notice_data['valid_to']);
+		$until = (int) WP_Optimize()->get_options()->get_option($notice_data['dismiss_time'], 0);
+		// A dismissal only counts if it was stored for this campaign's end time.
+		$dismiss = ($until === $valid_to);
+		if (($time_now >= $valid_from && $time_now <= $valid_to) && !$dismiss) {
+			// return true so that we return this notice to be displayed
+			return true;
 		}
 
 		return false;
@@ -380,18 +347,18 @@ class WP_Optimize_Notices extends Updraft_Notices_1_2 {
 	/**
 	 * This method will create the chosen notice and the template to use and depending on the parameters either echo it to the page or return it
 	 *
-	 * @param  Array   $advert_information     an array with the notice information in
-	 * @param  Boolean $return_instead_of_echo a bool value to indicate if the notice should be printed to page or returned
-	 * @param  String  $position               a string to indicate what template should be used
-	 * @return String                          a notice to display
+	 * @param  array   $advert_information     an array with the notice information in
+	 * @param  boolean $return_instead_of_echo a bool value to indicate if the notice should be printed to page or returned
+	 * @param  string  $position               a string to indicate what template should be used
+	 * @return ?string                         a notice to display
 	 */
 	protected function render_specified_notice($advert_information, $return_instead_of_echo = false, $position = 'top') {
 	
-		if ('bottom' == $position) {
+		if ('bottom' === $position) {
 			$template_file = 'bottom-notice.php';
-		} elseif ('report' == $position) {
+		} elseif ('report' === $position) {
 			$template_file = 'report.php';
-		} elseif ('report-plain' == $position) {
+		} elseif ('report-plain' === $position) {
 			$template_file = 'report-plain.php';
 		} else {
 			$template_file = 'horizontal-notice.php';
@@ -400,6 +367,9 @@ class WP_Optimize_Notices extends Updraft_Notices_1_2 {
 		$extract_variables = array_merge($advert_information, array('wp_optimize_notices' => $this));
 
 		return WP_Optimize()->include_template('notices/'.$template_file, $return_instead_of_echo, $extract_variables);
+	}
+
+	protected function widget_enqueue() {
 	}
 }
 

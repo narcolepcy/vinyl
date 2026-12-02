@@ -37,13 +37,28 @@ class WP_Optimize_Updates {
 			'update_350_delete_plugin_table_list_regenerate_in_new_location',
 		),
 		'3.7.0' => array('update_370_disable_auto_preload_after_purge_feature'),
-		'3.8.0' => array('update_380_404_detector_table_create')
+		'3.8.0' => array('update_380_404_detector_table_create'),
+		'4.3.1' => array(
+			'update_431_db_table_analysis_wipe_usage_data',
+		),
+		'4.4.0' => array(
+			'update_440_change_plugin_json_permissions',
+		),
+		'4.6.1' => array(
+			'update_461_update_post_meta_keys',
+		),
+		'4.7.0' => array(
+			'update_470_update_browser_cache_htaccess_config',
+		),
+		'4.7.1' => array(
+			'update_471_migrate_cron_schedule_names',
+		),
 	);
 
 	/**
 	 * See if any database schema updates are needed, and perform them if so.
 	 * Example Usage:
-	 * public static function update_101_add_new_column() {
+	 * private static function update_101_add_new_column() {
 	 *		$wpdb = $GLOBALS['wpdb'];
 	 *		$wpdb->query('ALTER TABLE tm_tasks ADD task_expiry varchar(300) AFTER id');
 	 *	}
@@ -61,15 +76,29 @@ class WP_Optimize_Updates {
 			}
 			update_option('wpo_update_version', WPO_VERSION);
 		}
+
+		$wpo_version = get_option('wpo_version');
+
+		// If the wpo_version option is not set, but the db_version is, we assume that the wpo_version should be set to the db_version.
+		if (!$wpo_version) {
+			$wpo_version = $db_version ?: WPO_VERSION;
+			update_option('wpo_version', $wpo_version);
+		}
+
+		if ($wpo_version && version_compare($our_version, $wpo_version, '!=')) {
+			update_option('wpo_version', WPO_VERSION);
+			// Trigger the activation actions to ensure that any necessary setup is performed when the version changes.
+			WPO_Activation::silence_activation_actions();
+		}
 	}
 
 	/**
 	 * Delete old semaphore locks from options database table.
 	 */
-	public static function delete_old_locks() {
+	private static function delete_old_locks() {
 		global $wpdb;
 		
-		$query = "DELETE FROM {$wpdb->options}".
+		$query = "DELETE FROM `{$wpdb->options}`".
 			" WHERE (option_name LIKE ('updraft_semaphore_%')".
 			" OR option_name LIKE ('updraft_last_lock_time_%')".
 			" OR option_name LIKE ('updraft_locked_%')".
@@ -85,11 +114,18 @@ class WP_Optimize_Updates {
 	/**
 	 * Disable cache directories viewing.
 	 */
-	public static function disable_cache_directories_viewing() {
+	private static function disable_cache_directories_viewing() {
+		if (!function_exists('wpo_disable_cache_directories_viewing')) {
+			include_once WPO_PLUGIN_MAIN_PATH . 'cache/file-based-page-cache-functions.php';
+		}
+		// Check if it's not a new installation
+		if (self::is_new_install()) {
+			return;
+		}
 		wpo_disable_cache_directories_viewing();
 	}
-
-	public static function reset_wpo_plugin_cron_tasks_schedule() {
+	
+	private static function reset_wpo_plugin_cron_tasks_schedule() {
 		wp_clear_scheduled_hook('wpo_plugin_cron_tasks');
 	}
 
@@ -98,7 +134,7 @@ class WP_Optimize_Updates {
 	 *
 	 * @return void
 	 */
-	public static function enable_minify_defer() {
+	private static function enable_minify_defer() {
 		if (!function_exists('wp_optimize_minify_config')) {
 			include_once WPO_PLUGIN_MAIN_PATH . 'minify/class-wp-optimize-minify-config.php';
 		}
@@ -115,7 +151,7 @@ class WP_Optimize_Updates {
 	 *
 	 * @return void
 	 */
-	public static function update_minify_excludes() {
+	private static function update_minify_excludes() {
 		if (!function_exists('wp_optimize_minify_config')) {
 			include_once WPO_PLUGIN_MAIN_PATH . 'minify/class-wp-optimize-minify-config.php';
 		}
@@ -137,7 +173,7 @@ class WP_Optimize_Updates {
 		$current_blacklist = wp_optimize_minify_config()->get('blacklist');
 		$current_ignorelist = wp_optimize_minify_config()->get('ignore_list');
 
-		// Only proceed if the the upgrade hasn't been done yet, i.e. the values aren't arrays
+		// Only proceed if the upgrade hasn't been done yet, i.e. the values aren't arrays
 		if (is_array($current_blacklist) && is_array($current_ignorelist)) return;
 
 		$current_blacklist = array_map('trim', explode("\n", $current_blacklist));
@@ -166,7 +202,7 @@ class WP_Optimize_Updates {
 	 *
 	 * @return bool
 	 */
-	public static function is_new_install() {
+	private static function is_new_install() {
 		$db_version = get_option('wpo_update_version');
 		return !$db_version;
 	}
@@ -174,7 +210,7 @@ class WP_Optimize_Updates {
 	/**
 	 * Modifies the cache configuration for Windows OS by regenerating the 'uploads' path.
 	 */
-	public static function update_3214_modify_cache_config_in_windows() {
+	private static function update_3214_modify_cache_config_in_windows() {
 		
 		// Check if the OS is Windows and it's not a new installation.
 		if ('WIN' !== strtoupper(substr(PHP_OS, 0, 3)) || self::is_new_install()) {
@@ -327,9 +363,125 @@ class WP_Optimize_Updates {
 	/**
 	 * Iterate over plugin utils tables creation, using WP_Optimize_Table_Management
 	 */
-	public static function update_380_404_detector_table_create() {
+	private static function update_380_404_detector_table_create() {
 		if (self::is_new_install()) return;
 		WP_Optimize()->get_table_management()->create_plugin_tables();
+	}
+
+	/**
+	 * Wipe WPO_DB_Table_Analysis usage data
+	 */
+	private static function update_431_db_table_analysis_wipe_usage_data() {
+		if (self::is_new_install()) return;
+
+		if (class_exists('WPO_DB_Table_Analysis')) {
+			WPO_DB_Table_Analysis::wipe_usage_data();
+		}
+	}
+	
+	/**
+	 * Change permission for wpo-plugins-tables-list.json file
+	 */
+	private static function update_440_change_plugin_json_permissions() {
+		if (self::is_new_install()) return;
+
+		WP_Optimize()->get_db_info()->change_plugin_json_permissions();
+	}
+
+	/**
+	 * Prefix WPO specific post meta keys with `_` to make it private.
+	 */
+	private static function update_461_update_post_meta_keys() {
+		if (self::is_new_install()) return;
+
+		$keys_to_convert = array(
+			'smush-complete',
+			'smush-marked',
+			'smush-info',
+			'smush-stats',
+			'original-file',
+			'wpo-webp-conversion-complete',
+		);
+
+		if (is_multisite()) {
+			$sites = WP_Optimize()->get_sites();
+			foreach ($sites as $site) {
+				$blog_id = $site->blog_id;
+				switch_to_blog($blog_id);
+				self::update_461_convert_post_meta_keys($keys_to_convert);
+				restore_current_blog();
+			}
+		} else {
+			self::update_461_convert_post_meta_keys($keys_to_convert);
+		}
+
+	}
+
+	/**
+	 * Perform the post meta key renaming for the current blog.
+	 *
+	 * @param array $keys_to_convert List of meta keys to prefix.
+	 */
+	private static function update_461_convert_post_meta_keys(array $keys_to_convert) {
+		global $wpdb;
+
+		foreach ($keys_to_convert as $old_key) {
+			if ('wpo-webp-conversion-complete' !== $old_key) {
+				$new_key = '_wpo-' . $old_key;
+			} else {
+				$new_key = '_' . $old_key;
+			}
+
+			$result = $wpdb->query($wpdb->prepare(
+				"UPDATE {$wpdb->postmeta} SET meta_key = %s WHERE meta_key = %s",
+				$new_key,
+				$old_key
+			));
+
+			if (false === $result) {
+				WP_Optimize()->log(
+					sprintf(
+						'Update 4.6.1: Failed to rename post meta key "%s" to "%s" on blog %d. DB error: %s',
+						$old_key,
+						$new_key,
+						get_current_blog_id(),
+						$wpdb->last_error
+					)
+				);
+			}
+		}
+	}
+
+	/**
+	 * Migrate cache/WebP cron events that were scheduled with core 'weekly'/'daily' recurrence names
+	 * to the plugin's own 'wpo_weekly'/'wpo_daily' schedules introduced in 4.7.1.
+	 * The next-run timestamp is preserved so existing schedules are not disrupted.
+	 */
+	private static function update_471_migrate_cron_schedule_names() {
+		if (self::is_new_install()) return;
+
+		$hooks = array(
+			'wpo_prune_cache_logs'               => array('old' => 'weekly', 'new' => 'wpo_weekly'),
+			'wpo_prune_webp_logs'                => array('old' => 'weekly', 'new' => 'wpo_weekly'),
+			'wpo_webp_convert_compressed_images' => array('old' => 'daily',  'new' => 'wpo_daily'),
+		);
+
+		foreach ($hooks as $hook => $schedules) {
+			if (wp_get_schedule($hook) !== $schedules['old']) continue;
+			$next = wp_next_scheduled($hook);
+			wp_clear_scheduled_hook($hook);
+			wp_schedule_event($next, $schedules['new'], $hook);
+		}
+	}
+
+	/**
+	 * Update the browser cache htaccess config due to updated rules.
+	 */
+	private static function update_470_update_browser_cache_htaccess_config() {
+		if (self::is_new_install()) return;
+		if (!WP_Optimize()->get_options()->get_option('enable_browser_cache')) return;
+
+		WP_Optimize()->get_browser_cache()->restore();
 	}
 }
 

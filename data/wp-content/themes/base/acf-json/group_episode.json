@@ -1,0 +1,83 @@
+{
+  "key": "group_episode",
+  "title": "単話情報",
+  "fields": [
+    {
+      "key": "field_episode_parent_series",
+      "label": "連載作品",
+      "name": "parent_series",
+      "aria-label": "",
+      "type": "post_object",
+      "instructions": "この単話が属する連載作品を選択",
+      "required": 1,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "50",
+        "class": "",
+        "id": ""
+      },
+      "post_type": [
+        "series"
+      ],
+      "post_status": "",
+      "taxonomy": "",
+      "return_format": "object",
+      "multiple": 0,
+      "allow_null": 0,
+      "ui": 1
+    },
+    {
+      "key": "field_episode_date",
+      "label": "公開日",
+      "name": "episode_date",
+      "aria-label": "",
+      "type": "date_picker",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "50",
+        "class": "",
+        "id": ""
+      },
+      "display_format": "Y.m.d",
+      "return_format": "Y.m.d",
+      "first_day": 1
+    },
+    {
+      "key": "field_episode_preview_url",
+      "label": "試し読みURL",
+      "name": "preview_url",
+      "aria-label": "",
+      "type": "url",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": "",
+      "placeholder": ""
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "post_type",
+        "operator": "==",
+        "value": "episode"
+      }
+    ]
+  ],
+  "menu_order": 0,
+  "position": "acf_after_title",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "hide_on_screen": "",
+  "active": true,
+  "description": "",
+  "show_in_rest": 0
+}

@@ -4,8 +4,8 @@ Donate link: https://david.dw-perspective.org.uk/donate
 Tags: cache, caching, image cache, minify, performance cache, page speed, image optimizer, compress images, optimize database, clean database
 Requires PHP: 7.2
 Requires at least: 4.9
-Tested up to: 6.7
-Stable tag: 4.1.1
+Tested up to: 7.2
+Stable tag: 4.7.1
 License: GPLv2+
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,9 +15,7 @@ Get caching and more with this powerful cache plugin. Cache, optimize images, cl
 
 MORE THAN A CACHING PLUGIN
 
-<strong>WP-Optimize is trusted by more than 1 million WordPress website</strong> owners to <strong>boost performance</strong> and <strong>reduce page load times</strong> to improve your site's <strong>user experiences</strong> and <strong>SERP rankings in Google.</strong>
-
-[vimeo https://vimeo.com/333705073]
+<strong><a href="https://www.teamupdraft.com/wp-optimize?utm_source=wpo-wp-dir&utm_medium=referral&utm_campaign=plugin-dir&utm_content=wp_optimize&utm_creative_format=description">WP-Optimize</a> is trusted by more than 1 million WordPress website</strong> owners to <strong>boost performance</strong> and <strong>reduce page load times</strong> to improve your site's <strong>user experiences</strong> and <strong>SERP rankings in Google.</strong>
 
 It does this in four clever ways:
 
@@ -126,7 +124,7 @@ Cleans-up database tables, post revisions, auto draft posts, trashed posts, spam
 
 == WHY WP-OPTIMIZE? ==
 
-* It's brought to you by UpdraftPlus, the team behind the world's most trusted backup, migration and restoration plugin.
+* It's brought to you by [TeamUpdraft](https://www.teamupdraft.com?utm_source=wpo-wp-dir&utm_medium=referral&utm_campaign=plugin-dir&utm_content=teamupdraft&utm_creative_format=description), the team behind the world's most trusted backup, migration and restoration plugin.
 * It's easy to use.
 * It packs a punch for a free plugin.
 
@@ -135,7 +133,7 @@ WP-Optimize brings the best cache and optimization technology together into one 
 
 == PREMIUM FEATURES AT A GLANCE ==
 
-Our free version of WP-Optimize Cache is great, but we also have an even more powerful Premium version with extra features that offer the ultimate in freedom and flexibility:
+Our free version of WP-Optimize Cache is great, but we also have an even more powerful [Premium version](https://www.teamupdraft.com/wp-optimize/pricing?utm_source=wpo-wp-dir&utm_medium=referral&utm_campaign=plugin-dir&utm_content=premium_version&utm_creative_format=description) with extra features that offer the ultimate in freedom and flexibility:
 
 * <strong>Multisite Support:</strong> extends database optimisations so they function for multiple WordPress sites at a time. If you manage more than one website, you will need WP-Optimize Cache Premium.
 * <strong>Flexibility and Control:</strong> gives you the power to optimize select individual tables or a particular combination of tables on one or more WordPress websites, rather than having to optimize all database tables.
@@ -194,9 +192,6 @@ This is a "how long is string?" sort of question. It depends completely on your 
 = How do I get support? =
 In our support forum, here: https://wordpress.org/support/plugin/wp-optimize/
 
-= How do I use WP-Optimize Database Cleaning? =
-[vimeo https://vimeo.com/339511213]
-
 = WP-Optimize does not make large savings on my database =
 This is rare; it's probably because you're with a shared web hosting company that doesn't allow scripts to run an optimize command via SQL statements (SQL "OPTIMIZE" instruction). Please consult your web hosting company on this matter.
 
@@ -234,13 +229,12 @@ You think your site is fast without caching? A caching plugin will make your web
 Yes, your Gutenberg pages will be cached, as well as those created with page builder plugins such as Elementor.
 
 = How do I know my webpage is being cached (or why it isn't)? =
-If cache is enabled, and in order to see if your page is cached, use the "View Source" function in your web browser to view the page source. To find caching information, scroll down to the bottom, and you should see a line added by the cache: `<!-- Cached by WP Optimize - https://getwpo.com - Last modified: Sat, 20 Jul 2019 21:17:19 GMT ->`
-However, note that if you are using a further service that minifies HTML (e.g. Cloudflare), then this line may have been removed. Another method is to inspect the contents of the directory wpo-cache inside your wp-content directory. <a href="https://getwpo.com/faqs/how-do-i-know-my-webpage-is-being-cached/>Further information can be read here</a>
+If cache is enabled, and in order to see if your page is cached, use the "View Source" function in your web browser to view the page source. To find caching information, scroll down to the bottom, and you should see a line added by the cache: `<!-- Cached by WP Optimize - https://teamupdraft.com/wp-optimize/ - Last modified: Sat, 20 Jul 2019 21:17:19 GMT ->`
+However, note that if you are using a further service that minifies HTML (e.g. Cloudflare), then this line may have been removed. Another method is to inspect the contents of the directory wpo-cache inside your wp-content directory. <a href="https://teamupdraft.com/documentation/wp-optimize/topics/caching/faqs/how-do-i-know-my-webpage-is-being-cached/>Further information can be read here</a>
 Also note that if you do not preload the cache, a page or post will have to be visited once for the cache file to be generated.
 
 = How do I configure the page cache? =
-Go to WP-Optimize -> Cache and enable caching. For most people, that will be enough. If you run an e-commerce, have a custom login page or any page that has dynamic content, you might want to exclude certain urls from the cache. See <a href="https://getwpo.com/documentation/">Advanced caching options</a> in our cache documentation to know more on excluding an URL from the cache.
-[vimeo https://vimeo.com/337247770]
+Go to WP-Optimize -> Cache and enable caching. For most people, that will be enough. If you run an e-commerce, have a custom login page or any page that has dynamic content, you might want to exclude certain urls from the cache. Visit <a href="https://www.teamupdraft.com/documentation/wp-optimize?utm_source=wpo-wp-dir&utm_medium=referral&utm_campaign=plugin-dir&utm_content=documentation&utm_creative_format=faqs">documentation</a> for help.
 
 = Is the caching feature compatible with e-commerce plugins? =
 Yes, caching with WP-Optimize Cache allows you to safely cache your products, with plugins like WooCommerce or Easy Digital Downloads, or any e-commerce that uses `DONOTCACHEPAGE` to exclude sensitive pages from caching (e.g. my account, cart or checkout pages).
@@ -343,9 +337,6 @@ If you notice any issues due to high server load, set a higher interval for the 
 = Can WP-Optimize Cache minify JavaScript, CSS and HTML? =
 Yes, the newly added Minify enables you to minify JavaScript and CSS. It also enables you to minify HTML.
 
-= What is "Minify"? =
-[vimeo https://vimeo.com/402556749]
-
 = Why minify my WordPress site? =
 WP-Optimize Cache's Minify feature is all about increasing the speed of your WordPress site for your users.
 One way Minify does this is by reducing the size of your HTML, CSS and JavaScript files by removing unnecessary spaces and lines from the files and shortening long names internally within the code.
@@ -377,9 +368,6 @@ The first thing to try is to enable the setting "Contain each included file in i
 If the first option didn't work, try disabling merging of JavaScript files.
 If none of the above works, disable processing of JavaScript files in the minify settings, and <a href="https://wordpress.org/support/plugin/wp-optimize">open a support thread</a> with details about your issue. We'll do our best to help you troubleshoot the issue.
 
-= How do I use the image optimisation feature? =
-[vimeo https://vimeo.com/333938451]
-
 == Screenshots ==
 
 1. Cache - plugins comparison benchmark
@@ -394,6 +382,325 @@ If none of the above works, disable processing of JavaScript files in the minify
 
 
 == Changelog ==
+
+= 4.7.1 - 06/Nov/2026 =
+
+* FEATURE: Minify - Added Burst Statistics as an analytics option next to Google Analytics, installed from WordPress.org with one click
+* FIX: Added spacing between Minify cache action buttons to match the previous layout
+* FIX: Admin bar cache menu renders unstyled for non-admin roles with cache purge permissions on the frontend
+* FIX: Corrected the typo from "Aproximate time to finish" to "Approximate time to finish"
+* FIX: Duplicate logging destination issue
+* FIX: Fixed issues with the wpo_prune_cache_logs and wpo_page_cache_schedule_preload cron events
+* FIX: Gzip detection UI fixes 
+* FIX: Minify - Fixed issue with excluding CSS files from processing
+* FIX: Premium - Fixed the non-working "View Details" link
+* FIX: Preserve LCP settings during plugin deactivation
+* FIX: Prevented PHP warnings when scheduled optimizations are no longer available
+* FIX: Remove wpo_version option from the database when deleting the plugin
+* FIX: Resolved Dashboard Overview page link navigation issues
+* SECURITY: Fixed an SQL injection vulnerability (exploitation requires a logged-in malicious admin user (requires a malicious super-admin on multisite) who did not otherwise have the ability to run SQL, e.g. cannot install or edit plugins). Thanks to Duc Manh for disclosing this defect.
+* TWEAK: Black Friday promotion notice
+* TWEAK: Correct singular and plural labels in Media and File Optimisation dashboard modules
+* TWEAK: Mobile view layout issue on Dashboard Overview page
+* TWEAK: Static browser cache enhancements
+* TWEAK: Tooltip initialization on Media Library and Edit Media pages, resolved tooltip jump and post-AJAX re-init, corrected smush popup close button layout
+
+= 4.7.0 - 16/Sep/2026 =
+
+* FEATURE: Dashboard overview showing a summary of all WP-Optimize modules (cache, images, minification, and database), including active status, savings, and quick links to manage each area
+* FEATURE: Load tables in batches when there are too many tables to load in a single request
+* FIX: Added missing optimizations for auto optimizations cron
+* FIX: Fix removal of cache settings and related cron events on plugin deactivation and reactivation
+* FIX: Fixed inconsistent UI in the Minify status tab, and removed duplicate tooltips
+* FIX: Fixed the association of the wp_e_submissions_actions_log table with its plugin
+* FIX: LCP - Preserve original cached HTML when removing the LCP observer script fails instead of returning an empty string
+* FIX: PHPStan issues WPO_WP_Kses_Compatibility class
+* FIX: Permissions issues for adminbar menu items
+* FIX: Registered image sizes not showing on multisite
+* FIX: Removed extra spacing in the Wipe settings section
+* FIX: WP_CACHE constant warning in debug.log
+* FIX: WP_Optimize_Utils::get_file_path() does not handle URLs with query parameters
+* REFACTOR: WPO_Page_Builder_Compatibility class
+* REFACTOR: WPO_Webp_Convert_Image_Task class
+* TWEAK: Added data- attributes support for older wordpress versions
+* TWEAK: Cache - Browser cache settings updated for better compatibility
+* TWEAK: Cache - Improved browser cache detection
+* TWEAK: Disabling Show avatars no longer leaves gravatars hosted locally in the background
+* TWEAK: Improved GZIP detection
+* TWEAK: Improved the Purge Page Cache and Purge Minify Cache admin bar functionality
+* TWEAK: Premium - Improved UX for Unused CSS Removal
+* TWEAK: Premium - Index Post Meta Table power tweak now correctly indexes all subsites postmeta tables in a Multisite network and tracks last-run status per site
+* TWEAK: Premium Auto LCP writes the gzip cache variant atomically via a temporary file and rename, matching how the HTML cache file is patched
+* TWEAK: Rename `as_type` to `asset_type` in the LCP beacon request for clarity
+
+= 4.6.1 - 29/Jul/2026 =
+
+* FIX: CSS exclusions added via Minify -> Advanced -> Exclude are now saved on separate lines, preventing invalid exclusion entries
+* FIX: Fixed compatibility issue with the WooCommerce multi-currency plugin
+* FIX: Incorrect WebP browser detection for Firefox users
+* FIX: Misaligned UI issue in minify admin pages
+* FIX: Mobile UI issues
+* FIX: Prevent caching pages when a WooCommerce cart has content
+* FIX: UI freezes when restoring a compressed image
+* REFACTOR: Use WP_Optimize_Utils::get_url_without_cache_purge_params() for admin bar links
+* REFACTOR: WPO_KD_Submissions_Compatibility class
+* REFACTOR: WP_Optimize_Server_Compatibility class
+* REFACTOR: WPO_Polylang_Compatibility class
+* TWEAK: Clear cached local Google Fonts statistics when the CSS font file is downloaded
+* TWEAK: Create a new class named WP_Optimize_UpdraftCentral_Commands to group UpdraftCentral specific commands, currently including methods for retrieving and updating WP-Optimize settings
+* TWEAK: Removed deprecated UpdraftCentral commands from WP_Optimize_Commands class
+* TWEAK: Removed unused phpseclib dependency from composer
+* TWEAK: Smush post meta keys are prefixed with `_` and now is multisite compatible
+
+= 4.6.0 - 06/Jul/2026 =
+
+* FEATURE: Premium - Automatically preloads the page’s Largest Contentful Paint (LCP) element to improve initial load speed and perceived performance
+* FIX: Cache - Fixed an issue related to cache setting saving
+* FIX: Fixed a UI issue in WooCommerce variation products when Automatically preload content after it is purged is enabled
+* FIX: Fixed browser caching issue where admin pages were cached
+* FIX: Mobile UI issue
+* FIX: Notice Dismissal issue
+* FIX: Usage of htmlspecialchars()
+* REFACTOR: Code from can_purge_cache() method moved to WP_Optimize_Utils::current_user_can_purge_cache()
+* REFACTOR: Fix WordPress Security check errors and warnings on admin page
+* REFACTOR: Make `is_edit_mode` a static method and avoid duplication
+* REFACTOR: Optimized WP_Optimize_Database_Information::get_table_plugin() method
+* TWEAK: Added method to check current user has the capability
+* TWEAK: Added methods to retrieve and save essential WP-Optimize toggleable settings for UpdraftCentral
+* TWEAK: Disable and hide the "Speed up WooCommerce 'Get total spent' query" Power Tweak when it's no longer relevant
+* TWEAK: Handle race conditions in font downloading and optimize cache stats storage 
+* TWEAK: Improved image grid action button visibility to accommodate WordPress 7.0 button styling changes
+* TWEAK: Matched response styles when purging via the admin bar
+* TWEAK: Premium - Handle empty orders in WooCommerce Total Spent Power Tweak feature
+* TWEAK: Premium - Improved hash logic for the Unused CSS Removal feature
+* TWEAK: Prevent unwanted cache growth caused by crawlers or preload bots
+* TWEAK: UI changes to match WordPress 7.0 
+* TWEAK: Unschedule all WP-Optimize cron jobs on deactivation in multisite
+* TWEAK: WP_Optimize_Power_Tweaks class method deactivate bug fixed related to the array_diff function
+
+= 4.5.5 - 05/Jun/2026 =
+
+* TWEAK: Update the bundled common-libs version
+
+= 4.5.4 - 25/May/2026 =
+
+* FIX: WebP image compression breaking in some cases
+* REFACTOR: Avoid instantiating PHPSQLParser on each call in WPO_DB_Table_Analysis
+* REFACTOR: Class WPO_WebP_Convert
+* REFACTOR: Make markup readable in `tables-body.php` template
+* REFACTOR: Refactored duplicated cache_admin_bar logic by centralizing it in the admin class and removing redundant implementations.
+* REFACTOR: Removed unused `WPO_Htaccess_Capabilities` class
+* REFACTOR: WPO_Activation class
+* REFACTOR: WPO_Uninstall class
+* REFACTOR: WPO_WebP_Alter_HTML class
+* REFACTOR: WPO_WebP_Self_Test class
+* REFACTOR: WPO_WebP_Test_Run class
+* REFACTOR: WPO_WebP_Utils class
+* REFACTOR: WPO_Webp_Task_Manager class
+* REFACTOR: WP_Optimize_WebP class
+* REFACTOR: WP_Optimize_WebP_Images class
+* TWEAK: Added an additional check to prevent SplFileInfo::getSize() RuntimeException in WP_Optimize_Utils::get_folder_stats()
+* TWEAK: All in One SEO plugin compatibility issue
+* TWEAK: Cache - Inconsistent REST cache filenames due to query parameter order 
+* TWEAK: Cache - Set the purge old cache cron schedule based on the Cache lifespan setting
+* TWEAK: Ensure parsed result is an array in WPO_DB_Table_Analysis::get_query_table()
+* TWEAK: Exclude GIF from being converted to WebP with `wpo_webp_convert_compressed_images` cron job
+* TWEAK: Optimized `wpo_username_from_cookies()` to avoid repeated database queries per request
+* TWEAK: Precheck for existing WebP format of file before running WebP conversion
+* TWEAK: Remove redundant code that is not reachable.
+* TWEAK: Resolved edge cases in CapoJS
+
+= 4.5.3 - 29/Apr/2026 =
+* SECURITY: Prevented path traversal security risk. Thanks to Wordfence for the responsible disclosure
+
+= 4.5.2 - 20/Apr/2026 =
+
+* FIX: Bug preg_match() fails on wildcard * patterns in browser agents exclusion list
+* FIX: Cache - purge the cache when a plugin is auto-updated
+* FIX: Ensure page caching is fully disabled by updating internal cache configuration to prevent constant-related errors in logs
+* FIX: Premium - Unused images - Fixed an issue where multiple unused images were displayed for an edited image on setups where images are not stored in /yyyy/mm folders
+* FIX: Minify - The cron job to purge old cache files is not created
+* REFACTOR: Instead of nested output buffering, code make use of single buffer using Page Optimizer class
+* REFACTOR: Refactor Updraft_Smush_Manager::update_smush_options() method
+* REFACTOR: Using ABSPATH to prevent direct access instead of plugin constants to comply with PCP
+* TWEAK: Added a safety check to remove scheduled table optimization cron jobs when the server does not allow table optimization
+* TWEAK: Enhanced database table detection by marking the KD Submissions database table as used by Elementor Pro
+* TWEAK: Fixed a UI issue with WebP conversion in the Media Library
+* TWEAK: Handle WP_Error in WPO_Page_Cache::enable() callers
+* TWEAK: Initialize Heartbeat only on admin pages
+* TWEAK: Premium - Preload only selected URLs in the "Cache Specific URLs Only" setting
+* TWEAK: Premium - Smush - Improved PHP 8.5 compatibility by replacing deprecated $http_response_header usage
+* TWEAK: Updated user agent for the cache preloader
+
+= 4.5.1 - 23/Mar/2026 =
+
+* FIX: Fixed compatibility issue with WP Remote 
+* FIX: Notice: Function _load_textdomain_just_in_time was called incorrectly 
+* FIX: Resolved weekly cron not running on WordPress < 5.4 by switching to the wpo_weekly schedule
+* FIX: Database table error when upgrading from free to premium version
+* REFACTOR: Improved WebP conversion flow by separating capability checks from configuration changes
+* REFACTOR: Improved auto-optimization handling by correcting static method usage
+* REFACTOR: Introduced `WP_Optimize_Server_Compatibility` class to centralize all server environment checks
+* REFACTOR: Removed separate `get_schedule_types()` method in premium version
+* SECURITY: Enforced capability checks and allowed-command validation for Smush actions triggered via Heartbeat API. Thanks to WordFence for the responsible disclosure
+* TWEAK: Display the `Enable the caching menu in the admin bar` option only when Cache or Minify is enabled
+* TWEAK: Improved detection of LearnDash plugin tables
+* TWEAK: Improved onboarding wizard RTL support and eliminated dependency on the PHP Reflection class
+* TWEAK: Improved robustness of `uploads/wpo` directory removal during plugin uninstallation
+* TWEAK: Minify - Don't remove the version query argument when the source is not processed by Minify
+* TWEAK: Premium - Unused Images - Enhanced detection of edited WordPress images
+* TWEAK: Prevent deprecation notices in PHP 8.5
+* TWEAK: Add a notice when `.htaccess` file is not available or renamed in Apache servers
+
+= 4.5.0 - 11/Feb/2026 =
+
+* FEATURE: Premium - Cache – Added ability to cache only selected URLs
+* FEATURE: Premium - Minify - Host Google Fonts locally
+* FEATURE: Premium - Option to enhance page performance by applying Capo.js rules
+* FIX: Cache - fixed sitemap caching issue 
+* FIX: Improved compatibility with WordPress versions earlier than 6.1
+* FIX: Reset WebP conversion failure no longer appears in the popup
+* FIX: Resolved issues with detecting WebP conversion availability
+* FIX: Smush – Fixed missing tooltip in the 'Compress' pop-up in Media Library
+* FIX: Stop initialization of page optimizer for non-HTML requests
+* FIX: Remove marcusschwarz/lessc lib from autoload
+* TWEAK: Added support for bypassing WPO features via a URL query parameter defined by the WPO_DISABLE_MODE_URL_PARAM constant
+* TWEAK: Allow some database records cleanup for Kinsta users
+* TWEAK: Clear cache of archived pages when a related post is updated
+* TWEAK: Disabled CSS/JS merging by default.
+* TWEAK: Enhanced 404 detector compatibility with plain permalinks
+* TWEAK: WP_Optimize_Options::auto_option_settings() is not called in Premium version
+* TWEAK: Improved timestamp handling to prevent fatal errors on WordPress 4.9
+* TWEAK: Improved Minify settings UI so JavaScript options correctly show/hide when JS minification is enabled/disabled
+
+= 4.4.1 - 08/Jan/2026 =
+
+* FIX: Onboarding wizard RTL issue
+* FIX: Prevented plugin table JSON data in the uploads directory from being updated on every WP-Optimize admin page load
+
+= 4.4.0 - 12/Dec/2025 =
+
+* FEATURE: Added Onboarding Wizard
+* FIX: Ensured old cache purging cron job is scheduled successfully
+* FIX: Fixed a potential fatal error in the WPO_Page_Optimizer class
+* TWEAK: Fixed the ability to disable caching menu in admin bar
+* TWEAK: Updated file permissions for wpo-plugins-tables-list.json
+
+= 4.3.1 - 14/Nov/2025 =
+
+* FIX: Prevent PHP fatal error occurring when cache is enabled and the "Aelia Currency Switcher for WooCommerce" plugin is active
+* FIX: Cache – Fixed compatibility issue
+* FIX: Database - Table Usage - Fixed the issue with incorrect table name detection in certain cases
+* FIX: Fixed UI Issue - Content cut off in "Review Actions" modal under WP-Optimize > Database 
+* FIX: Fixed _load_textdomain_just_in_time trigger too early
+* FIX: Premium - Unused images - Fixed an issue with clearing the cache of unused images
+* FIX: Smush - Compressing an image larger than the reSmush.it service limit freezes the popup in the Media Library
+* FIX: Smush - Fixed issue with multiple images compression action
+* FIX: Undefined property: stdClass::$plugin_status bug fixed
+* REFACTOR: Database - Table Usage - enhanced variable names
+* REFACTOR: Using strict comparison throughout the codebase
+* TWEAK: Improve detection of cloudflare handling browser cache
+* TWEAK: Added validation for AJAX commands in the Premium version
+* TWEAK: Convert already compressed images to webp format when possible
+* TWEAK: Fix the compatibility issue with ALTCHA when using the ASE Pro Plugin
+* TWEAK: Improve browser caching by adding max-age option
+* TWEAK: Premium - Cache - Do not process the cache when the user cannot be identified
+* TWEAK: Premium - Database - Tables usage report shows data only for active plugins
+* TWEAK: Premium - Unused Images - Enhanced detection for Revolution Slider
+* TWEAK: Premium - Unused Images - Improved detection of unused images in Oxygen Builder
+* TWEAK: Premium - Unused Images - Recognize Oxygen 6 images
+* TWEAK: Premium - Prevent PHP warnings from Table Usage feature
+* TWEAK: Remove unused jQuery 1.12.4 dependency
+* TWEAK: Run database table optimization last
+* TWEAK: Updated links
+* TWEAK: Various tweaks and improvements to code
+
+= 4.3.0 - 22/Sep/2025 =
+
+* FEATURE: Premium - Cache - Cache REST API requests
+* FEATURE: Premium - Further reduce CSS files sizes by removing unused CSS rules
+* FIX: Added backward compatibility for timezone and datetime functions and improved status report support for older WordPress versions like 4.9.
+* FIX: PHP Warning file_exists(): open_basedir restriction in effect
+* FIX: Prevented buffer initialization during wp-cron when HTML DOM is unavailable.
+* REFACTOR: Database - Table Usage - Refactored execute_query_analysis() function
+* TWEAK: Added new UpdraftCentral endpoints
+* TWEAK: Enhanced multisite support: added performance widget to Network Dashboard and fixed sub-site widgets to show only site-specific 404 request counts.
+* TWEAK: Fix external loading of Gtag analytics script
+* TWEAK: Moved the tooltip tag outside the <label> tag
+* TWEAK: Performance - 404 Detector (Not Found Requests) added a button to clear all logs.
+* TWEAK: Publishing a post or custom post type (CPT) no longer clears the cache of all posts of the same type.
+* TWEAK: Removed return statements from constructors and added checks at the point of class instantiation.
+* TWEAK: Smush - Enhanced compatibility and performance with EWWW Image Optimizer installed
+* TWEAK: Premium - Added cache support for Nelio A/B Testing plugin
+* TWEAK: Added a hook to trigger custom code when a page is not cached
+
+= 4.2.4 - 30/Jul/2025 =
+
+* FIX: Potential PHP fatal error when no site is selected during database optimization in multisite
+* FIX: Issue where the database optimization spinner remained indefinitely active
+* FIX: PHP 8.4 compatibility warnings
+* FIX: Minify default exclusions fatal error
+* FIX: Premium - Potential PHP fatal error - type hinting error in the database table usage feature
+* FIX: Premium - Page cache and lazy load meta boxes no longer display on post edit screen when their respective options are disabled
+* FIX: Only purge relevant files when a published post is saved; also purge the author archive cache upon post save
+* FIX: Premium - Fixed compatibility of Table usage with WordPress versions earlier than 5.3
+* REFACTOR: Premium - Database - Table Usage - added missed translation functions
+* TWEAK: Purged content will preload only when cache is enabled, and the user-agent has been updated to a modern browser and OS version
+* TWEAK: Update seasonal advert banner logos, texts and links
+* TWEAK: Update plugin readme text and links
+* TWEAK: Premium - Cache - Add UI element to ignore query variables
+* TWEAK: Premium - Database - Table Usage - replaced loading state with native modal
+* TWEAK: Removed seasonal discount ads except Black Friday
+
+= 4.2.3 - 15/Jul/2025 =
+
+* FIX: Cache - Resolved PHP warning caused by excessively long cache file names
+* FIX: Corrected typo from `meta data` to `metadata`
+* FIX: Cron reschedule event error for hook `wpo_prune_404_log` when `is_minimum_requirement_met` is `false`
+* FIX: Premium - Fixed a rare PHP warning that could occur when saving a post
+* FIX: Unused image - incorrect image filtering in multisite
+* FIX: WP Remote sync conflict caused in v4.2.1 and v4.2.2 By replacing wp_salt with core PHP functions
+* FIX: YouTube lazy-load – Thumbnail image now falls back to JPG if browser doesn't support WebP
+* FIX: WebP images were not being served in Firefox on certain environments
+* TWEAK: 404 detector logs URLs on mobile screens goes out of viewport fixed.
+* TWEAK: CSS Improvements, better font size handling, remove duplication, and SASS instead of import
+* TWEAK: Delay YouTube preview image cache purging
+* TWEAK: Display notice when server does not allow database optimizations
+* TWEAK: Enhanced database optimization compatibility with jQuery 4
+* TWEAK: Fixed incorrect transients count in database optimizations UI
+* TWEAK: Improved sanitization of incoming data in `Updraft_Smush_Manager_Commands`
+* TWEAK: Minify - Improved compatibility with Divi theme's dynamically generated assets
+* TWEAK: Multisite corrected site count in database optimizations UI.
+* TWEAK: Preserve EXIF data is set to false by default in all places at codebase level.
+* TWEAK: Update URLs of links and images to point to https://teamupdraft.com
+
+= 4.2.2 - 02/June/2025 =
+
+* FIX: Cache - Resolved unwanted output in WP-CLI and fatal error related to WooCommerce's country-specific files, introduced in v4.2.0
+* TWEAK: Premium - Cache - Compatibility with WordPress 6.8
+
+= 4.2.1 - 05/May/2025 =
+
+* FIX: Cache - Compatibility issue with other plugins due to late start of output buffering
+* TWEAK: Improved array handling in `get_active_plugins()`, potentially avoiding edge-case fatal error
+
+= 4.2.0 - 01/May/2025 =
+
+* SECURITY: On multisite installs (only), a logged-in site administrator could use an unsanitised parameter to inject unwanted content into SQL queries. Thanks to Marc Montpas for the responsible disclosure.
+* FEATURE: Premium - Replace YouTube Iframes with preview images to improve page speed
+* FIX: Fix conflict with the WPML plugin
+* FIX: Smush - Fixed PHP warning on the Media Library page
+* FIX: Smush - Fixed issue where the Smush popup would freeze
+* FIX: WebP images not served after WP-Optimize reactivation
+* REFACTOR: Smush option removed from media upload modal
+* TWEAK:  Update advert banner logos, texts and links
+* TWEAK: Add missing separator between compression items in media library
+* TWEAK: Avoid PHP warning thrown by Page Speed Ninja plugin
+* TWEAK: Cache - Start caching after plugins loaded 
+* TWEAK: Fix PHP deprecation warning in PHPSQLParser for PHP 8.4
+* TWEAK: Fix deprecation warning in Updraft_Logger class for PHP 8.4
+* TWEAK: Fixes absence of checkbox to remove all transients
+* TWEAK: Premium - Support and feedback links in Help tab now point to getwpo.com
 
 = 4.1.1 - 05/Mar/2025 =
 
@@ -513,309 +820,7 @@ If none of the above works, disable processing of JavaScript files in the minify
 * TWEAK: Premium - Compatibility with Curcy WooCommerce multi currency plugin
 * TWEAK: Premium - Unused Images - Added an option to delete original images when scaled versions exist
 
-= 3.3.2 - 16/Apr/2024 =
-
-* FIX: Ensure the admin bar is not cached when caching is enabled for both logged-in and guest users
-* REFACTOR: Remove unused code
-* TWEAK: Cache - Prevent sitemaps being cached
-* TWEAK: Display a notice when static browser cache is enabled but not working
-* TWEAK: Premium - Added "Lost your password?" link on plugin's page
-* TWEAK: Premium - Unused images - Detect Elementor's 'Video' widget's image
-* TWEAK: Recognise Rank Math plugin tables as used in database optimization
-* TWEAK: Reduce .htaccess file write operations when WebP is enabled
-* TWEAK: Seasonal notice content update for 2024 
-* TWEAK: Unused Images - Unused tab displays multiple images for compressed images with WebP Conversion
-* TWEAK: Prevent multiple AJAX requests being generated by repeated clicks on the "Purge Cache" button
-* TWEAK: Call the `litespeed_finish_request()` function when attempting to close browser connection on LiteSpeed servers
-
-= 3.3.1 - 06/Mar/2024 =
-
-* FIX: Cache - Compatibility issue with Jetpack's infinity scroll feature
-* FIX: Cache - Don't cache activity stream (ActivityPub plugin compatibility)
-* FIX: Cache - Page not cached comment is added to `robots.txt`
-* TWEAK: Fix PHP warnings when server variables are not available
-* TWEAK: Fix Unexpected response alert and PHP warning when cache preloading is triggered manually
-* TWEAK: Migrate from setInterval to WP heartbeat API to refresh information about backend tasks
-* TWEAK: Optimization of the WebP Implementation
-* TWEAK: Update dashboard notice to include all of our plugins
-* TWEAK: Update the footer review prompt
-
-= 3.3.0 - 31/Jan/2024 =
-
-* FEATURE: Premium - Ability to preload and purge caches from individual post/page
-* FIX: Premium - Unused Images - Recognise Elementor's Container, and Section widget background images
-* FIX: Avoid having repeated minified scripts in the same bundle, it breaks the code in some specific cases
-* FIX: Cache - TranslatePress compatibility - Post updates purges cache for all related translated languages
-* FIX: Only try to parse canonical URLs if there is a path or querystring, needed for WPML with multi-domain compatibility
-* TWEAK: Add cron de-scheduling of all wpo_* events during plugin uninstall
-* TWEAK: Cache - Always add source code comment about page not being cached, but only add details when WP_DEBUG is ON
-* TWEAK: Cache - Fix issue with excluding encoded (non-latin) URLs
-* TWEAK: Do not attempt to close browser connection when the context is not an AJAX action
-* TWEAK: Minify - Logging more information about why minify static assets cache gets invalidated and regenerated
-* TWEAK: Revert to the original `matthiasmullie/minify` repository after confirming resolution of previous issues
-* TWEAK: Setup Cron job to clear failed smush tasks from DB
-* TWEAK: Using clear text user agent strings instead of regular expressions to identify web browsers for improved clarity
-* TWEAK: Updater library in the Premium version updated to the current release series
-
-= 3.2.22 - 23/Nov/2023 =
-
-* TWEAK: Cache - Show a notice in the admin if the config file is missing and caching is enabled
-* TWEAK: Added support for new emoji styles related hooks introduced in WordPress 6.4
-* TWEAK: Database - Fix "Optimize database tables" stuck loading state
-* TWEAK: Premium - Cache - Style improvement for the select2 box from advanced cache settings
-* TWEAK: Premium - Images - Fix issues with avif images in the unused images feature
-* REFACTOR: Wrapping most of the external links in the WPO settings pages with the appropriate function
-* REFACTOR: Remove unused code
-
-= 3.2.21 - 18/Oct/2023 =
-* FIX: Prevent PHP fatal error when updating from older versions of WP-Optimize
-
-= 3.2.20 - 16/Oct/2023 =
-
-* FIX: WebP - Performance issue because of possible infinite loop
-* FIX: Cache purging occurred prior to the cache lifespan expiration
-* FIX: Premium - Smush - Do not consider images in trashed posts as unused
-* TWEAK - Remove extra slash from plugin asset urls and paths
-* TWEAK: Image - Add a tooltip next to the restore button on the edit media screen
-* TWEAK: Premium - Prevent PHP deprecated warning when generating variations from attributes for new WooCommerce variable products
-* TWEAK: Premium - Purge cache when the `Variation Swatches for WooCommerce` plugin settings get updated
-* TWEAK: Premium - Settings - Style improvement for the `Purge cache permissions` select2 box
-* TWEAK: Recognise LearnDash plugin tables in database optimization
-* TWEAK: Remove empty `uploads/.htaccess` file and remaining cron events
-* TWEAK: Smush - Disable server info in smush logs by default
-* TWEAK: Smush - Resolve double log entries when compressing a single image from the media library metabox
-* TWEAK: Prevent unwanted PHP notice upon update
-
-= 3.2.19 - 15/Sep/2023 =
-
-* FIX: Cache - Relevant caches are now purged upon updating homepage display settings and posts per page settings
-* FIX: Minify - Multiline content inside textareas break after exporting and importing settings
-* FIX: Smush - Images are not compressed with default (image quality = 100) settings
-* FIX: Premium - Cache - Caching stops working when WordPress salt keys contain backslash (\) character
-* FIX: Premium - User per role cache not working when tables do not have `wp` prefix
-* FIX: Premium - When lazy loading is enabled, the picture tag in initial viewport is not visible
-* TWEAK: Fixed date format and timezone in the cache last modification comment according to the site configuration
-* TWEAK: Fixed spelling errors in the repository 
-* TWEAK: Minify - The process of purging cache for 3rd party caching solutions now works properly when multiple other solutions are present
-* TWEAK: Premium - Lazy load - Added Jetpack, Optimole, Rocket Lazy Load, and Smush (WPMU Dev) plugins to the incompatibility notice
-* TWEAK: Prevent PHP warning upon installing themes from the WordPress repository
-* TWEAK: Update the composer package yahnis-elsts/plugin-update-checker for PHP 8.2 compatibility
-
-= 3.2.18 - 11/Aug/2023 =
-
-* FIX: A bug in the v3.2.17 release that caused certain database optimization buttons to be disabled has been fixed
-* TWEAK: Reset WebP serving method upon updating to version 3.2.18
-
-= 3.2.17 - 08/Aug/2023 =
-
-* FIX: Automatically compress newly-added images feature now works on multisite in case of attachment ID is the same in both sites
-* FIX: Minify - No separate try-catch blocks for same handle
-* FIX: Premium - Unused Images - Recognise Elementor Carousel, Slides, Flip Box, and Site logo widget images
-* FIX: Premium - Prevent memory exhausted PHP fatal error when using unused images feature with Elementor
-* TWEAK: External links will open in new tab/window
-* TWEAK: Remove `htaccess-capability-tester` dependency
-* TWEAK: Remove residue folders in `uploads/wpo`
-
-= 3.2.16 - 06/Jul/2023 =
-
-* FIX: HTML minify should not remove `title` tag added by AIOSEO
-* FIX: Premium - Fetching unused images data is incorrect when previous task queue is not properly unlocked
-* FIX: Premium - Unused Images - Recognise Elementor background images
-* TWEAK: Premium - Prevent conflicts between the minify feature and the `YITH Point of Sale for WooCommerce` plugin
-* TWEAK: Premium - Compatibility issue with Smart Slider 3
-* TWEAK: Suppress PHP warnings caused by WebP converter
-* TWEAK: Database optimization - Prevent duplicate AJAX requests, minor code improvements
-* TWEAK: Smush - Add a cron job to run pending image compressions, ensuring completion of the process even if bulk image compression encounters interruptions or failures
-* TWEAK: Clean up files on uninstall
-* TWEAK: Added compatibility for `Custom Permalinks` plugin
-* TWEAK: If minifying is enabled, then check that the purge cron event exists (not only upon plugin activation)
-* REFACTOR: Premium - Unused Images - Separate classes for Beaver Builder, Estatik, and Yoast SEO plugins
-* FIX: Premium - WP CLI commands permission issues solved
-
-= 3.2.15 - 09/May/2023 =
-
-* FEATURE: Premium - Cache - Added compatibility with the "WooCommerce Multilingual & Multicurrency" plugin's multi-currency feature
-* FIX: Premium - Above the folder elements should not be loaded lazily
-* FIX: Prevents minify cache invalidation when asset version is changed but content is same
-* FIX: Prevent PHP 8 uncaught exception `TypeError` when using CloudFlare
-* FIX: Add logging destination UI
-* FIX: Premium - Cache - Prevents a PHP fatal error that occurs when user cache is enabled on sites running on MariaDB with a version prefix of '5.5.5-' and PHP versions prior to 8.0
-* FIX: Serving WebP images only to supported browsers wasn't working properly when page caching is enabled
-* FIX: Minify - `inherit` Google fonts method is not working
-* TWEAK: Prevent PHP deprecation notice when purging minify cache
-* TWEAK: Cache - Prevent PHP warning when deleting cache
-* TWEAK: Suppress PHP notice when cannot write to .htaccess file
-* TWEAK: Add user capability check for smush task manager ajax handling method
-* TWEAK: Minify - Do not send cache control and last modified headers if already present
-* TWEAK: Smush - clean up log entries
-* TWEAK: Correctly handle XX and T1 country codes in Cloudflare's IP country header
-* REFACTOR: Separate classes for activation, deactivation and uninstall actions
-
-= 3.2.14 - 30/Mar/2023 =
-
-* FIX: Compatibility with WordPress 6.2 when using PHP 8.x
-* FIX: Divi builder's edit mode when WebP serving is using the "alter HTML" method
-* FIX: Premium - Unused images feature - improve compatibility with Beaver Builder and its addons
-* FIX: Cache - Page caching wasn't working on the IIS webserver
-* TWEAK: Update seasonal notices
-* TWEAK: Prevent deprecation notices in PHP 8.2+
-
-= 3.2.13 - 13/Mar/2023 =
-
-* FEATURE: WebP - Ability to convert to webp format from media library
-* FIX: Prevent PHP warning when minify-log files are missing or corrupted, also added appropriate error message
-* FIX: Delete webp files and uncompressed file when media is deleted
-* FIX: Polylang compatibility - now upon updating any post, caches for all translated languages are cleared
-* FIX: Prevent adding unsupported media types to the smush task list
-* FIX: WebP - Unsupported formats throws a fatal error
-* FIX: Compress image UI for webp images
-* FIX: Premium - WebP Images are marked as unused images
-* FIX: Resolved an issue where Beaver Builder's edit mode was not functioning properly when WebP conversion was enabled
-* FIX: Prevent creating multiple cache directories for URLs that contain non-English characters
-* TWEAK: Preload allowed time difference is set to be the same as max execution time
-* TWEAK: Premium - Unused images feature - Add compatibility with Yoast SEO social images
-* TWEAK: Prevent jQuery deprecation notices
-* SECURITY: Fixed a non-persistent XSS vulnerability that could occur on certain servers when the WebP conversion option was enabled. This vulnerability could allow an attacker to execute arbitrary JavaScript code in the victim's browser by tricking them into clicking on a specially crafted link. Thanks to Paolo Elia for reporting this.
-
-= 3.2.12 - 06/Feb/2023 =
-
-* SECURITY: Today's 3.2.11 release (free version only - there was no 3.2.11 Premium release) checked nonces incorrectly, opening up the possibility of an attacker tricking an admin into clicking links crafted to perform unauthorised actions on the WP Optimize configuration on his site.
-
-= 3.2.11 - 06/Feb/2023 =
-
-* FIX: Empty query string updates cache
-* FIX: Cache - Purge cache after string translation update in WPML
-* FIX: Cache - Preload stuck and fails to complete
-* FIX: Prevent PHP warning when `.htaccess` files don't have write permission
-* FIX: Premium – Fixed compatibility issue with WP Hide plugin
-* FIX: Minify - Less than 20KB stylesheets loading order
-* TWEAK: Add cron event only if clear backup images is enabled
-* TWEAK: Cache - Use WordPress GMT offset for cache comment
-* TWEAK: Only allow image types that can be compressed
-* TWEAK: Cached page is not served for sites that have own directory for WordPress files
-
-= 3.2.10 - 28/Nov/2022 =
-
-* FIX: Prevent php warning and increase SendInBlue `mailin` plugin compatibility
-* FIX: Avoid screen juggling while selecting optimizations from dropdown in scheduled clean up
-* FIX: Prevent cache purge upon deactivation using filter
-* FIX: Cache purge ability of all registered user
-* FIX: Recognise WooCommerce product category images as used images
-* FIX: Multisite support in `cached-file-log.php` template
-* TWEAK: Improve Optimization Schedule UI
-* TWEAK: Consolidated error notices by the use of a global WPO notice object.
-* TWEAK: Remove `Reset WebP serving method` button when there are no webp conversion tools
-* TWEAK: Remove query strings from scripts
-* TWEAK: Add `Restrict Content Pro` plugin slug to `plugin.json`
-* TWEAK: Add option to remove orphaned `user meta` data upon run optimization
-* TWEAK: Add `no-cache` headers when minify is enabled and page caching is not
-* TWEAK: Ability to remove `.htaccess` rules when gzip compression is not available
-* TWEAK: WebP: Avoid PHP warnings when using hot linked images (Alter HTML method)
-* TWEAK: WebP conversion is unavailable when php shell functions do not exist
-* TWEAK: Improved UI settings for asynchronous loading and page speed testing exclusion tools
-* TWEAK: Add a constant to enable/disable webp feature
-* TWEAK: Set a global context for $wp_file_descriptions context so that it gets assigned to correctly, preventing a subtle visual change in the theme editor
-* TWEAK: Prevent php warning from `webp-convert` library
-* TWEAK: Update currently-active installs number in thank you for installing notice.
-* TWEAK: Replaced deprecated use of jQuery.change()
-
-= 3.2.9 - 06/Sep/2022 =
-
-* FEATURE: Import and export settings
-* FIX: Avoid infinite loop while using unused images export csv
-* FIX: Scheduled cache preloading issue
-* FIX: WebP testing making unnecessary background HTTP checks
-* FIX: Google fonts compatibility with The7 theme
-* FIX: Prevent console error for undefined `wp_optimize` for smush scripts
-* TWEAK: Avoid PHP warnings on cache cleanup
-* FIX: Ability to disable webp serving while caching is on
-* TWEAK: Reset webp conversion method flags daily using cron job
-* TWEAK: Remove orphaned `wpo_weekly_cron_tasks` cron job upon uninstallation
-
-= 3.2.8 - 23/Aug/2022 =
-
-* FIX: Build system error led to a missing file in 3.2.7 which could cause an error when using related functions
-* FIX: Fix incorrect function name in admin class
-
-= 3.2.7 - 15/Aug/2022 =
-
-* FEATURE: A CLI command for generating lists of unused images as a CSV file (Premium)
-* FIX: The unused images CSV downloads have a few redundant images listed
-* FIX: ACF block field images are listed as unused images
-* FIX: Correctly recognize `inherit` in google fonts async loading
-* FIX: Cache - Do not purge when `wp_update_nav_menu` is removed from `wpo_purge_cache_hooks` array
-* TWEAK: Prevent PHP warnings when using `json_decode` result
-* TWEAK: Create cache config file if not present because of site migration
-* TWEAK: Update notice class
-* TWEAK: Recognize WooCommerce scheduled sales and cache accordingly
-* TWEAK: Prevent duplicate `wp-optimize` entry in tables optimization list
-* TWEAK: Test htaccess capability only when needed by webp feature
-* TWEAK: Increase compatibility with Aelia plugins
-
-= 3.2.6 - 15/Jun/2022 =
-
-* FIX: Incorrect static method calling causes parse Error in PHP 5.6.36
-* FIX: WebP - Trailing slash file creation issue in PHP 8 
-* FIX: PHP warning in cache rules file
-* FIX: Asynchronous google fonts loaded twice
-* TWEAK: Conditional Tags anchor tag fix
-
-= 3.2.5 - 03/Jun/2022 =
-
-* FIX: Fix a fatal error that could occur in 3.2.4 if settings had not been saved
-
-= 3.2.4 - 24/May/2022 =
-
-* FEATURE: Create a cron job to delete expired cache files
-* FEATURE: WebP image format can be used to serve images
-* FIX: Incorrect record count after importing
-* FIX: Image smushing issues
-* FIX: Problem with Redirect – Trailing Slash on URLs
-* FIX: Unused images issue with ACF `repeater` and nested fields
-* TWEAK: Added functionality for exclude caching based on conditional tags
-* TWEAK: Update last optimized time for scheduled optimizations
-* TWEAK: Cache - Prevent already header sent warnings while importing posts
-* TWEAK: Improved UI for `actionscheduler_` tables
-* TWEAK: Add filter to allow/disallow `gz` file generation
-* TWEAK: Show error message to user when WP_CACHE constant can't be removed from wp-config.php due to file permission issue.
-
-= 3.2.3 - 09/Mar/2022 =
-
-* FEATURE: Minify: Pre-generate assets
-* FIX: Cache - 'Purge cache permissions' setting does not allow additional roles to access the purge cache tool
-* TWEAK: Make smush details button work in media modal window
-* TWEAK: Do not show overhead in red when the amount is small
-* TWEAK: Avoid PHP Notices caused by "upgrader_process_complete" action
-* TWEAK: Force monolog 2.3.* in order to avoid PHP 7.2+ dependency
-
-= 3.2.2 - 24/Jan/2022 =
-
-* FEATURE: Cache - Allow debugging of which cache file is chosen
-* FEATURE: Premium - Cache - Serve cached content for logged in users, per role
-* FIX: Premium - Unused Images - Fixed trashed images listing
-* FIX: Image selection issue in compressed and unused image is fixed.
-* FIX: ACF plugin compatibility issue with select2 JS library
-* FIX: Premium - Unused Images - Multibyte characters in filename are not recognised correctly
-* FIX: Table optimization displays wrong information about WP All Import plugin tables
-* FIX: Potential PHP fatal error - Call to undefined function _wp_get_current_user()
-* FIX: Minify - correctly minify multiple `calc` function in single property value
-* FIX: SQL error when keeping post revisions and optimizing
-* FIX: Cache - Prevent caching WordPress critical error page
-* FIX: Minify - Google fonts merging issue when the same font is enqueued in both API V1 and V2
-* FIX: Minify - Make `inherit` and `inline` settings work with Google fonts
-* FIX: Database error upon plugin activation
-* TWEAK: Minify - Show a notice if other minification plugins are installed and active
-* TWEAK: Remove unused bundled JavaScript from minify library to avoid irrelevant scan results
-* TWEAK: Image compression - Image compression stats include gains on image sizes
-* TWEAK: Make sure that messages from WP_Error objects in gzip compression are displayed to users.
-* TWEAK: Prevent PHP notice from WooCommerce deprecation
-* TWEAK: Create `task` tables upon activation, if needed.
-* TWEAK: Show error instead of success when table doesn't exist
-* TWEAK: Update seasonal notices
-* TWEAK: Prevent PHP fatal error in media list view, when images are makred as compressed
-* TWEAK: Image edit window - Link does not go to image settings and more/less link not working
-
 [See changelog for all versions](https://plugins.svn.wordpress.org/wp-optimize/trunk/changelog.txt).
 
 == Upgrade Notice ==
-* 4.1.1: A fix for page builders with Delay JS option - a recommended update for all
+* 4.7.1: A lot of tweaks and fixes - a recommended update for all
