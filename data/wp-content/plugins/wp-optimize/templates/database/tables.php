@@ -1,4 +1,4 @@
-<?php if (!defined('WPO_VERSION')) die('No direct access allowed'); ?>
+<?php if (!defined('ABSPATH')) die('No direct access allowed'); ?>
 <div class="wpo_shade hidden">
 	<div class="wpo_shade_inner">
 			<span class="dashicons dashicons-update-alt wpo-rotate"></span>
@@ -48,13 +48,13 @@ if (!$table_prefix) {
 	</thead>
 	<?php
 	if ($load_data) {
-		WP_Optimize()->include_template('database/tables-body.php', false, array('optimize_db' => $optimize_db));
+		WP_Optimize()->include_template('database/tables-body.php', false, $table_list_data);
 	} else {
 	?>
 		<tbody>
 			<tr>
 				<td></td>
-				<td class="loading" align="center" colspan="6"><img class="wpo-ajax-template-loader" width="16" height="16" src="<?php echo esc_url(admin_url('images/spinner-2x.gif')); // phpcs:ignore PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage -- N/A ?>"> <?php esc_html_e('Loading tables list...', 'wp-optimize'); ?></td>
+				<td class="loading" colspan="6"><img class="wpo-ajax-template-loader" width="16" height="16" src="<?php echo esc_url(admin_url('images/spinner-2x.gif')); // phpcs:ignore PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage -- N/A ?>" alt="..."> <?php esc_html_e('Loading tables list...', 'wp-optimize'); ?></td>
 				<td></td>
 			</tr>
 		</tbody>

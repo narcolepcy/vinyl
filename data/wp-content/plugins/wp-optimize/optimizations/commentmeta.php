@@ -1,10 +1,12 @@
 <?php
 
-if (!defined('WPO_VERSION')) die('No direct access allowed');
+if (!defined('ABSPATH')) die('No direct access allowed');
 
 class WP_Optimization_commentmeta extends WP_Optimization {
 
 	public $ui_sort_order = 9000;
+
+	public $available_for_auto = true;
 
 	public $available_for_saving = true;
 
@@ -26,7 +28,7 @@ class WP_Optimization_commentmeta extends WP_Optimization {
 	public function preview($params) {
 
 		// get clicked comment type link.
-		$type = isset($params['type']) && 'akismet' == $params['type'] ? 'akismet' : 'trash';
+		$type = isset($params['type']) && 'akismet' === $params['type'] ? 'akismet' : 'trash';
 
 		// get data requested for preview.
 		// Suppress WordPress.DB.PreparedSQL.NotPrepared errors, these are safe and prepared. `$this->wpdb` is $wpdb`
@@ -34,11 +36,11 @@ class WP_Optimization_commentmeta extends WP_Optimization {
 		$sql = $this->wpdb->prepare(
 			"SELECT * FROM `" . $this->wpdb->commentmeta . "`".
 			" WHERE ".
-			('trash' == $type ? "comment_id NOT IN (SELECT comment_id FROM `" . $this->wpdb->comments . "`)" : "").
-			('akismet' == $type ? "meta_key LIKE" : "").
+			('trash' === $type ? "comment_id NOT IN (SELECT comment_id FROM `" . $this->wpdb->comments . "`)" : "").
+			('akismet' === $type ? "meta_key LIKE" : "").
 			" %s ORDER BY `comment_ID` LIMIT %d, %d;",
 			array(
-				('akismet' == $type ? '%akismet%' : ''),
+				('akismet' === $type ? '%akismet%' : ''),
 				$params['offset'],
 				$params['limit'],
 			)
@@ -51,7 +53,7 @@ class WP_Optimization_commentmeta extends WP_Optimization {
 		if (!empty($posts)) {
 			foreach ($posts as $key => $post) {
 				$posts[$key]['post_title'] = array(
-					'text' => '' == $post['post_title'] ? '('.__('no title', 'wp-optimize').')' : $post['post_title'],
+					'text' => '' === $post['post_title'] ? '('.__('no title', 'wp-optimize').')' : $post['post_title'],
 					'url' => get_edit_post_link($post['ID']),
 				);
 			}
@@ -63,11 +65,11 @@ class WP_Optimization_commentmeta extends WP_Optimization {
 		$sql = $this->wpdb->prepare(
 			"SELECT COUNT(*) FROM `" . $this->wpdb->comments . "`".
 				"WHERE ".
-				('trash' == $type ? "comment_id NOT IN (SELECT comment_id FROM `" . $this->wpdb->comments . "`)" : "").
-				('akismet' == $type ? "meta_key LIKE " : "").
+				('trash' === $type ? "comment_id NOT IN (SELECT comment_id FROM `" . $this->wpdb->comments . "`)" : "").
+				('akismet' === $type ? "meta_key LIKE " : "").
 				" %s;",
 			array(
-				('akismet' == $type ? '%akismet%' : ''),
+				('akismet' === $type ? '%akismet%' : ''),
 			)
 		);
 
@@ -79,14 +81,14 @@ class WP_Optimization_commentmeta extends WP_Optimization {
 			'columns' => array(
 				'meta_id' => __('ID', 'wp-optimize'),
 				'comment_id' => __('Comment ID', 'wp-optimize'),
-				'meta_key' => __('Meta Key', 'wp-optimize'),
-				'meta_value' => __('Meta Value', 'wp-optimize'),
+				'meta_key' => __('Meta Key', 'wp-optimize'), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- This is not a query
+				'meta_value' => __('Meta Value', 'wp-optimize'), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- This is not a query
 			),
 			'offset' => $params['offset'],
 			'limit' => $params['limit'],
 			'total' => $total,
 			'data' => $this->htmlentities_array($posts, array('comment_ID')),
-			'message' => $total > 0 ? '' : __('No orphaned comment meta data in your database', 'wp-optimize'),
+			'message' => $total > 0 ? '' : __('No orphaned comment metadata in your database', 'wp-optimize'),
 		);
 	}
 
@@ -129,7 +131,7 @@ class WP_Optimization_commentmeta extends WP_Optimization {
 
 		// if posted ids in params, then remove only selected items. used by preview widget.
 		if (isset($this->data['ids'])) {
-			$clean .= ' AND meta_id in ('.join(',', $this->data['ids']).')';
+			$clean .= ' AND meta_id in ('.join(',', WP_Optimize_Utils::array_to_int($this->data['ids'])).')';
 		}
 
 		$clean .= ";";
@@ -141,7 +143,7 @@ class WP_Optimization_commentmeta extends WP_Optimization {
 
 		// if posted ids in params, then remove only selected items. used by preview widget.
 		if (isset($this->data['ids'])) {
-			$clean .= ' AND meta_id in ('.join(',', $this->data['ids']).')';
+			$clean .= ' AND meta_id in ('.join(',', WP_Optimize_Utils::array_to_int($this->data['ids'])).')';
 		}
 
 		$clean .= ";";
@@ -167,9 +169,9 @@ class WP_Optimization_commentmeta extends WP_Optimization {
 
 		if ($this->found_trash_count > 0) {
 			// translators: %s is a number of orphaned comment metadata
-			$message = sprintf(_n('%s orphaned comment meta data in your database', '%s orphaned comment meta data in your database', $this->found_trash_count, 'wp-optimize'), number_format_i18n($this->found_trash_count));
+			$message = sprintf(_n('%s orphaned comment metadata in your database', '%s orphaned comment metadata in your database', $this->found_trash_count, 'wp-optimize'), number_format_i18n($this->found_trash_count));
 		} else {
-			$message = __('No orphaned comment meta data in your database', 'wp-optimize');
+			$message = __('No orphaned comment metadata in your database', 'wp-optimize');
 		}
 
 		if ($this->found_akismet_count > 0) {
@@ -214,11 +216,12 @@ class WP_Optimization_commentmeta extends WP_Optimization {
 
 	}
 
+	/**
+	 * Return settings label
+	 *
+	 * @return string
+	 */
 	public function settings_label() {
-		return __('Clean comment meta data', 'wp-optimize');
-	}
-
-	public function get_auto_option_description() {
-		return __('Clean comment meta data', 'wp-optimize');
+		return __('Clean comment metadata', 'wp-optimize');
 	}
 }

@@ -1,8 +1,10 @@
 <?php
 
-if (!defined('WPO_VERSION')) die('No direct access allowed');
+if (!defined('ABSPATH')) die('No direct access allowed');
 
 class WP_Optimization_trackbacks extends WP_Optimization {
+
+	public $available_for_auto = true;
 
 	public $ui_sort_order = 7000;
 
@@ -38,7 +40,7 @@ class WP_Optimization_trackbacks extends WP_Optimization {
 		if (!empty($posts)) {
 			foreach ($posts as $key => $post) {
 				$posts[$key]['post_title'] = array(
-					'text' => '' == $post['post_title'] ? '('.__('no title', 'wp-optimize').')' : $post['post_title'],
+					'text' => '' === $post['post_title'] ? '('.__('no title', 'wp-optimize').')' : $post['post_title'],
 					'url' => get_edit_post_link($post['ID']),
 				);
 			}
@@ -77,7 +79,7 @@ class WP_Optimization_trackbacks extends WP_Optimization {
 		}
 
 		// add preview link for output.
-		if (0 != $this->found_count && null != $this->found_count) {
+		if ($this->found_count > 0) {
 			$message = $this->get_preview_link($message);
 		}
 
@@ -93,7 +95,7 @@ class WP_Optimization_trackbacks extends WP_Optimization {
 
 		// if posted ids in params, then remove only selected items. used by preview widget.
 		if (isset($this->data['ids'])) {
-			$clean .= ' AND comment_ID in ('.join(',', $this->data['ids']).')';
+			$clean .= ' AND comment_ID in ('.join(',', WP_Optimize_Utils::array_to_int($this->data['ids'])).')';
 		}
 
 		$clean .= ";";
@@ -135,7 +137,12 @@ class WP_Optimization_trackbacks extends WP_Optimization {
 		$comments = $this->wpdb->get_var($sql); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- Safe, no user input used
 		$this->found_count += $comments;
 	}
-
+	
+	/**
+	 * Do actions after get_info() function.
+	 *
+	 * @return string
+	 */
 	public function settings_label() {
 		return __('Remove trackbacks', 'wp-optimize');
 	}

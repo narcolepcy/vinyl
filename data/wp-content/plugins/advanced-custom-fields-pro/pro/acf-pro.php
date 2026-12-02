@@ -1,4 +1,13 @@
 <?php
+/**
+ * @package ACF
+ * @author  WP Engine
+ *
+ * © 2026 Advanced Custom Fields (ACF®). All rights reserved.
+ * "ACF" is a trademark of WP Engine.
+ * Licensed under the GNU General Public License v2 or later.
+ * https://www.gnu.org/licenses/gpl-2.0.html
+ */
 
 if ( ! class_exists( 'acf_pro' ) ) :
 
@@ -18,10 +27,11 @@ if ( ! class_exists( 'acf_pro' ) ) :
 
 			// update setting
 			acf_update_setting( 'pro', true );
-			acf_update_setting( 'name', __( 'Advanced Custom Fields PRO', 'acf' ) );
+			acf_update_setting( 'name', 'Advanced Custom Fields PRO' );
 
 			// includes
 			acf_include( 'pro/blocks.php' );
+			acf_include( 'pro/datastore.php' );
 			acf_include( 'pro/options-page.php' );
 			acf_include( 'pro/acf-ui-options-page-functions.php' );
 			acf_include( 'pro/updates.php' );
@@ -29,10 +39,28 @@ if ( ! class_exists( 'acf_pro' ) ) :
 			if ( is_admin() ) {
 				acf_include( 'pro/admin/admin-options-page.php' );
 				acf_include( 'pro/admin/admin-updates.php' );
+				acf_include( 'src/Pro/License_Tab/License_Tab.php' );
+				acf_include( 'src/Pro/Updates_Tab/Updates_Tab.php' );
 			}
+
+			// Initialize GEO Blocks output (PRO only).
+			if ( class_exists( 'ACF\Pro\AI\GEO\Outputs\Blocks' ) ) {
+				new \ACF\Pro\AI\GEO\Outputs\Blocks();
+			}
+
+			// Datastore integration (self-gates on acf_is_using_datastore()).
+			acf_new_instance( 'ACF\Pro\Datastore\REST_Save' );
+			acf_new_instance( 'ACF\Pro\Datastore\Localization' );
+			acf_new_instance( 'ACF\Pro\Datastore\Revisions' );
+			acf_new_instance( 'ACF\Pro\Datastore\Check_Screen' );
+
+			// JS block bindings layer (self-gates on enable_block_bindings + datastore).
+			acf_new_instance( 'ACF\Pro\Blocks\Bindings_Editor' );
 
 			// actions
 			add_action( 'init', array( $this, 'register_assets' ) );
+			add_action( 'acf/init', array( $this, 'update_plugin_name' ) );
+			add_action( 'woocommerce_init', array( $this, 'init_hpos_integration' ), 99 );
 			add_action( 'acf/init_internal_post_types', array( $this, 'register_ui_options_pages' ) );
 			add_action( 'acf/include_fields', array( $this, 'include_options_pages' ) );
 			add_action( 'acf/include_field_types', array( $this, 'include_field_types' ), 5 );
@@ -45,8 +73,35 @@ if ( ! class_exists( 'acf_pro' ) ) :
 
 			// Add filters.
 			add_filter( 'posts_where', array( $this, 'posts_where' ), 10, 2 );
+			add_filter( 'wp_plugin_dependencies_slug', array( $this, 'plugin_dependency_slug' ), 10 );
 			add_filter( 'acf/internal_post_type/admin_body_classes', array( $this, 'admin_body_classes' ) );
 			add_filter( 'acf/internal_post_type_list/admin_body_classes', array( $this, 'admin_body_classes' ) );
+			add_filter( 'acf/settings/allowed_db_settings', array( $this, 'allowed_db_settings' ) );
+			add_filter( 'acf/settings_page/general/interface/fields', array( $this, 'settings_page_interface_fields' ) );
+			add_filter( 'acf/settings_page/general/api_scripts/fields', array( $this, 'settings_page_api_scripts_fields' ) );
+		}
+
+		/**
+		 * Updates the plugin name to make it translatable.
+		 *
+		 * @since 6.4
+		 *
+		 * @return void
+		 */
+		public function update_plugin_name() {
+			acf_update_setting( 'name', __( 'Advanced Custom Fields PRO', 'acf' ) );
+		}
+
+		/**
+		 * Initializes the ACF WooCommerce HPOS integration.
+		 *
+		 * @since 6.4
+		 *
+		 * @return void
+		 */
+		public function init_hpos_integration() {
+			acf_new_instance( 'ACF\Pro\Meta\WooOrder' );
+			acf_new_instance( 'ACF\Pro\Forms\WC_Order' );
 		}
 
 		/**
@@ -55,6 +110,11 @@ if ( ! class_exists( 'acf_pro' ) ) :
 		 * @since 6.2
 		 */
 		public function register_ui_options_pages() {
+			// PRO-only: prevents duplicate menu with admin-options-pages-preview.php in free mode.
+			if ( ! acf_is_pro() ) {
+				return;
+			}
+
 			if ( ! acf_get_setting( 'enable_options_pages_ui' ) ) {
 				return;
 			}
@@ -118,6 +178,8 @@ if ( ! class_exists( 'acf_pro' ) ) :
 			wp_register_script( 'acf-pro-input', acf_get_url( "assets/build/js/pro/acf-pro-input{$min}.js" ), array( 'acf-input' ), $version );
 			wp_register_script( 'acf-pro-field-group', acf_get_url( "assets/build/js/pro/acf-pro-field-group{$min}.js" ), array( 'acf-field-group' ), $version );
 			wp_register_script( 'acf-pro-ui-options-page', acf_get_url( "assets/build/js/pro/acf-pro-ui-options-page{$min}.js" ), array( 'acf-input' ), $version );
+			wp_register_script( 'acf-datastore', acf_get_url( "assets/build/js/pro/acf-datastore{$min}.js" ), array( 'acf-input', 'wp-data' ), $version );
+			wp_register_script( 'acf-field-bindings', acf_get_url( "assets/build/js/pro/acf-field-bindings{$min}.js" ), array( 'acf-datastore', 'wp-blocks' ), $version );
 
 			// Register styles.
 			wp_register_style( 'acf-pro-input', acf_get_url( 'assets/build/css/pro/acf-pro-input' . $min . '.css' ), array( 'acf-input' ), $version );
@@ -166,13 +228,13 @@ if ( ! class_exists( 'acf_pro' ) ) :
 
 			if ( ! acf_pro_get_license_key( true ) && ! defined( 'ACF_PRO_LICENSE' ) ) {
 				$error_msg  = __( 'Activate your license to enable access to updates, support &amp; PRO features.', 'acf' );
-				$manage_url = admin_url( 'edit.php?post_type=acf-field-group&page=acf-settings-updates#acf_pro_license' );
+				$manage_url = admin_url( 'edit.php?post_type=acf-field-group&page=acf-settings-tab-license' );
 			} elseif ( acf_pro_is_license_expired( $license_status ) ) {
 				$error_msg  = __( 'Your license has expired. Please renew to continue to have access to updates, support &amp; PRO features.', 'acf' );
-				$manage_url = admin_url( 'edit.php?post_type=acf-field-group&page=acf-settings-updates' );
+				$manage_url = admin_url( 'edit.php?post_type=acf-field-group&page=acf-settings-tab-license' );
 			} elseif ( acf_pro_was_license_refunded( $license_status ) ) {
 				$error_msg  = __( 'Your ACF PRO license is no longer active. Please renew to continue to have access to updates, support, & PRO features.', 'acf' );
-				$manage_url = admin_url( 'edit.php?post_type=acf-field-group&page=acf-settings-updates' );
+				$manage_url = admin_url( 'edit.php?post_type=acf-field-group&page=acf-settings-tab-license' );
 			} elseif ( ! empty( $defined_license_errors ) ) {
 				$error_msg = $defined_license_errors['error'];
 			} elseif ( ! empty( $license_status['error_msg'] ) ) {
@@ -182,7 +244,7 @@ if ( ! class_exists( 'acf_pro' ) ) :
 				return;
 			}
 
-			if ( acf_pro_is_updates_page_visible() && ! empty( $manage_url ) && 'acf-settings-updates' !== acf_request_arg( 'page' ) ) {
+			if ( acf_pro_is_updates_page_visible() && ! empty( $manage_url ) && 'acf-settings-tab-license' !== acf_request_arg( 'page' ) ) {
 				$manage_link = sprintf(
 					'<a href="%1$s">%2$s</a>',
 					esc_url( $manage_url ),
@@ -296,6 +358,110 @@ if ( ! class_exists( 'acf_pro' ) ) :
 			}
 
 			return $classes;
+		}
+
+		/**
+		 * Adds the PRO-only settings to the list of settings allowed in the database.
+		 *
+		 * @since 6.8.12
+		 *
+		 * @param array $db_settings The settings allowed in the database.
+		 * @return array
+		 */
+		public function allowed_db_settings( $db_settings ) {
+			$db_settings['enable_options_pages_ui'] = array(
+				'sanitize_callback' => 'wp_validate_boolean',
+				'autoload'          => true,
+			);
+			$db_settings['preload_blocks']          = array(
+				'sanitize_callback' => 'wp_validate_boolean',
+				'autoload'          => true,
+			);
+			$db_settings['enable_datastore']        = array(
+				'sanitize_callback' => 'wp_validate_boolean',
+				'autoload'          => true,
+			);
+
+			return $db_settings;
+		}
+
+		/**
+		 * Adds the PRO-only fields to the Interface section of the General settings tab.
+		 *
+		 * @since 6.8.12
+		 *
+		 * @param array[] $fields The section fields.
+		 * @return array[]
+		 */
+		public function settings_page_interface_fields( $fields ) {
+			$fields[] = array(
+				'key'         => 'enable_options_pages_ui',
+				'type'        => 'toggle',
+				'label'       => __( 'Options Pages UI', 'acf' ),
+				'description' => __( 'Create and manage options pages in ACF.', 'acf' ),
+				'value'       => acf_get_setting( 'enable_options_pages_ui' ),
+				'learnMoreUrl' => acf_add_url_utm_tags( 'https://www.advancedcustomfields.com/resources/options-page/', 'docs', 'settings-page' ),
+			);
+
+			return $fields;
+		}
+
+		/**
+		 * Adds the PRO-only fields to the API & Scripts section of the General settings tab.
+		 *
+		 * @since 6.8.12
+		 *
+		 * @param array[] $fields The section fields.
+		 * @return array[]
+		 */
+		public function settings_page_api_scripts_fields( $fields ) {
+			$fields[] = array(
+				'key'         => 'preload_blocks',
+				'type'        => 'toggle',
+				'label'       => __( 'Preload Blocks', 'acf' ),
+				'description' => __( 'Preload ACF Blocks so they show faster in the editor.', 'acf' ),
+				'value'       => acf_get_setting( 'preload_blocks' ),
+			);
+
+			$datastore_supported = version_compare( get_bloginfo( 'version' ), '6.7', '>=' );
+			$datastore_desc      = __( 'Save fields through the block editor\'s REST API.', 'acf' );
+
+			// The toggle is disabled below WordPress 6.7, so only explain the requirement there.
+			if ( ! $datastore_supported ) {
+				$datastore_desc .= ' ' . __( 'Requires WordPress 6.7 or later.', 'acf' );
+			}
+
+			$fields[] = array(
+				'key'          => 'enable_datastore',
+				'type'         => 'toggle',
+				'label'        => __( 'Datastore', 'acf' ),
+				'description'  => $datastore_desc,
+				'value'        => acf_is_using_datastore(),
+				'learnMoreUrl' => acf_add_url_utm_tags( 'https://www.advancedcustomfields.com/resources/using-the-acf-datastore/', 'docs', 'settings-page' ),
+				'disabled'     => ! $datastore_supported,
+				'experimental' => true,
+			);
+
+			return $fields;
+		}
+
+		/**
+		 * Filters the plugin dependency slug to allow ACF PRO to satisfy dependencies declared for ACF.
+		 *
+		 * ACF PRO is a superset of ACF, so a dependency on `advanced-custom-fields`
+		 * should be considered satisfied when ACF PRO is active.
+		 *
+		 * @since 6.8.2
+		 *
+		 * @param  string $slug The plugin dependency slug.
+		 * @return string
+		 */
+		public function plugin_dependency_slug( $slug ) {
+			if ( 'advanced-custom-fields' === $slug ) {
+				$slug = 'advanced-custom-fields-pro';
+			}
+
+			return $slug;
 		}
 	}
 

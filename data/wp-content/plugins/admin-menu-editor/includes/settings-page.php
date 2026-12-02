@@ -494,6 +494,8 @@ $isProVersion = apply_filters('admin_menu_editor_is_pro', false);
 				</td>
 			</tr>
 
+			<?php do_action('admin_menu_editor-settings_page_pre_debugging'); ?>
+
 			<tr>
 				<th scope="row">Debugging</th>
 				<td>

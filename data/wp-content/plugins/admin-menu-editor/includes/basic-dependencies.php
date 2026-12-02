@@ -18,6 +18,7 @@ $thisDirectory = dirname(__FILE__);
 require_once $thisDirectory . '/shadow_plugin_framework.php';
 require_once $thisDirectory . '/role-utils.php';
 require_once $thisDirectory . '/ame-utils.php';
+require_once $thisDirectory . '/ame-collections.php';
 require_once $thisDirectory . '/ame-option.php';
 require_once $thisDirectory . '/actors.php';
 require_once $thisDirectory . '/menu-item.php';
@@ -36,11 +37,21 @@ if ( file_exists($thisDirectory . '/../vendor/autoload.php') ) {
 
 require_once $thisDirectory . '/AmeAutoloader.php';
 
-//Customizable library.
 $wsAmeFreeAutoloader = new YahnisElsts\AdminMenuEditor\AmeAutoloader([
+	//Customizable library
 	'YahnisElsts\\AdminMenuEditor\\Customizable\\' => AME_ROOT_DIR . '/customizables',
+	//Script dependency wrapper
 	'YahnisElsts\\WpDependencyWrapper\\v1\\'       => AME_ROOT_DIR . '/includes/wp-dependency-wrapper',
+	//AJAX wrapper
 	'YahnisElsts\\AjaxActionWrapper\\v2\\'         => AME_ROOT_DIR . '/includes/ajax-wrapper-v2/src',
+	//Admin dashboard base classes
+	'YahnisElsts\\AdminMenuEditor\\Dashboard\\'    => AME_ROOT_DIR . '/includes/Dashboard',
+	//General utilities
+	'YahnisElsts\\AdminMenuEditor\\Utils\\'        => AME_ROOT_DIR . '/includes/utils',
+	//Wire DSL
+	'YahnisElsts\\AdminMenuEditor\\WireDSL\\'      => AME_ROOT_DIR . '/shared-dsl/server',
+	//Tweaks module
+	'YahnisElsts\\AdminMenuEditor\\Tweaks\\Core\\' => AME_ROOT_DIR . '/modules/tweaks/Core',
 ]);
 $wsAmeFreeAutoloader->register();
 require_once $thisDirectory . '/../customizables/constants.php';

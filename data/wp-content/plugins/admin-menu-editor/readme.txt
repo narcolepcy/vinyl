@@ -3,9 +3,9 @@ Contributors: whiteshadow
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=A6P9S6CE3SRSW
 Tags: admin, dashboard, menu, security, wpmu
 License: GPLv3
-Requires at least: 5.4
-Tested up to: 6.8.2
-Stable tag: 1.14.1
+Requires at least: 5.9
+Tested up to: 7.1
+Stable tag: 1.15.3
 
 Lets you edit the WordPress admin menu. You can re-order, hide or rename menus, add custom menus and more. 
 
@@ -83,6 +83,40 @@ Plugins installed in the `mu-plugins` directory are treated as "always on", so y
 3. Re-ordering menu items via drag and drop
 
 == Changelog ==
+
+= 1.15.3 =
+* Fixed a visual bug where, in some configurations, the settings page tabs briefly had a darker, thicker bottom border while the page was loading.
+* Fixed select/dropdown fields in menu item properties being larger than other inputs in WP 7.1.x.
+* Fixed a Multisite bug where, if regular admins were allowed to access AME, a user who was an admin on one site would be able to retrieve titles of private/draft posts on another site if they knew the post IDs, even if they were not a member of the other site. Props to [kta1kri](https://github.com/kta1kri) for reporting this.
+* Various internal changes to how settings tabs are implemented.
+* Tested up to WP 7.1.4.
+
+= 1.15.2 =
+* Fixed a conflict with Flatsome 3.20.8 where Flatsome UX Builder would get stuck on the "Loading UX Builder" screen if the "Content Permissions" module was enabled.
+* Fixed a number of PHP 8.5 deprecation notices about SplObjectStorage.
+* Fixed a minor conflict with Elementor that made the allow/deny icons in the "Content Permissions" panel blue.
+* Fixed some minor button layout issues.
+* Tested with WP 7.1-RC3 and WP 7.2-alpha.
+
+= 1.15.1 =
+* Added improved SVG menu icon support. It was already possible to use SVG icons for admin menu items, but you had to manually encode them in the format that WordPress expects. Now the icon selector has a new "SVG" tab, and you can just paste the SVG code in the text box and click "Apply".
+* Fixed a number of layout issues and visual bugs in WordPress 7.0.
+* Fixed several PHP deprecation notices about "Using null as an array offset is deprecated, use an empty string instead".
+* Tested with WP 7.0-RC4 and WP 7.1-alpha.
+
+= 1.15 =
+* Increased the minimum required PHP version to 7.4.
+* Increased the minimum required WordPress version to 5.9.
+* Fixed the "admin_menu_editor-menu_url_blacklist" filter being called too early, before most other plugins have been loaded. Now other plugins should be able to actually use this filter to modify the menu blacklist.
+* Fixed some users showing as "missing" in the "Redirects" tab when the site has more than 50 users.
+* Added a workaround for a bug in ActivityPub 7.8.5 that could cause a PHP fatal error by returning an invalid value from the "user_has_cap" filter.
+* Fixed a PHP notice about enqueueing a style before registering the "menu-editor-base-style" dependency.
+* Fixed a PHP compatibility issue where using PHP versions older than 8.1 could lead to errors like "Fatal error: Uncaught Error: Cannot unpack Traversable with string keys".
+* Fixed conflicts with "WooCommerce Product Options" and "WooCommerce Quantity Manager" where menu items that link to setup wizards would become visible when AME is active.
+* Fixed a PHP 8.5 deprecation notice: "Using null as an array offset is deprecated, use an empty string instead".
+* Fixed a PHP 8.5 deprecation notice: "Non-canonical cast (boolean) is deprecated, use the (bool) cast instead".
+* Removed the special URL parameter that let admins manually reset the admin menu configuration.
+* Tested with WP 6.9.1 abd 7.0-alpha.
 
 = 1.14.1 =
 * Fixed the position of the dropdown button for the "Extra capability" field. Now the button should be vertically aligned with the field.

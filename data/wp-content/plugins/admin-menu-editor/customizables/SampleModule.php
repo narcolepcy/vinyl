@@ -16,6 +16,7 @@ use YahnisElsts\AdminMenuEditor\Customizable\Storage\AbstractSettingsDictionary;
 use YahnisElsts\AdminMenuEditor\Customizable\Storage\CompressedStorage;
 use YahnisElsts\AdminMenuEditor\Customizable\Storage\ScopedOptionStorage;
 use YahnisElsts\AdminMenuEditor\Customizable\Storage\StorageInterface;
+use YahnisElsts\AdminMenuEditor\WireDSL\EvaluationContext;
 
 //todo: This can be in a namespaces because that requires PHP 5.3 and we already require PHP 5.6.
 
@@ -552,7 +553,7 @@ class AmeHidePluginSetting extends SingularSetting {
 		return $success;
 	}
 
-	public function isEditableByUser() {
+	public function isEditableByUser(?EvaluationContext $context = null): bool {
 		if ( !self::isProVersion() ) {
 			return false;
 		}
@@ -562,7 +563,7 @@ class AmeHidePluginSetting extends SingularSetting {
 		} else {
 			$allowed = current_user_can('manage_options');
 		}
-		return $allowed && parent::isEditableByUser();
+		return $allowed && parent::isEditableByUser($context);
 	}
 
 	protected static function isProVersion() {

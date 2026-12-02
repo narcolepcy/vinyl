@@ -3,6 +3,9 @@
 namespace YahnisElsts\AdminMenuEditor\Customizable\Controls;
 
 use YahnisElsts\AdminMenuEditor\Customizable\SettingCondition;
+use YahnisElsts\AdminMenuEditor\Customizable\Settings\AbstractSetting;
+use YahnisElsts\AdminMenuEditor\WireDSL\EvaluationContext;
+use YahnisElsts\AdminMenuEditor\WireDSL\Resolvers\Resolution;
 
 trait Toggleable {
 	/**
@@ -21,16 +24,26 @@ trait Toggleable {
 			} else {
 				$this->enabled = $params['enabled'];
 			}
-		} else if ( isset($this->mainSetting) && !empty($this->mainSetting) ) {
-			$this->enabled = $this->mainSetting->isEditableByUser() ? '__return_true' : '__return_false';
+		} else if ( !empty($this->mainBinding) ) {
+			$this->enabled = function (?EvaluationContext $context = null) {
+				if ( $context ) {
+					return $context->resolve($this->mainBinding)
+						->map(fn(Resolution $r) => $r->isEditableByUser($context))
+						->getOrElse(true);
+				} else if ( $this->mainBinding instanceof AbstractSetting ) {
+					return $this->mainBinding->isEditableByUser();
+				}
+				return true;
+			};
 		}
 	}
 
 	/**
+	 * @param EvaluationContext|null $context
 	 * @return bool
 	 */
-	public function isEnabled() {
-		return call_user_func($this->enabled);
+	public function isEnabled(?EvaluationContext $context = null) {
+		return call_user_func($this->enabled, $context);
 	}
 
 	protected function getKoEnableBinding() {

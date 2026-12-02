@@ -1,11 +1,39 @@
 <?php
 
-if (!defined('WPO_VERSION')) die('No direct access allowed');
+if (!defined('ABSPATH')) die('No direct access allowed');
 
 /**
- * This class invokes optimiazations. The optimizations themselves live in the 'optimizations' sub-directory of the plugin.  The proper way to obtain access to the instance is via WP_Optimize()->get_optimizer()
+ * This class invokes optimiazations. The optimizations themselves live in the 'optimizations' subdirectory of the plugin.  The proper way to obtain access to the instance is via WP_Optimize()->get_optimizer()
  */
 class WP_Optimizer {
+
+	/**
+	 * Table count limit to consider as too many tables to load in a single request
+	 *
+	 * @var int
+	 */
+	const HIGH_TABLE_COUNT_THRESHOLD = 150;
+
+	/**
+	 * Option name to store all the status information for the tables
+	 *
+	 * @var string
+	 */
+	const TABLES_LIST_OPTION_NAME = 'all-tables-status';
+
+	/**
+	 * Option name to save the state of the table scan
+	 *
+	 * @var string
+	 */
+	const TABLES_LIST_STATE_OPTION_NAME = 'all-tables-names-scan-status';
+
+	/**
+	 * Option name to save the total table count
+	 *
+	 * @var string
+	 */
+	const TABLES_LIST_COUNT_OPTION_NAME = 'all-tables-names-count';
 
 	/**
 	 * Returns singleton instance object
@@ -19,7 +47,12 @@ class WP_Optimizer {
 		}
 		return $_instance;
 	}
-
+	
+	/**
+	 * Gets retention information
+	 *
+	 * @return array
+	 */
 	public function get_retain_info() {
 	
 		$options = WP_Optimize()->get_options();
@@ -44,6 +77,11 @@ class WP_Optimizer {
 		return array($revisions_retention_enabled, $revisions_retention_count);
 	}
 	
+	/**
+	 * Gets a list of optimizations
+	 *
+	 * @return array
+	 */
 	public function get_optimizations_list() {
 	
 		$optimizations = array();
@@ -52,14 +90,14 @@ class WP_Optimizer {
 		
 		if ($dh = opendir($optimizations_dir)) {
 			while (($file = readdir($dh)) !== false) {
-				if ('.' == $file || '..' == $file || '.php' != substr($file, -4, 4) || !is_file($optimizations_dir.'/'.$file) || 'inactive-' == substr($file, 0, 9)) continue;
+				if ('.' === $file || '..' === $file || '.php' !== substr($file, -4, 4) || !is_file($optimizations_dir.'/'.$file) || 'inactive-' === substr($file, 0, 9)) continue;
 				$optimizations[] = substr($file, 0, (strlen($file) - 4));
 			}
 			closedir($dh);
 		}
 		
-		return apply_filters('wp_optimize_get_optimizations_list', $optimizations);
-
+		$filtered_optimizations = apply_filters('wp_optimize_get_optimizations_list', $optimizations);
+		return is_array($filtered_optimizations) ? $filtered_optimizations : $optimizations;
 	}
 	
 	/**
@@ -71,7 +109,7 @@ class WP_Optimizer {
 	 * @return array
 	 */
 	public function sort_optimizations($optimizations, $sort_on = 'ui_sort_order') {
-		if ('run_sort_order' == $sort_on) {
+		if ('run_sort_order' === $sort_on) {
 			uasort($optimizations, array($this, 'sort_optimizations_run_traditional'));
 		} else {
 			uasort($optimizations, array($this, 'sort_optimizations_ui_traditional'));
@@ -79,26 +117,43 @@ class WP_Optimizer {
 		return $optimizations;
 	}
 	
+	/**
+	 * Sorts optimizations based on UI order
+	 *
+	 * @param WP_Optimization $a
+	 * @param WP_Optimization $b
+	 * @return int
+	 */
 	public function sort_optimizations_ui_traditional($a, $b) {
-		return $this->sort_optimizations_traditional($a, $b, 'ui_sort_order');
+		return $this->sort_optimizations_traditional($a, $b);
 	}
 	
+	/**
+	 * Sorts optimizations based on Run order
+	 *
+	 * @param WP_Optimization $a
+	 * @param WP_Optimization $b
+	 * @return int
+	 */
 	public function sort_optimizations_run_traditional($a, $b) {
 		return $this->sort_optimizations_traditional($a, $b, 'run_sort_order');
 	}
 	
+	/**
+	 * Sorting list of optimization based on given order
+	 *
+	 * @param WP_Optimization $a
+	 * @param WP_Optimization $b
+	 * @param string          $sort_on
+	 * @return int
+	 */
 	public function sort_optimizations_traditional($a, $b, $sort_on = 'ui_sort_order') {
-	
-		if (!is_a($a, 'WP_Optimization')) return (!is_a($b, 'WP_Optimization')) ? 0 : 1;
-		if (!is_a($b, 'WP_Optimization')) return -1;
-	
 		$sort_order_a = empty($a->$sort_on) ? 0 : $a->$sort_on;
 		$sort_order_b = empty($b->$sort_on) ? 0 : $b->$sort_on;
 	
-		if ($sort_order_a == $sort_order_b) return 0;
+		if ($sort_order_a === $sort_order_b) return 0;
 		
-		return ($sort_order_a < $sort_order_b) ? (-1) : 1;
-	
+		return ($sort_order_a < $sort_order_b) ? -1 : 1;
 	}
 	
 	/**
@@ -106,7 +161,7 @@ class WP_Optimizer {
 	 * Each array key is an optimization ID, and the value is an object,
 	 * as returned by get_optimization()
 	 *
-	 * @return [array] array of optimizations or WP_Error objects
+	 * @return array array of optimizations
 	 */
 	public function get_optimizations() {
 	
@@ -123,16 +178,17 @@ class WP_Optimizer {
 			}
 		}
 	
-		return apply_filters('wp_optimize_get_optimizations', $optimization_objects);
+		$filtered_optimizations = apply_filters('wp_optimize_get_optimizations', $optimization_objects);
+		return is_array($filtered_optimizations) ? $filtered_optimizations : $optimization_objects;
 	
 	}
 	
 	/**
 	 * This method returns an object for a specific optimization.
 	 *
-	 * @param  string $which_optimization An optimization ID.
-	 * @param  array  $data               An array of anny options $data.
-	 * @return array                      WP_Error Will return the optimization, or a WP_Error object if it was not found.
+	 * @param  string|object $which_optimization An optimization ID.
+	 * @param  array         $data               An array of anny options $data.
+	 * @return array|WP_Error                    WP_Error Will return the optimization, or a WP_Error object if it was not found.
 	 */
 	public function get_optimization($which_optimization, $data = array()) {
 
@@ -170,7 +226,7 @@ class WP_Optimizer {
 	 * The method to call to perform an optimization.
 	 *
 	 * @param  string|object $which_optimization An optimization ID, or a WP_Optimization object.
-	 * @return array                             Array of results from the optimization.
+	 * @return object                            Array of results from the optimization.
 	 */
 	public function do_optimization($which_optimization) {
 		
@@ -238,7 +294,6 @@ class WP_Optimizer {
 		}
 
 		$optimization->after_get_info();
-
 		return $optimization->get_results();
 	}
 	
@@ -254,7 +309,9 @@ class WP_Optimizer {
 		$results = array();
 		
 		if (empty($optimization_options)) return $results;
-	
+
+		$this->snapshot_cleaned_before_run();
+
 		$optimizations = $this->sort_optimizations($this->get_optimizations(), 'run_sort_order');
 
 		foreach ($optimizations as $optimization_id => $optimization) {
@@ -262,9 +319,9 @@ class WP_Optimizer {
 			
 			if (isset($optimization_options[$option_id])) {
 				// if options saved as a string then compare with string (for support different versions)
-				if (is_string($optimization_options[$option_id]) && 'false' === $optimization_options[$option_id]) continue;
+				if ('false' === $optimization_options[$option_id]) continue;
 
-				if ('auto' == $which_option && empty($optimization->available_for_auto)) continue;
+				if ('auto' === $which_option && empty($optimization->available_for_auto)) continue;
 
 				WP_Optimize()->change_time_limit();
 
@@ -272,22 +329,95 @@ class WP_Optimizer {
 			}
 		}
 
+		$this->save_last_run_cleaned();
 		// Run action after all optimizations completed.
 		do_action('wp_optimize_after_optimizations');
 
 		return $results;
 		
 	}
+
+	/**
+	 * Saves a snapshot of total-cleaned before a run so the per-run diff can be computed afterwards.
+	 */
+	public function snapshot_cleaned_before_run() {
+		$options = WP_Optimize()->get_options();
+		$options->update_option('wpo_last_run_cleaned_snapshot', $options->get_option('total-cleaned', '0'));
+	}
+
+	/**
+	 * Computes bytes cleaned in the last run (current total minus pre-run snapshot)
+	 * and persists it as last-run-cleaned-bytes.
+	 */
+	public function save_last_run_cleaned() {
+		$options   = WP_Optimize()->get_options();
+		$snapshot  = floatval($options->get_option('wpo_last_run_cleaned_snapshot', '0'));
+		$now       = floatval($options->get_option('total-cleaned', '0'));
+		$last_run_bytes = strval(max(0, $now - $snapshot));
+		$options->update_option('last-run-cleaned-bytes', $last_run_bytes);
+	}
 	
 	public function get_table_prefix($allow_override = false) {
 		$wpdb = $GLOBALS['wpdb'];
 		if (is_multisite() && !defined('MULTISITE')) {
-			// In this case (which should only be possible on installs upgraded from pre WP 3.0 WPMU), $wpdb->get_blog_prefix() cannot be made to return the right thing. $wpdb->base_prefix is not explicitly marked as public, so we prefer to use get_blog_prefix if we can, for future compatibility.
+			// In this case (which should only be possible on installations upgraded from pre WP 3.0 WPMU), $wpdb->get_blog_prefix() cannot be made to return the right thing. $wpdb->base_prefix is not explicitly marked as public, so we prefer to use get_blog_prefix if we can, for future compatibility.
 			$prefix = $wpdb->base_prefix;
 		} else {
 			$prefix = $wpdb->get_blog_prefix(0);
 		}
 		return ($allow_override) ? apply_filters('wp_optimize_get_table_prefix', $prefix) : $prefix;
+	}
+
+	/**
+	 * Verify if the number of tables in the database is too large
+	 *
+	 * @param int $total_table_count Passed by reference. Will carry the actual count value
+	 * @return bool
+	 */
+	public function is_table_count_too_high(&$total_table_count = null) {
+		$wpo_db_info = WP_Optimize()->get_db_info();
+		$table_prefix = $this->get_table_prefix();
+		
+		$total_table_count = $wpo_db_info->get_table_count($table_prefix);
+		return self::HIGH_TABLE_COUNT_THRESHOLD < $total_table_count;
+	}
+	
+	/**
+	 * Check the scan job state in options
+	 *
+	 * @return bool
+	 */
+	public function is_large_table_count_scan_complete() {
+		$options = WP_Optimize()->get_options();
+
+		$state = $options->get_option(self::TABLES_LIST_STATE_OPTION_NAME);
+
+		if (is_array($state) && isset($state['state'])) {
+			return 'done' == $state['state'];
+		}
+
+		return false;
+	}
+
+	/**
+	 * Get the status for all scanned tables
+	 *
+	 * @return array
+	 */
+	private function get_table_status_from_options() {
+		$options = WP_Optimize()->get_options();
+		$tables = $options->get_option(WP_Optimizer::TABLES_LIST_OPTION_NAME);
+		return is_array($tables) ? $tables : array();
+	}
+
+	/**
+	 * Get the count of the already scanned tables
+	 *
+	 * @return int
+	 */
+	public function get_table_status_count() {
+		$statuses = $this->get_table_status_from_options();
+		return is_array($statuses) ? count($statuses) : 0;
 	}
 
 	/**
@@ -304,7 +434,15 @@ class WP_Optimizer {
 
 		$wpo_db_info = WP_Optimize()->get_db_info();
 
-		$table_status = $wpo_db_info->get_show_table_status($update);
+		$too_many_tables = $this->is_table_count_too_high();
+		$scan_complete = $this->is_large_table_count_scan_complete();
+
+		$table_status = array();
+		if (!$too_many_tables) {
+			$table_status = $wpo_db_info->get_show_table_status($update);
+		} elseif ($scan_complete) {
+			$table_status = $this->get_table_status_from_options();
+		}
 
 		// Filter on the site's DB prefix (was not done in releases up to 1.9.1).
 		$table_prefix = $this->get_table_prefix();
@@ -312,6 +450,7 @@ class WP_Optimizer {
 		if (is_array($table_status)) {
 
 			$corrupted_tables_count = 0;
+			$array_index_was_unset = false;
 
 			foreach ($table_status as $index => $table) {
 				$table_name = $table->Name;
@@ -322,21 +461,31 @@ class WP_Optimizer {
 
 				if (!$include_table && '' !== $table_prefix) {
 					unset($table_status[$index]);
+					$array_index_was_unset = true;
 					continue;
 				}
 
-				$table_status[$index]->Engine = $wpo_db_info->get_table_type($table_name);
+				// Pass the already-fetched $table object through so these lookups don't have to
+				// re-search for it by name again (that search is O(n), and doing it here for every
+				// table turns the whole loop into O(n^2) on sites with a large table count).
+				$table_type = $wpo_db_info->get_table_type($table_name, $table);
 
-				$table_status[$index]->is_optimizable = $wpo_db_info->is_table_optimizable($table_name);
-				$table_status[$index]->is_type_supported = $wpo_db_info->is_table_type_optimize_supported($table_name);
+				$table_status[$index]->Engine = $table_type;
+
+				$table_status[$index]->is_optimizable = $wpo_db_info->is_table_optimizable($table_name, $table_type);
+				$table_status[$index]->is_type_supported = $wpo_db_info->is_table_type_optimize_supported($table_name, $table_type);
 				// add information about corrupted tables.
-				$is_needing_repair = $wpo_db_info->is_table_needing_repair($table_name);
+				$is_needing_repair = $wpo_db_info->is_table_needing_repair($table_name, $table_type);
 				$table_status[$index]->is_needing_repair = $is_needing_repair;
 				if ($is_needing_repair) $corrupted_tables_count++;
 
 				$table_status[$index] = $this->join_plugin_information($table_name, $table_status[$index]);
 
 				$table_status[$index]->blog_id = $wpo_db_info->get_table_blog_id($table_name);
+			}
+			if ($array_index_was_unset) {
+				// Reset array keys after removing elements
+				$table_status = array_values($table_status);
 			}
 
 			WP_Optimize()->get_options()->update_option('corrupted-tables-count', $corrupted_tables_count);
@@ -349,8 +498,8 @@ class WP_Optimizer {
 	/**
 	 * Returns information about single table by table name.
 	 *
-	 * @param String $table_name table name
-	 * @return Object|Boolean table information object.
+	 * @param string $table_name table name
+	 * @return object|boolean table information object.
 	 */
 	public function get_table($table_name) {
 	
@@ -374,32 +523,39 @@ class WP_Optimizer {
 	/**
 	 * Add information about relationship database tables with plugins.
 	 *
-	 * @param {string} $table_name
-	 * @param {object} $table_obj
+	 * @param string $table_name
+	 * @param object $table_obj
 	 *
-	 * @return {object}
+	 * @return object
 	 */
-	public function join_plugin_information($table_name, $table_obj) {
+	private function join_plugin_information($table_name, $table_obj) {
 		// set can be removed flag.
 		$can_be_removed = false;
 		// set WP core table flag.
 		$wp_core_table = false;
 		// set WP actionscheduler table flag.
 		$wp_actionscheduler_table = (false !== stripos($table_name, 'actionscheduler_'));
-		// add information about using table by any of installed plugins.
-		$table_obj->is_using = WP_Optimize()->get_db_info()->is_table_using_by_plugin($table_name);
 		// if table belongs to any plugin then add plugins status.
 		$plugins = WP_Optimize()->get_db_info()->get_table_plugin($table_name);
+
+		if (false === $plugins) {
+			// if we can't determine which plugin use $table then mark table as used.
+			$table_obj->is_using = true;
+		} else {
+			// if any plugin is installed which use table - $table_name then mark table as used.
+			$table_obj->is_using = WP_Optimize()->get_db_info()->is_any_plugin_installed($plugins);
+		}
+
+		$plugin_status = array();
 
 		if (false !== $plugins) {
 			// if belongs to any of plugin then we can remove table if plugin not active.
 			$can_be_removed = true;
 
-			$plugin_status = array();
 			foreach ($plugins as $plugin) {
 				$status = WP_Optimize()->get_db_info()->get_plugin_status($plugin);
 
-				if (__('WordPress core', 'wp-optimize') == $plugin) $wp_core_table = true;
+				if (__('WordPress core', 'wp-optimize') === $plugin) $wp_core_table = true;
 				// if plugin is active then we can't remove.
 				if ($wp_core_table || $status['active'] || $wp_actionscheduler_table) $can_be_removed = false;
 
@@ -410,10 +566,9 @@ class WP_Optimizer {
 					);
 				}
 			}
-
-			$table_obj->plugin_status = $plugin_status;
 		}
 
+		$table_obj->plugin_status = $plugin_status;
 		$table_obj->wp_core_table = $wp_core_table;
 		$table_obj->can_be_removed = $can_be_removed;
 
@@ -427,7 +582,7 @@ class WP_Optimizer {
 	 *
 	 * @param int $blog_id filter tables by prefix
 	 *
-	 * @return Array - an array of data such as table list, innodb info and data free
+	 * @return array - an array of data such as table list, innodb info and data free
 	 */
 	public function get_table_information($blog_id = 0) {
 		// Get table information.
@@ -441,10 +596,18 @@ class WP_Optimizer {
 		$table_information['table_list'] = '';
 		$table_information['is_optimizable'] = true;
 
+		// When too many tables exist and the batch scan hasn't completed yet, get_tables() returns an empty array.
+		// Fall back to a lightweight COUNT query so the UI shows the real table count instead of zero.
+		if (empty($tablesstatus) && $this->is_table_count_too_high() && !$this->is_large_table_count_scan_complete()) {
+			$prefix = $this->get_table_prefix();
+			$table_information['non_inno_db_tables'] = (int) WP_Optimize()->get_db_info()->get_table_count($prefix);
+			return $table_information;
+		}
+
 		// Make a list of tables to optimize.
 		foreach ($tablesstatus as $each_table) {
 			// if $blog_id is set then filter tables
-			if ($blog_id > 0 && $blog_id != $each_table->blog_id) continue;
+			if ($blog_id > 0 && $blog_id !== $each_table->blog_id) continue;
 
 			$table_information['table_list'] .= $each_table->Name.'|';
 
@@ -460,7 +623,7 @@ class WP_Optimizer {
 			$table_information['total_gain'] += $each_table->Data_free;
 
 			// count InnoDB tables.
-			if ('InnoDB' == $each_table->Engine) {
+			if ('InnoDB' === $each_table->Engine) {
 				$table_information['inno_db_tables']++;
 			} else {
 				$table_information['non_inno_db_tables']++;
@@ -517,7 +680,7 @@ class WP_Optimizer {
 	 * This function will return total database size and a possible gain of db in KB.
 	 *
 	 * @param boolean $update - Whether to update the values or not
-	 * @return string total db size gained.
+	 * @return array total db size gained.
 	 */
 	public function get_current_db_size($update = false) {
 		
@@ -542,7 +705,7 @@ class WP_Optimizer {
 			$data_usage += $tablestatus->Data_length;
 			$index_usage += $tablestatus->Index_length;
 
-			if ('InnoDB' != $tablestatus->Engine) {
+			if ('InnoDB' !== $tablestatus->Engine) {
 				$overhead_usage += $tablestatus->Data_free;// phpcs:ignore VariableAnalysis.CodeAnalysis.VariableAnalysis.UnusedVariable -- $overhead_usage declared up above
 				$total_gain += $tablestatus->Data_free;
 			}
@@ -571,10 +734,25 @@ class WP_Optimizer {
 
 		$options->update_option('total-cleaned', $total_now);
 
+		$previously_saved = floatval($options->get_option('total-cleaned-current-month', '0'));
+
+		$total_now = strval($previously_saved + $converted_current);
+
+		$options->update_option('total-cleaned-current-month', $total_now);
+
+		$previously_saved = floatval($options->get_option('db_bytes_saved', '0'));
+		$options->update_option('db_bytes_saved', strval($previously_saved + $converted_current));
+
 		return $total_now;
 	}
 	
 	
+	/**
+	 * Trackback, Comments actions
+	 *
+	 * @param array $options
+	 * @return array
+	 */
 	public function trackback_comment_actions($options) {
 	
 		$output = array();
@@ -619,5 +797,139 @@ class WP_Optimizer {
 	public function show_innodb_force_optimize() {
 		$tablesstatus = $this->get_table_information();
 		return false === $tablesstatus['is_optimizable'] && $tablesstatus['inno_db_tables'] > 0;
+	}
+
+	/**
+	 * Queue handler for this class
+	 *
+	 * @return WP_Optimize_Tasks_Queue
+	 */
+	private function _tasks_queue() {
+		return WP_Optimize_Tasks_Queue::this('optimizer');
+	}
+
+	/**
+	 * Add a batch scan job to the queue
+	 *
+	 * @param int $offset Batch offset
+	 * @return void
+	 */
+	public function add_load_tables_task($offset) {
+		$this->_tasks_queue()->add_task(new WP_Optimize_Queue_Task(array(get_class($this), 'load_tables_in_batches'), array('offset' => $offset), '', 1));
+	}
+
+	/**
+	 * Persist queue tasks in DB
+	 *
+	 * @return void
+	 */
+	public function flush_tasks() {
+		$this->_tasks_queue()->flush();
+	}
+
+	/**
+	 * Run next available task for this queue
+	 *
+	 * @return void
+	 */
+	public function do_next_load_table_task() {
+		$this->_tasks_queue()->do_next_task();
+	}
+
+	/**
+	 * Check if the queue ran all jobs
+	 *
+	 * @return bool
+	 */
+	public function is_task_queue_empty() {
+		return $this->_tasks_queue()->is_empty();
+	}
+
+	/**
+	 * Find tables names and load their status, in sequenced requests so it does not timeout
+	 *
+	 * @param int $offset The pagination offset
+	 * @return void
+	 */
+	public function load_tables_in_batches($offset) {
+		global $wpdb;
+
+		$prefix = $wpdb->base_prefix;
+		
+		$options = WP_Optimize()->get_options();
+
+		$db_info = WP_Optimize_Database_Information::instance();
+
+		$tables = $options->get_option(WP_Optimizer::TABLES_LIST_OPTION_NAME);
+		$tables = is_array($tables) ? $tables : array();
+		$tables_count = $options->get_option(WP_Optimizer::TABLES_LIST_COUNT_OPTION_NAME);
+		$tables_count = false !== $tables_count ? $tables_count : 0;
+		
+		$tables_batch = $db_info->get_tables_names($prefix, $offset, WP_Optimizer::HIGH_TABLE_COUNT_THRESHOLD);
+
+		
+		foreach ($tables_batch as $table_name) {
+			$tables[$table_name] = $db_info->get_table_status($table_name);
+		}
+
+		$options->update_option(WP_Optimizer::TABLES_LIST_OPTION_NAME, $tables, false);
+
+		$done = 0 < count($tables_batch) && count($tables) >= (int) $tables_count;
+		if (true === $done) {
+			$options->update_option(WP_Optimizer::TABLES_LIST_STATE_OPTION_NAME, array('state' => 'done'));
+		}
+	}
+
+	/**
+	 * Initialize the table scan job
+	 *
+	 * @return int
+	 */
+	public function scan_job_init() {
+		global $wpdb;
+
+		$options = WP_Optimize()->get_options();
+		$db_info = WP_Optimize_Database_Information::instance();
+		
+		$this->_tasks_queue()->unlock();
+		$this->_tasks_queue()->delete_queue();
+
+		$prefix = $wpdb->base_prefix;
+		$tables_count = $db_info->get_table_count($prefix);
+		$options->update_option(self::TABLES_LIST_COUNT_OPTION_NAME, $tables_count);
+		$options->update_option(self::TABLES_LIST_OPTION_NAME, array(), false);
+		$options->update_option(self::TABLES_LIST_STATE_OPTION_NAME, array(
+			'state' => 'working',
+			'start' => time()
+		));
+		
+		return $tables_count;
+	}
+
+	/**
+	 * Check if all scan is done, or it has been idle for too long
+	 *
+	 * @return bool
+	 */
+	public function maybe_restart_scan_job() {
+		if ($this->is_large_table_count_scan_complete()) {
+			return false;
+		}
+
+		if ($this->_tasks_queue()->is_empty()) {
+			return true;
+		}
+
+		$options = WP_Optimize()->get_options();
+
+		$idle_max_time = HOUR_IN_SECONDS;
+
+		$scan = $options->get_option(self::TABLES_LIST_STATE_OPTION_NAME);
+
+		if (is_array($scan) && isset($scan['start'])) {
+			return (time() - $scan['start']) > $idle_max_time;
+		}
+
+		return false;
 	}
 }

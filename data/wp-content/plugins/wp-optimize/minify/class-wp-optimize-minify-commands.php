@@ -16,7 +16,7 @@ class WP_Optimize_Minify_Commands {
 	 * @return array
 	 */
 	public function get_minify_cached_files($data = array()) {
-		$stamp = isset($data['stamp']) ? $data['stamp'] : 0;
+		$stamp = $data['stamp'] ?? 0;
 		$files = WP_Optimize_Minify_Cache_Functions::get_cached_files($stamp, false);
 		$files['js'] = array_map(array('WP_Optimize_Minify_Cache_Functions', 'format_file_logs'), $files['js']);
 		$files['css'] = array_map(array('WP_Optimize_Minify_Cache_Functions', 'format_file_logs'), $files['css']);
@@ -71,7 +71,7 @@ class WP_Optimize_Minify_Commands {
 			);
 		}
 
-		// deletes temp files and old caches incase CRON isn't working
+		// deletes temp files and old caches in case CRON isn't working
 		WP_Optimize_Minify_Cache_Functions::cache_increment();
 		if (wp_optimize_minify_config()->always_purge_everything()) {
 			WP_Optimize_Minify_Cache_Functions::purge();
@@ -141,7 +141,7 @@ class WP_Optimize_Minify_Commands {
 	/**
 	 * Fetch and remove the temp and minify js/css cache files.
 	 *
-	 * @param Array $data file data
+	 * @param array $data file data
 	 */
 	public function fetch_and_remove_temp_minify_cache_files($data) {
 		$filename = $data['filename'];
@@ -178,7 +178,7 @@ class WP_Optimize_Minify_Commands {
 			} elseif ('false' === $value) {
 				$new_data[$key] = false;
 			} else {
-				$new_data[$key] = trim($value);
+				$new_data[$key] = is_string($value) ? trim($value) : $value;
 			}
 		}
 
@@ -210,18 +210,76 @@ class WP_Optimize_Minify_Commands {
 		$purged = $this->purge_minify_cache();
 		return array(
 			'success' => true,
-			'files' => isset($purged['files']) ? $purged['files'] : array(),
+			'files' => $purged['files'] ?? array(),
 		);
 	}
 
 	/**
-	 * Hide the information notice for the current user
+	 * Toggle (hide or show) the information notice for the current user.
 	 *
-	 * @return array
+	 * @param array $params {type:(js|css|minify), merging_enabled:(true|false), force_hide:(true|false)}
+	 * @return array {success:(true|false), hide:(true|false), message:(string)}
 	 */
-	public function hide_minify_notice() {
+	public function toggle_minify_notice($params) {
+		if (empty($params['type'])) {
+			return array(
+				'success' => false,
+				'message' => __('The request did not include a notice type.', 'wp-optimize')
+			);
+		}
+
+		$notice_types = array(
+			'js'     => 'wpo_hide_js_merging_notice',
+			'css'    => 'wpo_hide_css_merging_notice',
+			'minify' => 'wpo-hide-minify-information-notice'
+		);
+
+		if (!isset($notice_types[$params['type']])) {
+			return array(
+				'success' => false,
+				'message' => __('The specified notice type is invalid.', 'wp-optimize')
+			);
+		}
+
+		$current_user_id = get_current_user_id();
+		if (!$current_user_id) {
+			return array(
+				'success' => false,
+				'message' => __('Invalid user context.', 'wp-optimize')
+			);
+		}
+
+		$meta_key = $notice_types[$params['type']];
+		$should_hide_notice = isset($params['force_hide']) ? filter_var($params['force_hide'], FILTER_VALIDATE_BOOLEAN) : true;
+		if (!$should_hide_notice) {
+			$merging_enabled = isset($params['merging_enabled']) ? filter_var($params['merging_enabled'], FILTER_VALIDATE_BOOLEAN) : true;
+			$is_http1 = WP_Optimize_Utils::is_request_protocol_http1();
+			$should_hide_notice = (($is_http1 && $merging_enabled) || (!$is_http1 && !$merging_enabled));
+		}
+
+		$updated = update_user_meta($current_user_id, $meta_key, $should_hide_notice);
+		$success = true;
+
+		if (false === $updated) {
+			/**
+			 * Function update_user_meta() returns false when:
+			 * the value is unchanged or the update failed.
+			 *
+			 * We verify by reading the stored value. If it matches the intended value,
+			 * treat it as a success; otherwise, treat it as a failure.
+			 */
+			$existing = get_user_meta($current_user_id, $meta_key, true);
+
+			/**
+			 * Loose comparison (==) is intentional because user meta-values are
+			 * stored as strings ('1', '0'), not booleans.
+			 */
+			$success  = ($existing == $should_hide_notice);
+		}
+
 		return array(
-			'success' => update_user_meta(get_current_user_id(), 'wpo-hide-minify-information-notice', true)
+			'success' => $success,
+			'hide' => $should_hide_notice,
 		);
 	}
 
@@ -244,7 +302,7 @@ class WP_Optimize_Minify_Commands {
 	/**
 	 * Run minify preload action.
 	 *
-	 * @return void|array - Doesn't return anything if run() is successful (Run() prints a JSON object and closed browser connection) or an array if failed.
+	 * @return array|true[]|null - Doesn't return anything if run() is successful (Run() prints a JSON object and closed browser connection) or an array if failed.
 	 */
 	public function run_minify_preload() {
 		return WP_Optimize_Minify_Preloader::instance()->run('manual');
@@ -253,7 +311,7 @@ class WP_Optimize_Minify_Commands {
 	/**
 	 * Cancel minify preload action.
 	 *
-	 * @return array
+	 * @return mixed
 	 */
 	public function cancel_minify_preload() {
 		WP_Optimize_Minify_Preloader::instance()->cancel_preload();
@@ -263,7 +321,7 @@ class WP_Optimize_Minify_Commands {
 	/**
 	 * Get status of minify preload.
 	 *
-	 * @return array
+	 * @return mixed
 	 */
 	public function get_minify_preload_status() {
 		return WP_Optimize_Minify_Preloader::instance()->get_status_info();
@@ -359,7 +417,7 @@ class WP_Optimize_Minify_Commands {
 	 * Get transient file.
 	 *
 	 * @param string $key
-	 * @param string $value
+	 * @param mixed $value
 	 * @param string $filename
 	 * @return string
 	 */
@@ -396,5 +454,19 @@ class WP_Optimize_Minify_Commands {
 			return true;
 		}
 		return false;
+	}
+
+	/**
+	 * Analytics tab: run one step of the Burst Statistics install flow (download, activate, configure).
+	 *
+	 * Nonce and capability are verified by the generic AJAX handler (WPO_Ajax); the
+	 * install/activate capabilities are checked again inside WPO_Analytics_Provider.
+	 *
+	 * @param array $data - The $_POST data, expects 'step'
+	 * @return array|WP_Error
+	 */
+	public function analytics_burst_step($data) {
+		$step = isset($data['step']) ? sanitize_key($data['step']) : '';
+		return WPO_Analytics_Provider::instance()->run_burst_step($step);
 	}
 }

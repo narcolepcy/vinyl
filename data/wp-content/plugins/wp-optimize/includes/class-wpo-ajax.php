@@ -23,8 +23,8 @@ class WPO_Ajax {
 	 */
 	private function __construct() {
 		add_action('wp_ajax_wp_optimize_ajax', array($this, 'handle_ajax_requests'));
-		add_filter('wp_optimize_heartbeat_ajax', array($this, 'handle_heartbeat_requests'), 10, 1);
-		add_filter('wp_optimize_is_heartbeat_valid_ajax_command', array($this, 'is_heartbeat_command_valid'), 10, 1);
+		add_filter('wp_optimize_heartbeat_ajax', array($this, 'handle_heartbeat_requests'));
+		add_filter('wp_optimize_is_heartbeat_valid_ajax_command', array($this, 'is_heartbeat_command_valid'));
 	}
 
 	/**
@@ -61,11 +61,11 @@ class WPO_Ajax {
 	public function handle_heartbeat_requests($action) {
 		$this->set_heartbeat_subaction($action);
 
-		if (!$this->is_user_capable()) {
+		if (!WP_Optimize()->current_user_can()) {
 			return wp_json_encode($this->send_user_capability_error_response(false));
 		}
 
-		if (is_multisite() && !current_user_can('manage_network_options')) {
+		if (is_multisite() && !WP_Optimize()->current_user_can('manage_network_options')) {
 			if (!$this->is_valid_multisite_command()) {
 				return wp_json_encode($this->send_invalid_multisite_command_error_response(false));
 			}
@@ -106,11 +106,11 @@ class WPO_Ajax {
 			$this->send_security_check_failed_error_response();
 		}
 
-		if (!$this->is_user_capable()) {
+		if (!WP_Optimize()->current_user_can()) {
 			$this->send_user_capability_error_response();
 		}
 		
-		if (is_multisite() && !current_user_can('manage_network_options')) {
+		if (is_multisite() && !WP_Optimize()->current_user_can('manage_network_options')) {
 			if (!$this->is_valid_multisite_command()) {
 				$this->send_invalid_multisite_command_error_response();
 			}
@@ -146,14 +146,14 @@ class WPO_Ajax {
 	 * Sets nonce property value
 	 */
 	private function set_nonce() {
-		$this->nonce = empty($_POST['nonce']) ? '' : $_POST['nonce'];
+		$this->nonce = empty($_POST['nonce']) ? '' : sanitize_key(wp_unslash($_POST['nonce'])); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- is_valid_request() checks nonce
 	}
 
 	/**
 	 * Sets subaction property value
 	 */
 	private function set_subaction() {
-		$this->subaction = empty($_POST['subaction']) ? '' : stripcslashes($_POST['subaction']);
+		$this->subaction = empty($_POST['subaction']) ? '' : sanitize_key(wp_unslash($_POST['subaction'])); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- is_valid_request() checks nonce
 	}
 
 	/**
@@ -169,7 +169,7 @@ class WPO_Ajax {
 	 * Sets data property value
 	 */
 	private function set_data() {
-		$this->data = isset($_POST['data']) ? stripslashes_deep($_POST['data']) : null;
+		$this->data = isset($_POST['data']) ? stripslashes_deep($_POST['data']) : null; // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- is_valid_request() checks nonce, sanitization takes place later
 	}
 
 	/**
@@ -192,20 +192,10 @@ class WPO_Ajax {
 		));
 	}
 
-
-	/**
-	 * Checks whether current user capable of doing this action or not
-	 *
-	 * @return bool
-	 */
-	private function is_user_capable() {
-		return current_user_can(WP_Optimize()->capability_required());
-	}
-
 	/**
 	 * Send user capability check failed error response to browser and possibly die
 	 *
-	 * @param Boolean $send - if true, then the response is output; otherwise, it is returned
+	 * @param boolean $send - if true, then the response is output; otherwise, it is returned
 	 */
 	private function send_user_capability_error_response($send = true) {
 		$error = array(
@@ -214,7 +204,7 @@ class WPO_Ajax {
 			'error_message' => __('You are not allowed to run this command.', 'wp-optimize')
 		);
 
-		if (true == $send) {
+		if ($send) {
 			wp_send_json($error);
 		} else {
 			return $error;
@@ -244,7 +234,7 @@ class WPO_Ajax {
 			'error_message' => __('Options can only be saved by network admin', 'wp-optimize')
 		);
 
-		if (true == $send) {
+		if ($send) {
 			wp_send_json($error);
 		} else {
 			return $error;
@@ -282,11 +272,15 @@ class WPO_Ajax {
 	private function handle_notice_dismissals() {
 		$options = WP_Optimize()->get_options();
 		// Some commands that are available via AJAX only.
-		if (in_array($this->subaction, array('dismiss_dash_notice_until', 'dismiss_season'))) {
-			$options->update_option($this->subaction, (time() + 366 * 86400));
+		if ('dismiss_season' === $this->subaction) {
+			// Seasonal notices only show between valid_from and valid_to, so dismiss until the campaign ends.
+			$season_end = WP_Optimize()->get_notices()->get_season_dismiss_until('dismiss_season');
+			if ($season_end) $options->update_option($this->subaction, $season_end);
+		} elseif ('dismiss_dash_notice_until' === $this->subaction) {
+			$options->update_option($this->subaction, time() + 366 * 86400);
 		} elseif (in_array($this->subaction, array('dismiss_page_notice_until', 'dismiss_notice'))) {
 			$options->update_option($this->subaction, (time() + 84 * 86400));
-		} elseif ('dismiss_review_notice' == $this->subaction) {
+		} elseif ('dismiss_review_notice' === $this->subaction) {
 			if (empty($this->data['dismiss_forever'])) {
 				$options->update_option($this->subaction, time() + 84 * 86400);
 			} else {
@@ -370,7 +364,7 @@ class WPO_Ajax {
 	 * Log an error message for invalid ajax command
 	 */
 	private function add_invalid_command_error_log_entry() {
-		error_log("WP-Optimize: ajax_handler: no such command (" . $this->subaction . ")");
+		error_log("WP-Optimize: ajax_handler: no such command (" . $this->subaction . ")"); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Edge case, used for debugging
 	}
 
 	/**
@@ -400,7 +394,8 @@ class WPO_Ajax {
 	private function maybe_fix_status_box_content() {
 		// clean status box content, it broke json sometimes.
 		// Git commit wp-optimize/-/commit/c05686b39959b863f4e168af3fa54421c4870470
-		if (isset($this->results['status_box_contents'])) {
+		// A WP_Error result cannot be read as an array; set_error_response_on_wp_error() converts it next.
+		if (is_array($this->results) && isset($this->results['status_box_contents'])) {
 			$this->results['status_box_contents'] = str_replace(array("\n", "\t"), '', $this->results['status_box_contents']);
 		}
 	}

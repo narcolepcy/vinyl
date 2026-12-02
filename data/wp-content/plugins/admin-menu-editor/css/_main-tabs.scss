@@ -16,6 +16,19 @@
 	}
 }
 
+//Fix a brief flash of thicker, darker bottom border when loading the page.
+//
+//This seems to happen because the default WP .nav-tab style includes "border-bottom: none", which effectively
+//sets the border-bottom-width to "medium" and border-bottom-color to "currentColor". Because the default link
+//style also has a "transition-property" that includes "border", the browser will briefly show a medium-width
+//border before applying our 1px border style (above). Removing the "border" transition from the tab links seems
+//to fix that.
+.ws-ame-nav-tab-list {
+	a.nav-tab {
+		transition-property: background, color;
+	}
+}
+
 /* Spacing between the page heading and the tab list.
 
 Normally, this is handled by .nav-tab styles, but WordPress changes the margins at smaller screen sizes
@@ -152,4 +165,5 @@ $condensedTabBorderRadius: 0px;
 		margin-bottom: 9px;
 	}
 }
+
 //endregion
