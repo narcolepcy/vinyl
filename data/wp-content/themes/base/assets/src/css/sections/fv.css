@@ -1,0 +1,24 @@
+@theme {
+  --color-fv-accent: #84abff;
+  --color-fv-muted: #9f9f9f;
+}
+
+@utility bg-fv-dark {
+  background-color: var(--color-ink);
+  background-image: url('../../../images/home/fv_bg.jpg');
+  background-size: cover;
+  background-position: center top;
+}
+
+@utility bg-collection {
+  background-color: var(--color-surface);
+  background-image: url('../../../images/home/collection_bg_sp.webp');
+  background-size: 100% 100%;
+  background-position: center top;
+  background-repeat: no-repeat;
+
+  @variant md {
+    background-image: url('../../../images/home/collection_bg.jpg');
+    background-size: cover;
+  }
+}

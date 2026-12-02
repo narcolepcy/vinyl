@@ -1,0 +1,9 @@
+@import 'tailwindcss';
+@import './theme.css';
+@import './base.css';
+@import './sections/layout.css';
+@import './sections/fv.css';
+@import './sections/top.css';
+@import './sections/news-list.css';
+
+@source '../../../**/*.php';

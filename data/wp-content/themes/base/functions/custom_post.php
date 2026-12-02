@@ -79,6 +79,23 @@ $vinyl_cpt = [
 ];
 
 add_action('init', function () use ($vinyl_cpt) {
+  // --- ニュースカテゴリ ---
+  // カテゴリ: ニュース / イベント / メディア化 / グッズ
+  register_taxonomy('news_category', ['news'], [
+    'labels' => [
+      'name'          => __('ニュースカテゴリ'),
+      'singular_name' => __('ニュースカテゴリ'),
+      'add_new_item'  => __('カテゴリを追加'),
+      'edit_item'     => __('カテゴリを編集'),
+    ],
+    'public'            => true,
+    'show_ui'           => true,
+    'show_in_rest'      => true,
+    'hierarchical'      => true,
+    'show_admin_column' => true,
+    'rewrite'           => ['slug' => 'news/category', 'with_front' => false],
+  ]);
+
   foreach ($vinyl_cpt as $item) {
     $slug = $item['slug'];
     $name = $item['label'];
@@ -110,23 +127,6 @@ add_action('init', function () use ($vinyl_cpt) {
 
     register_post_type($slug, $args);
   }
-
-  // --- ニュースカテゴリ ---
-  // カテゴリ: ニュース / イベント / メディア化 / グッズ
-  register_taxonomy('news_category', ['news'], [
-    'labels' => [
-      'name'          => __('ニュースカテゴリ'),
-      'singular_name' => __('ニュースカテゴリ'),
-      'add_new_item'  => __('カテゴリを追加'),
-      'edit_item'     => __('カテゴリを編集'),
-    ],
-    'public'            => true,
-    'show_ui'           => true,
-    'show_in_rest'      => true,
-    'hierarchical'      => true,
-    'show_admin_column' => true,
-    'rewrite'           => ['slug' => 'news/category', 'with_front' => false],
-  ]);
 
 }, 9);
 

@@ -22,6 +22,8 @@ remove_filter ('the_content', 'wpautop');
 //抜粋からpタグの削除
 remove_filter('the_excerpt', 'wpautop');
 
+add_theme_support('title-tag');
+
 // //オリジナルの画像サイズを追加
 add_image_size( 'photo195-9999', 195, 9999, true );
 
@@ -29,14 +31,19 @@ add_image_size( 'photo195-9999', 195, 9999, true );
 css,js読み込み
 =============================================== */
 function site_scripts(){
-	//stylesheet
-	wp_enqueue_style( 'style', get_template_directory_uri().'/assets/dist/css/style.css' );
-
-	//javscript
-	wp_enqueue_script('jquery');
-	wp_enqueue_script('home', get_template_directory_uri().'/assets/dist/js/home.js', array('jquery'));
+	wp_enqueue_style('vinyl-fonts', 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Noto+Sans+JP:wght@100..900&display=swap', [], null);
+	vinyl_vite_enqueue('src/main.ts');
 }
 add_action( 'wp_enqueue_scripts', 'site_scripts' );
+
+/** Google Fontsへ事前接続する */
+add_filter('wp_resource_hints', function ($urls, $relation_type) {
+	if ($relation_type === 'preconnect') {
+		$urls[] = 'https://fonts.googleapis.com';
+		$urls[] = ['href' => 'https://fonts.gstatic.com', 'crossorigin'];
+	}
+	return $urls;
+}, 10, 2);
 
 /**
  * log出力

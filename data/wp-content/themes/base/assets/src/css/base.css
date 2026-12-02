@@ -1,0 +1,30 @@
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-variation-settings: 'opsz' 14;
+    line-height: var(--leading-vinyl);
+    letter-spacing: var(--tracking-vinyl);
+    color: var(--color-ink);
+    background-color: var(--color-surface);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a,
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  ruby rt {
+    font-size: 0.5em;
+    letter-spacing: 0;
+  }
+}
